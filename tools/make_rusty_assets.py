@@ -212,54 +212,6 @@ def textures():
     c.rust(2, 2.0, color=(60, 52, 40), strength=0.5)
     c.save("rusty_wood")
 
-    rail_straight().save("rusty_rail")
-    rail_corner().save("rusty_rail_corner")
-
-
-def rail_straight():
-    c = Canvas(16, (0, 0, 0), 0)
-    for y in range(16):
-        for x in range(16):
-            c.put(x, y, (0, 0, 0), 0)
-    for y0 in (1, 5, 9, 13):
-        for y in (y0, y0 + 1):
-            for x in range(1, 15):
-                c.put(x, y, shade(WOOD, c.rng.randint(-10, 6) - (8 if y == y0 + 1 else 0)))
-    for x0 in (2, 12):
-        for y in range(16):
-            for x in (x0, x0 + 1):
-                c.put(x, y, shade(IRON, (10 if x == x0 else -14) + c.rng.randint(-6, 6)))
-    for y in range(16):
-        for x in (2, 3, 12, 13):
-            if c.rng.random() < 0.45:
-                c.tint(x, y, RUST, 0.8)
-    return c
-
-
-def rail_corner():
-    """Rails turning from the south edge to the east edge, as the game's curved rail model expects: two arcs around
-    the south-east corner (the straight rails sit 5 pixels either side of the middle), with radial ties."""
-    c = Canvas(17, (0, 0, 0), 0)
-    for y in range(16):
-        for x in range(16):
-            c.put(x, y, (0, 0, 0), 0)
-    # Three ties, from just inside the inner rail to just outside the outer one, so they do not crowd at the corner
-    ties = [math.radians(a) for a in (12, 45, 78)]
-    for y in range(16):
-        for x in range(16):
-            dx, dy = 16 - (x + 0.5), 16 - (y + 0.5)
-            r, a = math.hypot(dx, dy), math.atan2(dy, dx)
-            if 3.0 <= r <= 15.0 and any(abs(a - t0) * r <= 1.1 for t0 in ties):
-                c.put(x, y, shade(WOOD, c.rng.randint(-8, 6)))
-    for y in range(16):
-        for x in range(16):
-            r = math.hypot(16 - (x + 0.5), 16 - (y + 0.5))
-            for radius in (3.0, 13.0):
-                if radius - 1.0 <= r < radius + 1.0:
-                    c.put(x, y, shade(IRON, (10 if r < radius else -14) + c.rng.randint(-6, 6)))
-                    if c.rng.random() < 0.45:
-                        c.tint(x, y, RUST, 0.8)
-    return c
 
 
 # ---------------------------------------------------------------- models
@@ -372,12 +324,6 @@ def models():
           [el((5, 0, 5), (11, 2, 11), "plate"), el((7, 2, 7), (9, 8, 9), "wood"), el((7, 6, 9), (9, 8, 15), "wood"),
            el((7, 8, 13), (9, 12, 15), "wood")])
 
-    for name, parent, texture in (("rusty_rail", "block/rail_flat", "rusty_rail"),
-                                  ("rusty_rail_corner", "block/rail_curved", "rusty_rail_corner"),
-                                  ("rusty_rail_raised_ne", "block/template_rail_raised_ne", "rusty_rail"),
-                                  ("rusty_rail_raised_sw", "block/template_rail_raised_sw", "rusty_rail")):
-        write(os.path.join(MODELS, name + ".json"),
-              {"parent": parent, "textures": {"rail": t(texture)}, "render_type": "minecraft:cutout"})
 
 
 # ---------------------------------------------------------------- block states and items
@@ -402,18 +348,6 @@ def blockstates():
     for f, r in FACING.items():
         parts.append({"when": {f: "true"}, "apply": {"model": t("rusty_pipe_arm"), **r}})
     write(os.path.join(STATES, "rusty_pipe.json"), {"multipart": parts})
-    state("rusty_rail", {
-        "shape=north_south": {"model": t("rusty_rail")},
-        "shape=east_west": {"model": t("rusty_rail"), "y": 90},
-        "shape=ascending_east": {"model": t("rusty_rail_raised_ne"), "y": 90},
-        "shape=ascending_west": {"model": t("rusty_rail_raised_sw"), "y": 90},
-        "shape=ascending_north": {"model": t("rusty_rail_raised_ne")},
-        "shape=ascending_south": {"model": t("rusty_rail_raised_sw")},
-        "shape=south_east": {"model": t("rusty_rail_corner")},
-        "shape=south_west": {"model": t("rusty_rail_corner"), "y": 90},
-        "shape=north_west": {"model": t("rusty_rail_corner"), "y": 180},
-        "shape=north_east": {"model": t("rusty_rail_corner"), "y": 270},
-    })
 
 
 NAMES = {
@@ -431,19 +365,14 @@ NAMES = {
     "rusty_sail_frame": ("Rotten Sail Frame", "腐朽帆框"),
     "torn_sail": ("Torn Sail", "破损的帆"),
     "rusty_hand_crank": ("Rusty Hand Crank", "锈蚀手摇曲柄"),
-    "rusty_rail": ("Rusty Rail", "锈蚀铁轨"),
 }
 
 
 def items():
     for name in NAMES:
-        if name == "rusty_rail":
-            write(os.path.join(ITEMS, name + ".json"),
-                  {"parent": "item/generated", "textures": {"layer0": t("rusty_rail")}})
-        else:
-            parent = {"rusty_pipe": t("rusty_pipe_core"), "rusty_tank": t("rusty_tank/item"),
-                      "rusty_sail_frame": t("sail/frame_item"), "torn_sail": t("sail/sail_item")}.get(name, t(name))
-            write(os.path.join(ITEMS, name + ".json"), {"parent": parent})
+        parent = {"rusty_pipe": t("rusty_pipe_core"), "rusty_tank": t("rusty_tank/item"),
+                  "rusty_sail_frame": t("sail/frame_item"), "torn_sail": t("sail/sail_item")}.get(name, t(name))
+        write(os.path.join(ITEMS, name + ".json"), {"parent": parent})
 
 
 def lang():
@@ -575,7 +504,9 @@ def connected():
               ("down", {"x": 180}, "top", {"top": "north", "bottom": "south", "left": "west", "right": "east"})]
     for face, rot, material, looks in faces:
         for edges, name in masks():
-            when = {face: "false"}
+            # The face itself is always drawn; the game culls it against a neighbouring tank (a full block), so a
+            # stale connection flag can never leave a hole. The flags only decide where the seams go.
+            when = {}
             for edge in EDGES:
                 when[turn(looks[edge], rot)] = "false" if edge in edges else "true"
             apply = [{"model": t(f"rusty_tank/{material}_{name}_{v}"), "weight": w, **rot} for v, w in TANK_VARIANTS]

@@ -74,13 +74,13 @@ there. The template is generated: `python tools/make_launch_site.py` writes
 `data/ctcdungeons/structure/launch_site/main.nbt`.
 
 Nothing in it is worth mining for machines: the structure is Create Deco sheet metal, supports, windows and ladders
-(they load as air without Create Deco), and every machine part and rail is a rusty decoration block (below).
+(they load as air without Create Deco), and every machine part is a rusty decoration block (below). The rails are vanilla.
 
 ### Rusty decoration blocks
 
 Look-alikes of machine parts for the ruins around dungeon entrances: shaft, cogwheel, large cogwheel, gearbox, pump,
-pipe, tank, press, basin, steam engine, bearing, sail frame, torn sail, hand crank and rail
-(`ctcdungeons:rusty_*`, `ctcdungeons:torn_sail`). They do nothing, carts do not run on the rails, and they drop
+pipe, tank, press, basin, steam engine, bearing, sail frame, torn sail and hand crank
+(`ctcdungeons:rusty_*`, `ctcdungeons:torn_sail`). They do nothing and they drop
 nothing when broken. They are in the creative tab for building more ruins. Models and textures are drawn by
 `python tools/make_rusty_assets.py` (needs Pillow). Entrance structures should use only these and other decorative
 blocks, so a ruin is never a free source of machines or metal.

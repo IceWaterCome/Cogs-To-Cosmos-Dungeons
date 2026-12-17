@@ -8,7 +8,7 @@ with a dish on the left, a control tower with a glass room on the right, walkway
 a rail loop around it all, overgrown with moss and vines. A dungeon gate in front of the rocket opens the Earth
 orbit arena. It is drawn with Create blocks, then decorate() swaps every functional or valuable part for decoration:
 Create Deco sheet metal, supports, windows and ladders for the structure, and the mod's own rusty look-alikes
-(ctcdungeons:rusty_*) for the machines and rails, which drop nothing. Without Create Deco its blocks load as air.
+(ctcdungeons:rusty_*) for the machines, which drop nothing. Rails stay vanilla. Without Create Deco its blocks load as air.
 
 The template is 81 x 48 x 57 (x, y, z). y = 4 is ground level: the structure is placed 4 blocks down
 (start_height -4), so the foundation sits in the ground. The front faces south (+z).
@@ -1185,7 +1185,6 @@ RUSTY = {
     "create:sail_frame": ("ctcdungeons:rusty_sail_frame", ("facing",)),
     "create:white_sail": ("ctcdungeons:torn_sail", ("facing",)),
     "create:hand_crank": ("ctcdungeons:rusty_hand_crank", ("facing",)),
-    "minecraft:rail": ("ctcdungeons:rusty_rail", ("shape",)),
 }
 OPPOSITE = {"north": "south", "south": "north", "west": "east", "east": "west", "up": "down", "down": "up"}
 

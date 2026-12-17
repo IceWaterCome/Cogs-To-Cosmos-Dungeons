@@ -59,9 +59,6 @@ public final class RustyBlocks {
             wood().noOcclusion().sound(SoundType.WOOL));
     public static final DeferredBlock<RustyFacingBlock> HAND_CRANK = register("rusty_hand_crank",
             p -> new RustyFacingBlock(p, Block.box(5, 0, 5, 11, 9, 11)), wood().noOcclusion());
-    public static final DeferredBlock<RustyRailBlock> RAIL = register("rusty_rail", RustyRailBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(0.7F).noCollission()
-                    .noLootTable().sound(SoundType.METAL));
 
     private RustyBlocks() {
     }
