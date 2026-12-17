@@ -1,0 +1,6 @@
+{
+  "type": "start",
+  "template": "ctcdungeons:room/start",
+  "weight": 10,
+  "min_tier": 1
+}

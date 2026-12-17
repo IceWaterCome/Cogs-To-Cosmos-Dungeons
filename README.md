@@ -1,0 +1,183 @@
+# Create: Cogs to Cosmos Dungeons
+
+Dungeon instances for the Create: Cogs to Cosmos modpack (NeoForge 21.1.x, Minecraft 1.21.1). Mod id: `ctcdungeons`.
+
+A run is built fresh for one party: either a small maze of rooms, or a **space arena**, an open volume of floating
+asteroids on the Moon, on Mars or in Earth orbit, with that place's gravity, air and sky. Inside, players:
+
+- fight mobs,
+- fight a boss,
+- mine ores,
+- open chests.
+
+## Playing
+
+1. Craft a **Dungeon Altar** and a **Dungeon Key** (I, II or III; the number is the difficulty tier).
+2. Use the key on the altar. You and the players within 6 blocks (up to 4 in total) enter together. The altar consumes the key.
+3. A bar at the top shows the time left. Rooms spawn their mobs when the first player walks in.
+4. Find the boss room and kill the boss. It drops its loot, an exit appears, and everyone is sent home 30 seconds later.
+
+Ways out:
+
+| What happens | Result |
+| --- | --- |
+| Use a **Dungeon Exit** block (start room; boss room after the kill) or `/ctcdungeons leave` | You go back to where you entered |
+| You die | You are sent back alive, with your inventory; you are out of the run |
+| Time runs out | Everyone is sent back |
+| The last player leaves | The run ends |
+| The start is cancelled before anyone got in | The key goes back to the player who used it |
+| You log out | You stay in the run; if it has ended when you return, you are sent back |
+
+Runs cannot start on Peaceful difficulty: the mobs and the boss would vanish.
+
+Walls, floors and lamps of a dungeon cannot be broken, not even by a Wither. Ores, chests and anything the room builder placed from other blocks can. Explosions and mobs break no blocks at all in dungeon dimensions.
+
+### Dungeon gates
+
+A **Dungeon Gate** opens one particular dungeon. The pack places it: by hand, in a structure template (its settings
+are saved with the template), at a quest location. Using it works like the altar (the players around come along),
+but instead of a key it asks for whatever the gate is set to:
+
+| Setting | Values | Default |
+| --- | --- | --- |
+| dungeon | a dungeon id, e.g. `ctcdungeons:arena_moon` | none (the gate does nothing) |
+| cost | an item and a count, held in the hand when using the gate; given back if the start is cancelled | free |
+| uses | `unlimited`, `per_player` (once for each player), `once` (once in the world) | `unlimited` |
+| cooldown | seconds between two starts | 0 |
+
+Set them with `/ctcdungeons gate <pos> dungeon|cost|uses|cooldown ...`, or as block entity data
+(`/data merge block <pos> {dungeon: "ctcdungeons:arena_moon", cost: {id: "minecraft:diamond", count: 2}, uses: "per_player", cooldown: 60}`).
+`/ctcdungeons gate <pos>` shows them; `/ctcdungeons gate <pos> reset` forgets who used the gate. A start that is
+cancelled before anyone got in does not count as a use. Gates cannot be broken.
+
+When the boss of a dungeon dies, every member in the run gets the dungeon's `advancement` (by default
+`ctcdungeons:dungeons/<dungeon>`, hidden, with no toast). A quest checks for it with an advancement task, for
+example "clear the Lunar Asteroid Field".
+
+### Space arenas
+
+`ctcdungeons:arena_orbit`, `ctcdungeons:arena_moon` and `ctcdungeons:arena_mars` are arenas. They have no key: a
+pack opens them through dungeon gates (below) or `/ctcdungeons start`.
+
+1. You arrive on a small platform at one end of the arena. Its **Dungeon Exit** takes you home.
+2. The arena holds several **zones**: asteroids with a flat top, a lamp-lit plateau and a loot chest. A zone wakes up
+   when you come near and sends its mobs in waves (2 by default). When all waves are dead, the zone is cleared.
+3. The **boss zone** at the far end stays sealed until enough zones are cleared (4 by default). Then the boss spawns
+   on its plateau. Its loot drops there, and an exit appears.
+4. All other asteroids are rock with ore inside: dig in.
+
+Gravity, air and temperature are Ad Astra's, as on the real planet: zero gravity in orbit, 0.166 g on the Moon, 0.38
+g on Mars, no air and deep cold everywhere, so bring a space suit. Elytra and Ad Astra's jet suit fly as they do
+on Ad Astra's planets. Leaving the arena box pushes you back; drifting far out or falling below the floor puts you
+back on the platform with 4 damage.
+
+## Commands
+
+| Command | Who | What |
+| --- | --- | --- |
+| `/ctcdungeons leave` | everyone | Leave the current run |
+| `/ctcdungeons start <dungeon> [players]` | operators | Start a run without altar and key; `<dungeon>` is an id like `ctcdungeons:arena_moon`, or a tier number for the dungeon of that key |
+| `/ctcdungeons list` | operators | Runs in progress; for arenas, each zone and its state |
+| `/ctcdungeons abort <slot>` | operators | End a run and send its players home |
+| `/ctcdungeons gate <pos> [dungeon\|cost\|uses\|cooldown\|reset ...]` | operators | Show or change a dungeon gate's settings |
+| `/ctcdungeons selftest <dungeon>` | operators | Generate a run without players and check it end to end (see [Testing](#testing)) |
+
+## Configuration
+
+`config/ctcdungeons-common.toml`:
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `maxRuns` | 16 | Runs at the same time |
+| `maxPartySize` | 4 | Players in one run |
+| `altarRadius` | 6 | Players this close to the altar join |
+| `maxMobsPerRun` | 40 | Rooms stop spawning mobs while a run has this many alive |
+| `exitDelaySeconds` | 30 | Time to loot after the boss dies |
+| `startCooldownSeconds` | 30 | Time a player must wait between starting two runs at an altar |
+
+Balance and content are datapack files, so a pack can change them with a datapack or KubeJS:
+
+| Path | Content |
+| --- | --- |
+| `data/<ns>/ctcdungeons/tier/*.json` | One file per dungeon; the file id names it (`ctcdungeons:tier_1`). `tier` is its difficulty number (a key of that number opens the first dungeon, by id, with it), plus `name` (text or `{"translate": ...}`), `advancement`, and: room count, time limit, mob pool and multipliers, boss pool (optional `scale`), ore pool, loot tables, room mix, `dimension` (default `ctcdungeons:dungeon`), and `arena` for an arena tier (see below) |
+| `data/<ns>/ctcdungeons/room/*.json` | The room pool: `type` (`start`, `combat`, `ore`, `treasure`, `boss`), `template`, `weight`, `min_tier` |
+| `data/<ns>/structure/room/*.nbt` | Room templates |
+| `data/<ns>/loot_table/chests/*.json`, `loot_table/boss/*.json` | Loot |
+
+An `arena` object turns a tier into an arena; every field is optional: `asteroid_density`, `min_radius`,
+`max_radius` (small asteroids, one per 32-block cell at most), `big_chance`, `big_min_radius`, `big_max_radius` (big
+ones, per 128-block cell), `ore_chance`, `shell` and `core` (asteroid blocks), `zones`, `zone_radius`, `zone_mobs`,
+`waves`, `boss_unlock`, `boss_radius`. Zones and waves take their mobs from the tier's `mobs`, zone chests use its
+`treasure_loot`, asteroid ore its `ores`.
+
+The files under [src/main/resources/data/ctcdungeons](src/main/resources/data/ctcdungeons) are the defaults. Ore and mob ids of mods that are not installed are skipped. The key and altar recipes are placeholders.
+
+## How it works
+
+- **Dungeon dimensions.** Runs take place in the void dimensions of this mod: `ctcdungeons:dungeon` (rooms), and `ctcdungeons:orbit`, `ctcdungeons:moon` and `ctcdungeons:mars` (384 blocks high). Each run owns a *slot*: a 512 x 512 block square, exactly one region file. Slots lie on a grid, 1024 blocks apart, so the regions between them stay empty and parties never see or load each other. Slot numbers are shared by all dungeon dimensions. A player who gets outside their slot is put back at the start.
+- **Space dimensions are hidden Ad Astra planets.** `data/ctcdungeons/planets/*.json` registers them with Ad Astra, which then applies its gravity, oxygen and temperature; their dimension types use Ad Astra's sky effects (`ad_astra:moon` and so on). At server start the mod adds every dungeon dimension to Ad Astra's `disabledPlanets` (rockets and the ctcships ship cannot pick them), their planet tier (10) is beyond any rocket, and any travel into a dungeon dimension that a run did not start is cancelled (operators excepted). Run mobs are exempt from Ad Astra's air and temperature damage, and its Lunarian trader is kept out. Without Ad Astra the space dimensions still work, with normal gravity and air.
+- **Arenas.** An arena run plans its zones, boss zone and spawn platform when it starts. Asteroids are not planned: each chunk computes them from the run seed, so neighbouring chunks always agree, in any order and on any thread. Every second the run sends next waves, marks cleared zones, puts mobs that strayed or fell back in their zone, and points idle mobs at the nearest player.
+- **Layout.** A slot is a 9 x 9 grid of 48-block cells. A run is a random tree of rooms grown from the centre cell; the boss room is the dead end farthest from the start. The layout is fixed when the run starts and saved with it.
+- **Lazy generation.** Nothing is built up front. The chunk generator looks up the run of a chunk's slot and places only the part of the room template and tunnels inside that chunk. Rooms nobody walks to never generate.
+- **Main thread.** Run logic ticks on the server thread like any other dimension. Mob counts are capped per room and per run, and mobs only spawn when a player enters a room.
+- **Cleanup.** A finished run's slot is not reused until the next server start. At startup, before the dimension loads, the region files of all slots without a saved run are deleted. A server session can start 4096 runs; fewer if a world border is set, because the dungeon dimension shares the overworld's border and only slots inside it are used.
+
+The source layout follows this: `world/` (slot geometry, layouts, chunk generator, arena builder and generator), `run/` (run state, manager, events, commands), `data/` (tier, arena and room definitions), `compat/` (Ad Astra hooks).
+
+## Building rooms
+
+1. In a creative world, build the room as a closed box:
+   - at most 48 x 48 blocks, with even width and depth of at least 8;
+   - the bottom layer of the template is the floor; walls are one block thick on the outline; at least 6 blocks high;
+   - use Dungeon Stone and Dungeon Lamps for the shell, so players cannot dig out.
+2. Leave the middle 4 blocks of every wall free of decoration, 4 blocks up from the floor. The generator cuts a doorway there on each side that has a tunnel. Rooms are not rotated.
+3. Place markers: a **structure block in Data mode** whose metadata is one of the following. Markers never appear in the dungeon.
+
+   | Metadata | Becomes |
+   | --- | --- |
+   | `spawn` | Where players arrive (start rooms) |
+   | `exit` | A Dungeon Exit: at once in a start room, after the boss dies in a boss room |
+   | `mob` | A possible mob position |
+   | `boss` | The boss position (boss rooms) |
+   | `chest`, `chest <north\|east\|south\|west>` | A chest with the tier's common loot, facing that way |
+   | `treasure`, `treasure <direction>` | A chest with the tier's treasure loot |
+   | `ore` | A random ore of the tier |
+
+4. Save it with a structure block in Save mode, copy the `.nbt` from `<world>/generated/<ns>/structures/` to `data/<ns>/structure/room/`, and add a `ctcdungeons/room/<name>.json` for it.
+5. Preview with `/place template <ns>:room/<name>`, and check the whole pool with `/ctcdungeons selftest <tier>`.
+
+The six rooms shipped now are plain placeholder boxes made by [tools/make_placeholder_assets.py](tools/make_placeholder_assets.py), which also draws the placeholder textures.
+
+## Building
+
+Java 21 is required (the Gradle toolchain downloads it if needed).
+
+```bash
+./gradlew build            # jar in build/libs/
+./gradlew runClient        # dev client
+./gradlew runServer        # dev server
+./gradlew installToPack    # copy the jar into ../../modpack/mods/ (then run `packwiz refresh` there)
+```
+
+## Testing
+
+`/ctcdungeons selftest <tier>` starts a run without players, generates every room, and checks: every room and tunnel generated, the start room has an exit, chests carry loot tables, ore rooms contain ores, mobs spawn, the boss spawns, and killing it completes the run, drops loot and opens the exit. The result is printed to the command source and the log. For an arena tier it checks the spawn platform and its exit, every zone asteroid with its chest and ores, the waves, and the boss kill.
+
+To test space arenas with Ad Astra in a dev run, copy Ad Astra and its dependencies (Resourceful Lib, Resourceful
+Config, Common Storage Lib) into `run/mods`.
+
+For a dev server driven from a script, put this into `run/server.properties` and use [tools/rcon.py](tools/rcon.py):
+
+```properties
+enable-rcon=true
+rcon.port=25591
+rcon.password=devtest
+```
+
+```bash
+python tools/rcon.py "ctcdungeons selftest 1" "ctcdungeons selftest 2" "ctcdungeons selftest 3" "ctcdungeons selftest ctcdungeons:arena_moon"
+```
+
+## License
+
+All rights reserved. The dungeon system is our own design and code; it was inspired by how Vault Hunters structures its vaults, and contains no code or assets from it.

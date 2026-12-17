@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "ctcdungeons:dungeon_stone",
+    "ctcdungeons:dungeon_lamp",
+    "ctcdungeons:dungeon_exit"
+  ]
+}

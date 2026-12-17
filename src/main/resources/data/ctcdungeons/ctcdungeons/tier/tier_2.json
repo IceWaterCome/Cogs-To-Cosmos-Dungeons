@@ -1,0 +1,74 @@
+{
+  "tier": 2,
+  "rooms": 12,
+  "time_seconds": 1200,
+  "mobs_per_room": 6,
+  "health_multiplier": 1.5,
+  "damage_multiplier": 1.25,
+  "mobs": [
+    {
+      "id": "minecraft:husk",
+      "weight": 10
+    },
+    {
+      "id": "minecraft:stray",
+      "weight": 8
+    },
+    {
+      "id": "minecraft:cave_spider",
+      "weight": 6
+    },
+    {
+      "id": "minecraft:vindicator",
+      "weight": 3
+    },
+    {
+      "id": "minecraft:witch",
+      "weight": 2
+    }
+  ],
+  "bosses": [
+    {
+      "entity": "minecraft:ravager",
+      "health": 160,
+      "damage_multiplier": 1.0
+    }
+  ],
+  "ores": [
+    {
+      "id": "minecraft:iron_ore",
+      "weight": 10
+    },
+    {
+      "id": "minecraft:gold_ore",
+      "weight": 8
+    },
+    {
+      "id": "create:zinc_ore",
+      "weight": 8
+    },
+    {
+      "id": "minecraft:redstone_ore",
+      "weight": 8
+    },
+    {
+      "id": "minecraft:lapis_ore",
+      "weight": 6
+    },
+    {
+      "id": "minecraft:diamond_ore",
+      "weight": 3
+    },
+    {
+      "id": "ad_astra:deepslate_desh_ore",
+      "weight": 5
+    }
+  ],
+  "common_loot": "ctcdungeons:chests/tier_2_common",
+  "treasure_loot": "ctcdungeons:chests/tier_2_treasure",
+  "boss_loot": "ctcdungeons:boss/tier_2",
+  "combat_weight": 6,
+  "ore_weight": 2,
+  "treasure_weight": 2,
+  "advancement": "ctcdungeons:dungeons/tier_2"
+}

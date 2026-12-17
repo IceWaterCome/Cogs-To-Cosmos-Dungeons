@@ -1,0 +1,10 @@
+{
+  "type": "ctcdungeons:orbit",
+  "generator": {
+    "type": "ctcdungeons:dungeon",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "ctcdungeons:dungeon"
+    }
+  }
+}

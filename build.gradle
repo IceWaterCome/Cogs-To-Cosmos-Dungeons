@@ -1,0 +1,91 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    // Optional: oxygen and temperature hooks, hiding the dungeon planets. Only used when Ad Astra is installed.
+    // For dev runs with Ad Astra, put its jar and its dependencies into run/mods.
+    compileOnly "maven.modrinth:ad-astra:${ad_astra_version}"
+}
+
+neoForge {
+    version = neo_version
+
+    runs {
+        client {
+            client()
+            // Dev-only debug bridge (put ctcdebug.jar into run/mods); port 25601 so it does not clash with Prism
+            systemProperty 'ctcdebug.enabled', 'true'
+            systemProperty 'ctcdebug.port', '25601'
+            if (findProperty('quickPlay')) {
+                programArguments.addAll('--quickPlaySingleplayer', findProperty('quickPlay').toString())
+            }
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+// Expand gradle.properties values into neoforge.mods.toml
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version_range: minecraft_version_range,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Copy the built jar into a local modpack checkout for testing (fixed file name so packwiz keeps one entry).
+// Default: the workspace layout <root>/mods/<this repo> + <root>/modpack. Override with -PpackDir=<path>.
+// Run `packwiz refresh` in the modpack afterwards. Releases reach the pack through GitHub Releases instead.
+tasks.register('installToPack', Copy) {
+    group = 'modpack'
+    description = 'Copies the mod jar into <packDir>/mods/'
+    dependsOn tasks.named('jar')
+    from(tasks.named('jar').flatMap { it.archiveFile })
+    into file("${findProperty('packDir') ?: '../../modpack'}/mods")
+    rename { "${mod_id}.jar" }
+}

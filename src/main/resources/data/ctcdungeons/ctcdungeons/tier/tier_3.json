@@ -1,0 +1,93 @@
+{
+  "tier": 3,
+  "rooms": 16,
+  "time_seconds": 1500,
+  "mobs_per_room": 7,
+  "health_multiplier": 2.0,
+  "damage_multiplier": 1.5,
+  "mobs": [
+    {
+      "id": "minecraft:wither_skeleton",
+      "weight": 8
+    },
+    {
+      "id": "minecraft:husk",
+      "weight": 8
+    },
+    {
+      "id": "minecraft:stray",
+      "weight": 8
+    },
+    {
+      "id": "minecraft:vindicator",
+      "weight": 5
+    },
+    {
+      "id": "minecraft:blaze",
+      "weight": 4
+    },
+    {
+      "id": "minecraft:piglin_brute",
+      "weight": 2
+    }
+  ],
+  "bosses": [
+    {
+      "entity": "minecraft:ravager",
+      "health": 300,
+      "damage_multiplier": 1.5,
+      "weight": 10
+    },
+    {
+      "entity": "minecraft:piglin_brute",
+      "health": 250,
+      "damage_multiplier": 2.0,
+      "weight": 6
+    }
+  ],
+  "ores": [
+    {
+      "id": "minecraft:gold_ore",
+      "weight": 8
+    },
+    {
+      "id": "minecraft:redstone_ore",
+      "weight": 8
+    },
+    {
+      "id": "minecraft:lapis_ore",
+      "weight": 6
+    },
+    {
+      "id": "minecraft:diamond_ore",
+      "weight": 8
+    },
+    {
+      "id": "minecraft:emerald_ore",
+      "weight": 4
+    },
+    {
+      "id": "minecraft:ancient_debris",
+      "weight": 1
+    },
+    {
+      "id": "ad_astra:deepslate_desh_ore",
+      "weight": 6
+    },
+    {
+      "id": "ad_astra:deepslate_ostrum_ore",
+      "weight": 4
+    },
+    {
+      "id": "ad_astra:deepslate_calorite_ore",
+      "weight": 2
+    }
+  ],
+  "common_loot": "ctcdungeons:chests/tier_3_common",
+  "treasure_loot": "ctcdungeons:chests/tier_3_treasure",
+  "boss_loot": "ctcdungeons:boss/tier_3",
+  "combat_weight": 6,
+  "ore_weight": 2,
+  "treasure_weight": 2,
+  "advancement": "ctcdungeons:dungeons/tier_3"
+}

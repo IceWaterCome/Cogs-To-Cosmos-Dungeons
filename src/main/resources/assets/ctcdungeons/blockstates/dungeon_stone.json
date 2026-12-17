@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "ctcdungeons:block/dungeon_stone"
+    }
+  }
+}

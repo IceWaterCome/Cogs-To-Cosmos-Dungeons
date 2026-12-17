@@ -1,0 +1,6 @@
+{
+  "type": "ore",
+  "template": "ctcdungeons:room/ore_1",
+  "weight": 10,
+  "min_tier": 1
+}
