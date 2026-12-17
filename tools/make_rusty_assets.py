@@ -243,13 +243,14 @@ def rail_corner():
     for y in range(16):
         for x in range(16):
             c.put(x, y, (0, 0, 0), 0)
-    ties = [math.radians(a) for a in (6, 29, 52, 75)]
+    # Three ties, from just inside the inner rail to just outside the outer one, so they do not crowd at the corner
+    ties = [math.radians(a) for a in (12, 45, 78)]
     for y in range(16):
         for x in range(16):
             dx, dy = 16 - (x + 0.5), 16 - (y + 0.5)
             r, a = math.hypot(dx, dy), math.atan2(dy, dx)
-            if 1.0 <= r <= 15.0 and any(0 <= (a - t0) * r <= 2.0 for t0 in ties):
-                c.put(x, y, shade(WOOD, c.rng.randint(-8, 6) - 10))
+            if 3.0 <= r <= 15.0 and any(abs(a - t0) * r <= 1.1 for t0 in ties):
+                c.put(x, y, shade(WOOD, c.rng.randint(-8, 6)))
     for y in range(16):
         for x in range(16):
             r = math.hypot(16 - (x + 0.5), 16 - (y + 0.5))
