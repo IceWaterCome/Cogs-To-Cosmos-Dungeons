@@ -5,7 +5,7 @@
       "weight": 1,
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "ctcdungeons:launch_site/main",
+        "location": "ctcdungeons:launch_site/meridian",
         "processors": "minecraft:empty",
         "projection": "rigid"
       }

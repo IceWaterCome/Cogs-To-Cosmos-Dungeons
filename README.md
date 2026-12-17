@@ -56,22 +56,19 @@ example "clear the Lunar Asteroid Field".
 
 ### Lost Launch Site
 
-A world structure (`ctcdungeons:lost_launch_site`): an abandoned Create-era launch site, about 81 x 57 blocks and
-45 high. A rocket stands between two gantry towers on a raised pad. Around it: a half-collapsed radar building with a dish;
-a top-heavy control tower (stone plinth, narrow shaft, overhanging glass room) with a switchback stair up its side;
-rusted tanks, a steam engine driving a pump, pipes to the pad; fuel tanks, walkways, crates, a tool shed, and a
-rail loop with spurs and minecarts. Behind: a spare rocket stage on cradles, a pump house on a manifold from the
-fuel tanks, and a windmill pumping water into the tower's tank. Inside: a mezzanine, map tables, bookshelves and a
-line shaft driving a press in the radar building; a workshop, bunks and a control room in the tower. Moss, vines,
-cobwebs and rubble everywhere.
-Chests hold `ctcdungeons:chests/launch_site` loot. A dungeon gate in front of the rocket opens the Earth orbit arena
-(free, unlimited; change it in `tools/make_launch_site.py`, or per world with `/ctcdungeons gate`).
+The Lost Launch Site (`ctcdungeons:lost_launch_site`) uses the Meridian template, 105 x 72 x 91 (X, Y, Z).
+Approach from the south along the marked runway. The orbit gate sits under the brass arch above the steps.
+A four-booster rocket and hammerhead crane overlook the rail hangar, tank farm and wind-driven control tower.
+Climb the service ladders for salvage. The gate and loot use the same settings as the original launch site.
+Create Deco supplies the sheet metal, windows, supports and ladders.
 
 It spawns in plains, sunflower plains, meadows, savannas and deserts
 (`#ctcdungeons:has_structure/lost_launch_site`), one per 40 x 40 chunk cell at most (`spacing` 40, `separation`
 16), and levels the ground under it. `/locate structure ctcdungeons:lost_launch_site` finds one; a quest can point
-there. The template is generated: `python tools/make_launch_site.py` writes
-`data/ctcdungeons/structure/launch_site/main.nbt`.
+there. The template is generated: `python tools/make_meridian.py` writes
+`data/ctcdungeons/structure/launch_site/meridian.nbt`. In a flat test area run
+`/place template ctcdungeons:launch_site/meridian ~-52 ~-5 ~-84` while standing on the ground facing north.
+The original template remains available as `ctcdungeons:launch_site/main`.
 
 Nothing in it is worth mining for machines: the structure is Create Deco sheet metal, supports, windows and ladders
 (they load as air without Create Deco), and every machine part is a rusty decoration block (below). The rails are vanilla.
