@@ -22,7 +22,7 @@ SX, SY, SZ = 81, 48, 57
 GROUND = 4
 SHIFT = 6
 GATE_NBT = {"id": "ctcdungeons:dungeon_gate", "dungeon": "ctcdungeons:arena_orbit", "uses": "unlimited",
-            "cooldown": 0}
+            "cooldown": 0, "protect": 42, "protectDown": 8, "protectUp": 44}
 LOOT = "ctcdungeons:chests/launch_site"
 
 rng = random.Random(20261217)

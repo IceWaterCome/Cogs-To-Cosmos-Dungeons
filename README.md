@@ -44,9 +44,12 @@ but instead of a key it asks for whatever the gate is set to:
 | cost | an item and a count, held in the hand when using the gate; given back if the start is cancelled | free |
 | uses | `unlimited`, `per_player` (once for each player), `once` (once in the world) | `unlimited` |
 | cooldown | seconds between two starts | 0 |
+| protect | half width of a box around the gate, plus how far it reaches down and up; inside it nobody in survival or adventure can break or place blocks (machines acting as players neither), explosions leave the blocks alone and mobs do not grief | off (`8` down, `48` up once set) |
 
-Set them with `/ctcdungeons gate <pos> dungeon|cost|uses|cooldown ...`, or as block entity data
-(`/data merge block <pos> {dungeon: "ctcdungeons:arena_moon", cost: {id: "minecraft:diamond", count: 2}, uses: "per_player", cooldown: 60}`).
+Set them with `/ctcdungeons gate <pos> dungeon|cost|uses|cooldown|protect ...` (`protect <radius> [<down> <up>]`), or
+as block entity data
+(`/data merge block <pos> {dungeon: "ctcdungeons:arena_moon", cost: {id: "minecraft:diamond", count: 2}, uses: "per_player", cooldown: 60, protect: 42}`).
+Creative players are not held back by the protection. It counts while the gate's chunk is loaded.
 `/ctcdungeons gate <pos>` shows them; `/ctcdungeons gate <pos> reset` forgets who used the gate. A start that is
 cancelled before anyone got in does not count as a use. Gates cannot be broken.
 
@@ -65,7 +68,8 @@ fuel tanks, and a windmill pumping water into the tower's tank. Inside: a mezzan
 line shaft driving a press in the radar building; a workshop, bunks and a control room in the tower. Moss, vines,
 cobwebs and rubble everywhere.
 Chests hold `ctcdungeons:chests/launch_site` loot. A dungeon gate in front of the rocket opens the Earth orbit arena
-(free, unlimited; change it in `tools/make_launch_site.py`, or per world with `/ctcdungeons gate`).
+(free, unlimited; change it in `tools/make_launch_site.py`, or per world with `/ctcdungeons gate`). The gate protects
+the whole site (`protect` 42, 8 down, 44 up): it cannot be broken, built on or blown up.
 
 It spawns in plains, sunflower plains, meadows, savannas and deserts
 (`#ctcdungeons:has_structure/lost_launch_site`), one per 40 x 40 chunk cell at most (`spacing` 40, `separation`
@@ -98,7 +102,7 @@ back on the platform with 4 damage.
 | `/ctcdungeons start <dungeon> [players]` | operators | Start a run without altar and key; `<dungeon>` is an id like `ctcdungeons:arena_moon`, or a tier number for the dungeon of that key |
 | `/ctcdungeons list` | operators | Runs in progress; for arenas, each zone and its state |
 | `/ctcdungeons abort <slot>` | operators | End a run and send its players home |
-| `/ctcdungeons gate <pos> [dungeon\|cost\|uses\|cooldown\|reset ...]` | operators | Show or change a dungeon gate's settings |
+| `/ctcdungeons gate <pos> [dungeon\|cost\|uses\|cooldown\|protect\|reset ...]` | operators | Show or change a dungeon gate's settings |
 | `/ctcdungeons selftest <dungeon>` | operators | Generate a run without players and check it end to end (see [Testing](#testing)) |
 
 ## Configuration

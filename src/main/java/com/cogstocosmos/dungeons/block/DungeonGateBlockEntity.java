@@ -22,8 +22,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>Set with {@code /ctcdungeons gate <pos> ...}, or as block entity data ({@code /data merge block}, or saved
  * inside a structure template, so a gate placed by world generation comes with its settings):
  * <pre>
- * {dungeon: "ctcdungeons:arena_moon", cost: {id: "minecraft:diamond", count: 2}, uses: "per_player", cooldown: 60}
+ * {dungeon: "ctcdungeons:arena_moon", cost: {id: "minecraft:diamond", count: 2}, uses: "per_player", cooldown: 60,
+ *  protect: 42, protectDown: 8, protectUp: 48}
  * </pre>
+ * {@code protect} is the half width of a box around the gate (0: none) in which the structure cannot be broken,
+ * from {@code protectDown} blocks below the gate to {@code protectUp} above it; see {@link GateProtection}.
  */
 public class DungeonGateBlockEntity extends BlockEntity {
     /** How often a gate opens. */
@@ -55,6 +58,9 @@ public class DungeonGateBlockEntity extends BlockEntity {
     private final Set<UUID> usedBy = new HashSet<>();
     private boolean used;
     private long lastUse = Long.MIN_VALUE;
+    private int protectRadius;
+    private int protectDown = 8;
+    private int protectUp = 48;
 
     public DungeonGateBlockEntity(BlockPos pos, BlockState state) {
         super(CtcDungeons.DUNGEON_GATE_ENTITY.get(), pos, state);
@@ -74,6 +80,54 @@ public class DungeonGateBlockEntity extends BlockEntity {
 
     public int cooldownSeconds() {
         return cooldownSeconds;
+    }
+
+    public int protectRadius() {
+        return protectRadius;
+    }
+
+    public int protectDown() {
+        return protectDown;
+    }
+
+    public int protectUp() {
+        return protectUp;
+    }
+
+    public void setProtection(int radius, int down, int up) {
+        protectRadius = Math.max(0, radius);
+        protectDown = Math.max(0, down);
+        protectUp = Math.max(0, up);
+        setChanged();
+    }
+
+    /** Whether this gate's box covers a position. */
+    public boolean protects(BlockPos pos) {
+        if (protectRadius <= 0) {
+            return false;
+        }
+        BlockPos gate = getBlockPos();
+        int dy = pos.getY() - gate.getY();
+        return Math.abs(pos.getX() - gate.getX()) <= protectRadius && Math.abs(pos.getZ() - gate.getZ()) <= protectRadius
+                && dy >= -protectDown && dy <= protectUp;
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        GateProtection.add(this);
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        GateProtection.remove(this);
+    }
+
+    @Override
+    public void onChunkUnloaded() {
+        super.onChunkUnloaded();
+        GateProtection.remove(this);
     }
 
     public void setDungeon(ResourceLocation dungeon) {
@@ -160,6 +214,9 @@ public class DungeonGateBlockEntity extends BlockEntity {
         if (lastUse != Long.MIN_VALUE) {
             tag.putLong("lastUse", lastUse);
         }
+        tag.putInt("protect", protectRadius);
+        tag.putInt("protectDown", protectDown);
+        tag.putInt("protectUp", protectUp);
     }
 
     @Override
@@ -176,5 +233,8 @@ public class DungeonGateBlockEntity extends BlockEntity {
             usedBy.add(NbtUtils.loadUUID(element));
         }
         lastUse = tag.contains("lastUse") ? tag.getLong("lastUse") : Long.MIN_VALUE;
+        protectRadius = Math.max(0, tag.getInt("protect"));
+        protectDown = tag.contains("protectDown") ? Math.max(0, tag.getInt("protectDown")) : 8;
+        protectUp = tag.contains("protectUp") ? Math.max(0, tag.getInt("protectUp")) : 48;
     }
 }

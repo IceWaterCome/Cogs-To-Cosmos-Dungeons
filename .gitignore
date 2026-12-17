@@ -1,7 +1,7 @@
-.gradle/
-build/
-run/
-runs/
-out/
+/.gradle/
+/build/
+/run/
+/runs/
+/out/
 .idea/
 *.iml
