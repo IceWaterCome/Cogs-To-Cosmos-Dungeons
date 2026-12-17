@@ -40,7 +40,7 @@ public final class RustyBlocks {
                     Block.box(2, 13, 2, 14, 16, 14))), metal().noOcclusion());
     public static final DeferredBlock<RustyPipeBlock> PIPE = register("rusty_pipe", RustyPipeBlock::new,
             metal().noOcclusion());
-    public static final DeferredBlock<Block> TANK = register("rusty_tank", Block::new, metal());
+    public static final DeferredBlock<RustyTankBlock> TANK = register("rusty_tank", RustyTankBlock::new, metal());
     public static final DeferredBlock<RustyShapedBlock> PRESS = register("rusty_press",
             p -> new RustyShapedBlock(p, Shapes.or(Block.box(0, 10, 0, 16, 16, 16), Block.box(3, 2, 3, 13, 10, 13),
                     Block.box(2, 0, 2, 14, 2, 14))), metal().noOcclusion());
@@ -52,10 +52,10 @@ public final class RustyBlocks {
             metal().noOcclusion());
     public static final DeferredBlock<RustyFacingBlock> BEARING = register("rusty_bearing",
             p -> new RustyFacingBlock(p, Shapes.block()), metal());
-    public static final DeferredBlock<RustyFacingBlock> SAIL_FRAME = register("rusty_sail_frame",
-            p -> new RustyFacingBlock(p, Block.box(0, 6, 0, 16, 9, 16)), wood().noOcclusion());
-    public static final DeferredBlock<RustyFacingBlock> TORN_SAIL = register("torn_sail",
-            p -> new RustyFacingBlock(p, Block.box(0, 6, 0, 16, 9, 16)),
+    public static final DeferredBlock<RustySailBlock> SAIL_FRAME = register("rusty_sail_frame",
+            p -> new RustySailBlock(p, Block.box(0, 6, 0, 16, 9, 16), false), wood().noOcclusion());
+    public static final DeferredBlock<RustySailBlock> TORN_SAIL = register("torn_sail",
+            p -> new RustySailBlock(p, Block.box(0, 6, 0, 16, 9, 16), true),
             wood().noOcclusion().sound(SoundType.WOOL));
     public static final DeferredBlock<RustyFacingBlock> HAND_CRANK = register("rusty_hand_crank",
             p -> new RustyFacingBlock(p, Block.box(5, 0, 5, 11, 9, 11)), wood().noOcclusion());

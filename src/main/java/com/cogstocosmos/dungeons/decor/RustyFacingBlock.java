@@ -16,7 +16,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A part that points one way (pump, engine, bearing, sail, crank); {@code shape} is given pointing up. */
 public class RustyFacingBlock extends DirectionalBlock {
-    private final VoxelShape up;
+    protected final VoxelShape up;
     private final Map<Direction, VoxelShape> shapes = new EnumMap<>(Direction.class);
 
     public RustyFacingBlock(Properties properties, VoxelShape up) {

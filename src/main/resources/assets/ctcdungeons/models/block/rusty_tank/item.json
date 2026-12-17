@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "side": "ctcdungeons:block/rusty_tank/side_tblr_0",
+    "top": "ctcdungeons:block/rusty_tank/top_tblr_0",
+    "bottom": "ctcdungeons:block/rusty_tank/top_tblr_0"
+  }
+}

@@ -125,7 +125,7 @@ class Canvas:
                         self.darken(x, y, 40)
 
     def save(self, name):
-        os.makedirs(TEX, exist_ok=True)
+        os.makedirs(os.path.dirname(os.path.join(TEX, name)), exist_ok=True)
         image = Image.new("RGBA", (16, 16))
         image.putdata([p for row in self.px for p in row])
         image.save(os.path.join(TEX, name + ".png"))
@@ -178,24 +178,6 @@ def textures():
         c.hline(y, 22)
     c.save("rusty_pipe")
 
-    c = Canvas(7, COPPER, 10)
-    c.rust(6, 3.2, color=PATINA, strength=0.75)
-    c.rust(3, 2.4, color=RUST, strength=0.7)
-    c.streaks(5, PATINA)
-    c.hline(0, 34)
-    c.hline(15, 34)
-    c.vline(0, 22)
-    for x in (2, 6, 10, 14):
-        c.rivet(x, 1)
-        c.rivet(x, 13)
-    c.save("rusty_tank")
-
-    c = Canvas(8, COPPER, 8)
-    c.rust(5, 3.0, color=PATINA, strength=0.7)
-    c.border(30, 2)
-    c.circle(8, 8, 3, 4.2, shade(COPPER, -40))
-    c.save("rusty_tank_top")
-
     c = plate(9, base=shade(IRON, -12), rust=4)
     for x in (4, 8, 12):
         c.vline(x, 16)
@@ -220,17 +202,6 @@ def textures():
     c.circle(8, 8, 4, 6.5, shade(IRON, -26))
     c.circle(8, 8, 0, 2.5, RUST, 0.8)
     c.save("rusty_bearing")
-
-    c = Canvas(14, CANVAS, 8)
-    c.rust(4, 3.5, color=(150, 132, 100), strength=0.5)
-    c.rust(2, 2.0, color=RUST, strength=0.35)
-    for y in range(16):
-        for x in range(16):
-            if x in (0, 15) or y in (0, 15):
-                if c.rng.random() < 0.45:
-                    c.put(x, y, (0, 0, 0), 0)
-    c.holes(3)
-    c.save("torn_sail")
 
     c = Canvas(15, WOOD, 8)
     for y in range(16):
@@ -266,25 +237,25 @@ def rail_straight():
 
 
 def rail_corner():
-    """Rails turning from the south edge to the east edge, as the game's curved rail model expects."""
+    """Rails turning from the south edge to the east edge, as the game's curved rail model expects: two arcs around
+    the south-east corner (the straight rails sit 5 pixels either side of the middle), with radial ties."""
     c = Canvas(17, (0, 0, 0), 0)
     for y in range(16):
         for x in range(16):
             c.put(x, y, (0, 0, 0), 0)
-    for k in range(5):
-        a = math.radians(9 + k * 18)
-        for r10 in range(10, 150):
-            r = r10 / 10
-            x, y = int(16 - r * math.cos(a)), int(16 - r * math.sin(a))
-            c.put(x, y, shade(WOOD, c.rng.randint(-10, 6)))
-            x2, y2 = int(16 - r * math.cos(a + 0.09)), int(16 - r * math.sin(a + 0.09))
-            c.put(x2, y2, shade(WOOD, -10))
-    for radius in (2.5, 13.5):
-        for y in range(16):
-            for x in range(16):
-                d = math.hypot(x + 0.5 - 16, y + 0.5 - 16)
-                if radius - 1 <= d < radius + 1:
-                    c.put(x, y, shade(IRON, (10 if d < radius else -14) + c.rng.randint(-6, 6)))
+    ties = [math.radians(a) for a in (6, 29, 52, 75)]
+    for y in range(16):
+        for x in range(16):
+            dx, dy = 16 - (x + 0.5), 16 - (y + 0.5)
+            r, a = math.hypot(dx, dy), math.atan2(dy, dx)
+            if 1.0 <= r <= 15.0 and any(0 <= (a - t0) * r <= 2.0 for t0 in ties):
+                c.put(x, y, shade(WOOD, c.rng.randint(-8, 6) - 10))
+    for y in range(16):
+        for x in range(16):
+            r = math.hypot(16 - (x + 0.5), 16 - (y + 0.5))
+            for radius in (3.0, 13.0):
+                if radius - 1.0 <= r < radius + 1.0:
+                    c.put(x, y, shade(IRON, (10 if r < radius else -14) + c.rng.randint(-6, 6)))
                     if c.rng.random() < 0.45:
                         c.tint(x, y, RUST, 0.8)
     return c
@@ -345,20 +316,24 @@ def models():
     shaft = el((6, 0, 6), (10, 16, 10), {"side": "axle", "up": "end", "down": "end"})
     model("rusty_shaft", {"axle": t("rusty_axle"), "end": t("rusty_axle_end"), "particle": t("rusty_axle")}, [shaft])
 
-    cog = [shaft, el((2, 6, 2), (14, 10, 14), "cog"), el((2, 6, 2), (14, 10, 14), "cog", ("y", 45)),
-           el((-1, 6.5, 6.5), (17, 9.5, 9.5), "cog"), el((6.5, 6.5, -1), (9.5, 9.5, 17), "cog"),
-           el((-1, 6.5, 6.5), (17, 9.5, 9.5), "cog", ("y", 45)),
-           el((-1, 6.5, 6.5), (17, 9.5, 9.5), "cog", ("y", -45)),
-           el((5, 5.5, 5), (11, 10.5, 11), "cog")]
+    # Overlapping disks and crossing teeth would share top and bottom faces and flicker (z-fighting), so each one
+    # is a little thinner than the one before.
+    def bars(length, angles_x, angles_z):
+        out = []
+        for k, (along, angle) in enumerate([("x", a) for a in angles_x] + [("z", a) for a in angles_z]):
+            y0, y1 = 6.5 + 0.06 * k, 9.5 - 0.06 * k
+            lo, hi = 8 - length / 2, 8 + length / 2
+            f, t2 = ((lo, y0, 6.5), (hi, y1, 9.5)) if along == "x" else ((6.5, y0, lo), (9.5, y1, hi))
+            out.append(el(f, t2, "cog", ("y", angle) if angle else None))
+        return out
+
+    cog = [shaft, el((2, 6, 2), (14, 10, 14), "cog"), el((2, 6.04, 2), (14, 9.96, 14), "cog", ("y", 45)),
+           el((5, 5.5, 5), (11, 10.5, 11), "cog")] + bars(18, (0, 45, -45), (0,))
     cog_tex = {"axle": t("rusty_axle"), "end": t("rusty_axle_end"), "cog": t("rusty_cog"), "particle": t("rusty_cog")}
     model("rusty_cogwheel", cog_tex, cog)
 
-    large = [shaft, el((-2, 6, -2), (18, 10, 18), "cog"), el((-2, 6, -2), (18, 10, 18), "cog", ("y", 45)),
-             el((3, 5, 3), (13, 11, 13), "cog")]
-    for angle in (0, 22.5, 45, -22.5, -45):
-        large.append(el((-7, 6.5, 6.5), (23, 9.5, 9.5), "cog", ("y", angle) if angle else None))
-    for angle in (0, 22.5, -22.5):
-        large.append(el((6.5, 6.5, -7), (9.5, 9.5, 23), "cog", ("y", angle) if angle else None))
+    large = [shaft, el((-2, 6, -2), (18, 10, 18), "cog"), el((-2, 6.04, -2), (18, 9.96, 18), "cog", ("y", 45)),
+             el((3, 5, 3), (13, 11, 13), "cog")] + bars(30, (0, 22.5, 45, -22.5, -45), (0, 22.5, -22.5))
     model("rusty_large_cogwheel", cog_tex, large)
 
     model("rusty_gearbox", {"plate": t("rusty_plate"), "hole": t("rusty_gearbox"), "particle": t("rusty_plate")},
@@ -371,10 +346,7 @@ def models():
 
     model("rusty_pump", {"plate": t("rusty_plate"), "pipe": t("rusty_pipe"), "particle": t("rusty_plate")},
           [el((3, 3, 3), (13, 13, 13), "plate"), el((2, 0, 2), (14, 3, 14), "pipe"), el((2, 13, 2), (14, 16, 14), "pipe"),
-           el((6, 13, 0), (10, 15, 3), "plate")])
-
-    write(os.path.join(MODELS, "rusty_tank.json"), {"parent": "block/cube_bottom_top", "textures": {
-        "side": t("rusty_tank"), "top": t("rusty_tank_top"), "bottom": t("rusty_tank_top")}})
+           el((6, 13.5, 0), (10, 15, 2), "plate")])
 
     model("rusty_press", {"side": t("rusty_press"), "top": t("rusty_gearbox"), "head": t("rusty_press_head"),
                           "particle": t("rusty_press")},
@@ -394,12 +366,6 @@ def models():
     model("rusty_bearing", {"plate": t("rusty_plate"), "top": t("rusty_bearing"), "hole": t("rusty_gearbox"),
                             "particle": t("rusty_plate")},
           [el((0, 0, 0), (16, 16, 16), {"side": "plate", "up": "top", "down": "hole"})])
-
-    frame = [el((0, 6, 0), (16, 9, 2), "wood"), el((0, 6, 14), (16, 9, 16), "wood"),
-             el((0, 6, 2), (2, 9, 14), "wood"), el((14, 6, 2), (16, 9, 14), "wood")]
-    model("rusty_sail_frame", {"wood": t("rusty_wood"), "particle": t("rusty_wood")}, frame)
-    model("torn_sail", {"wood": t("rusty_wood"), "canvas": t("torn_sail"), "particle": t("torn_sail")},
-          frame + [el((2, 7, 2), (14, 8, 14), "canvas", faces=("up", "down"))], cutout=True)
 
     model("rusty_hand_crank", {"plate": t("rusty_plate"), "wood": t("rusty_wood"), "particle": t("rusty_wood")},
           [el((5, 0, 5), (11, 2, 11), "plate"), el((7, 2, 7), (9, 8, 9), "wood"), el((7, 6, 9), (9, 8, 15), "wood"),
@@ -427,10 +393,9 @@ def state(name, variants):
 def blockstates():
     for name in ("rusty_shaft", "rusty_cogwheel", "rusty_large_cogwheel", "rusty_gearbox"):
         state(name, {f"axis={a}": {"model": t(name).replace("block/", "block/"), **r} for a, r in AXIS.items()})
-    for name in ("rusty_pump", "rusty_steam_engine", "rusty_bearing", "rusty_sail_frame", "torn_sail",
-                 "rusty_hand_crank"):
+    for name in ("rusty_pump", "rusty_steam_engine", "rusty_bearing", "rusty_hand_crank"):
         state(name, {f"facing={f}": {"model": t(name), **r} for f, r in FACING.items()})
-    for name in ("rusty_tank", "rusty_press", "rusty_basin"):
+    for name in ("rusty_press", "rusty_basin"):
         state(name, {"": {"model": t(name)}})
     parts = [{"apply": {"model": t("rusty_pipe_core")}}]
     for f, r in FACING.items():
@@ -475,8 +440,9 @@ def items():
             write(os.path.join(ITEMS, name + ".json"),
                   {"parent": "item/generated", "textures": {"layer0": t("rusty_rail")}})
         else:
-            write(os.path.join(ITEMS, name + ".json"), {"parent": "ctcdungeons:block/" + name
-                                                        if name != "rusty_pipe" else t("rusty_pipe_core")})
+            parent = {"rusty_pipe": t("rusty_pipe_core"), "rusty_tank": t("rusty_tank/item"),
+                      "rusty_sail_frame": t("sail/frame_item"), "torn_sail": t("sail/sail_item")}.get(name, t(name))
+            write(os.path.join(ITEMS, name + ".json"), {"parent": parent})
 
 
 def lang():
@@ -493,10 +459,167 @@ def lang():
             out.write("\n")
 
 
+# ---------------------------------------------------------------- connected tanks and sails
+#
+# A tank face shows a seam only along the edges where no other tank block continues; a sail shows frame bars only
+# where no other sail continues. Each face (tank) or edge (sail) is its own multipart piece chosen by the block's six
+# connection flags, and each piece picks one of a few weighted, randomly placed damage variants.
+
+DIRS = {"north": (0, 0, -1), "south": (0, 0, 1), "west": (-1, 0, 0), "east": (1, 0, 0), "up": (0, 1, 0),
+        "down": (0, -1, 0)}
+NAME_OF = {v: k for k, v in DIRS.items()}
+EDGES = ("top", "bottom", "left", "right")
+TANK_VARIANTS = ((0, 5), (1, 2), (2, 1))  # (variant, weight): clean, streaked, dented and holed
+SAIL_VARIANTS = ((0, 4), (1, 2), (2, 1))  # a few holes, a long tear, shredded
+
+
+def turn(direction, rot):
+    """Where a model direction ends up under a block state rotation (x first, then y, as the game does)."""
+    x, y, z = DIRS[direction]
+    for _ in range(rot.get("x", 0) // 90):
+        x, y, z = x, z, -y
+    for _ in range(rot.get("y", 0) // 90):
+        x, z = -z, x
+    return NAME_OF[(x, y, z)]
+
+
+def masks():
+    """Every combination of edges that get a seam or bar, as a short name like 'tbl-'."""
+    for bits in range(16):
+        edges = [EDGES[i] for i in range(4) if bits & (1 << i)]
+        yield edges, "".join(e[0] if e in edges else "-" for e in EDGES)
+
+
+def tank_face(material, variant, edges):
+    c = Canvas(100 + variant * 10 + (material == "top"), COPPER, 10)
+    c.rust(6, 3.2, color=PATINA, strength=0.75)
+    c.rust(3, 2.4, color=RUST, strength=0.7)
+    if variant == 1:
+        c.streaks(9, PATINA)
+        c.streaks(5, RUST_DARK)
+        c.rust(4, 2.5, color=RUST_DARK, strength=0.6)
+    if variant == 2:
+        for (x, y) in ((5, 6), (6, 6), (5, 7), (6, 7), (7, 7), (6, 8), (10, 10), (11, 10)):
+            c.put(x, y, shade(HOLE, c.rng.randint(-6, 6)))
+        for (x, y) in ((4, 5), (5, 5), (7, 6), (8, 7), (7, 8), (5, 8), (4, 7), (9, 9), (12, 10), (10, 11), (11, 11)):
+            c.put(x, y, shade(RUST_LIGHT, c.rng.randint(-10, 10)))
+        c.circle(11.5, 4.5, 0, 2.6, shade(COPPER, -36), 0.6)
+    run = {"top": [(x, 0) for x in range(16)], "bottom": [(x, 15) for x in range(16)],
+           "left": [(0, y) for y in range(16)], "right": [(15, y) for y in range(16)]}
+    inner = {"top": (0, 1), "bottom": (0, -1), "left": (1, 0), "right": (-1, 0)}
+    for edge in edges:
+        for x, y in run[edge]:
+            c.darken(x, y, 40)
+        if material == "side":
+            dx, dy = inner[edge]
+            for k, (x, y) in enumerate(run[edge]):
+                c.darken(x + dx, y + dy, 12)
+                if k % 4 == 2:
+                    c.rivet(x + dx, y + dy)
+        else:
+            dx, dy = inner[edge]
+            for x, y in run[edge]:
+                c.darken(x + dx, y + dy, 22)
+    return c
+
+
+def sail_canvas(variant):
+    c = Canvas(200 + variant, CANVAS, 8)
+    c.rust(4, 3.5, color=(150, 132, 100), strength=0.5)
+    c.rust(2, 2.0, color=RUST, strength=0.35)
+    if variant == 0:
+        c.holes(2, 1.3)
+    elif variant == 1:
+        for x in range(16):
+            y = int(5 + 4 * math.sin(x / 3.0) + c.rng.randint(0, 1))
+            for dy in range(-1, 2):
+                c.put(x, y + dy, (0, 0, 0), 0)
+            c.darken(x, y + 2, 40)
+            c.darken(x, y - 2, 40)
+        c.holes(1, 1.2)
+    else:
+        for x in range(16):
+            if x % 5 in (1, 2) or c.rng.random() < 0.15:
+                for y in range(16):
+                    if y > 3 + (x * 7) % 5 or c.rng.random() < 0.2:
+                        c.put(x, y, (0, 0, 0), 0)
+    return c
+
+
+def connected():
+    for material in ("side", "top"):
+        for edges, name in masks():
+            for variant, _ in TANK_VARIANTS:
+                tex = f"rusty_tank/{material}_{name}_{variant}"
+                face = tank_face(material, variant, edges)
+                face.save(tex)
+                if material == "side":
+                    plane = {"from": [0, 0, 0], "to": [16, 16, 0],
+                             "faces": {"north": {"texture": "#t", "cullface": "north"}}}
+                else:
+                    plane = {"from": [0, 16, 0], "to": [16, 16, 16],
+                             "faces": {"up": {"texture": "#t", "cullface": "up"}}}
+                write(os.path.join(MODELS, tex + ".json"),
+                      {"parent": "block/block", "textures": {"t": t(tex), "particle": t(tex)}, "elements": [plane]})
+    full = "tblr"
+    write(os.path.join(MODELS, "rusty_tank", "item.json"), {"parent": "block/cube_bottom_top", "textures": {
+        "side": t(f"rusty_tank/side_{full}_0"), "top": t(f"rusty_tank/top_{full}_0"),
+        "bottom": t(f"rusty_tank/top_{full}_0")}})
+
+    # Which world direction each texture edge of a face looks at (default uv, then the piece's rotation)
+    parts = []
+    faces = [(f, {"y": r}, "side", {"top": "up", "bottom": "down", "left": "east", "right": "west"})
+             for f, r in (("north", 0), ("east", 90), ("south", 180), ("west", 270))]
+    faces += [("up", {}, "top", {"top": "north", "bottom": "south", "left": "west", "right": "east"}),
+              ("down", {"x": 180}, "top", {"top": "north", "bottom": "south", "left": "west", "right": "east"})]
+    for face, rot, material, looks in faces:
+        for edges, name in masks():
+            when = {face: "false"}
+            for edge in EDGES:
+                when[turn(looks[edge], rot)] = "false" if edge in edges else "true"
+            apply = [{"model": t(f"rusty_tank/{material}_{name}_{v}"), "weight": w, **rot} for v, w in TANK_VARIANTS]
+            parts.append({"when": when, "apply": apply})
+    write(os.path.join(STATES, "rusty_tank.json"), {"multipart": parts})
+
+    # Sails: pieces drawn for facing up; bars on the north/south edges run the full width, west/east bars stop
+    # short of the corners and get corner pieces when the bar across is missing, so no two bars overlap.
+    wood = {"wood": t("rusty_wood"), "particle": t("rusty_wood")}
+    pieces = {"bar_north": ((0, 6, 0), (16, 9, 2)), "bar_south": ((0, 6, 14), (16, 9, 16)),
+              "bar_west": ((0, 6, 2), (2, 9, 14)), "bar_east": ((14, 6, 2), (16, 9, 14)),
+              "corner_west_north": ((0, 6, 0), (2, 9, 2)), "corner_west_south": ((0, 6, 14), (2, 9, 16)),
+              "corner_east_north": ((14, 6, 0), (16, 9, 2)), "corner_east_south": ((14, 6, 14), (16, 9, 16))}
+    for piece, (f, to) in pieces.items():
+        model("sail/" + piece, wood, [el(f, to, "wood")])
+    for variant, _ in SAIL_VARIANTS:
+        sail_canvas(variant).save(f"sail/canvas_{variant}")
+        model(f"sail/canvas_{variant}", {"canvas": t(f"sail/canvas_{variant}"), "particle": t(f"sail/canvas_{variant}")},
+              [el((0, 7, 0), (16, 8, 16), "canvas", faces=("up", "down"))], cutout=True)
+    bars = [el(*pieces[p], "wood") for p in ("bar_north", "bar_south", "bar_west", "bar_east")]
+    model("sail/frame_item", wood, bars)
+    model("sail/sail_item", {**wood, "canvas": t("sail/canvas_0")},
+          bars + [el((2, 7, 2), (14, 8, 14), "canvas", faces=("up", "down"))], cutout=True)
+
+    for block, canvas in (("rusty_sail_frame", False), ("torn_sail", True)):
+        parts = []
+        for facing, rot in FACING.items():
+            for side in ("north", "south", "west", "east"):
+                parts.append({"when": {"facing": facing, turn(side, rot): "false"},
+                              "apply": {"model": t("sail/bar_" + side), **rot}})
+            for side in ("west", "east"):
+                for end in ("north", "south"):
+                    parts.append({"when": {"facing": facing, turn(side, rot): "false", turn(end, rot): "true"},
+                                  "apply": {"model": t(f"sail/corner_{side}_{end}"), **rot}})
+            if canvas:
+                parts.append({"when": {"facing": facing},
+                              "apply": [{"model": t(f"sail/canvas_{v}"), "weight": w, **rot} for v, w in SAIL_VARIANTS]})
+        write(os.path.join(STATES, block + ".json"), {"multipart": parts})
+
+
 if __name__ == "__main__":
     textures()
     models()
     blockstates()
+    connected()
     items()
     lang()
     print("rusty blocks written")

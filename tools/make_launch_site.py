@@ -1213,6 +1213,48 @@ def decorate():
             new = (target, {k: v for k, v in props.items() if k in keep})
         if new:
             b.blocks[pos] = (new[0], new[1], None)
+    wear_windmill()
+    join()
+
+
+def wear_windmill():
+    """Storms took some of the sails: a few are gone, and the tip of one arm broke off."""
+    sails = [pos for pos, (name, _, _) in b.blocks.items() if name == "ctcdungeons:torn_sail"]
+    for pos in sails:
+        if rng.random() < 0.18:
+            b.blocks[pos] = ("minecraft:air", {}, None)
+    frames = [pos for pos, (name, _, _) in b.blocks.items() if name == "ctcdungeons:rusty_sail_frame"]
+    tip = max(frames, key=lambda p: p[1])  # top of the upper arm
+    for pos, (name, _, _) in list(b.blocks.items()):
+        if name in ("ctcdungeons:torn_sail", "ctcdungeons:rusty_sail_frame") and pos[1] >= tip[1] - 1 \
+                and abs(pos[0] - tip[0]) <= 2 and pos[2] == tip[2]:
+            b.blocks[pos] = ("minecraft:air", {}, None)
+
+
+def join():
+    """Sets the connection flags of tanks and sails, which pick their connected textures."""
+    def kind(name):
+        return {"ctcdungeons:rusty_tank": "tank", "ctcdungeons:torn_sail": "sail",
+                "ctcdungeons:rusty_sail_frame": "frame"}.get(name)
+
+    steps = {"north": (0, 0, -1), "south": (0, 0, 1), "west": (-1, 0, 0), "east": (1, 0, 0), "up": (0, 1, 0),
+             "down": (0, -1, 0)}
+    for (x, y, z), (name, props, nbt) in list(b.blocks.items()):
+        own = kind(name)
+        if not own:
+            continue
+        new = dict(props)
+        for side, (dx, dy, dz) in steps.items():
+            other = b.blocks.get((x + dx, y + dy, z + dz))
+            other = kind(other[0]) if other else None
+            if own == "tank":
+                ok = other == "tank"
+            elif own == "sail":
+                ok = other in ("sail", "frame")
+            else:
+                ok = other == "frame"
+            new[side] = "true" if ok else "false"
+        b.blocks[(x, y, z)] = (name, new, nbt)
 
 
 def save():

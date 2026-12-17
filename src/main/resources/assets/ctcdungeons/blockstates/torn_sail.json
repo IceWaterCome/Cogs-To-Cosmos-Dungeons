@@ -1,30 +1,662 @@
 {
-  "variants": {
-    "facing=up": {
-      "model": "ctcdungeons:block/torn_sail"
+  "multipart": [
+    {
+      "when": {
+        "facing": "up",
+        "north": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_north"
+      }
     },
-    "facing=down": {
-      "model": "ctcdungeons:block/torn_sail",
-      "x": 180
+    {
+      "when": {
+        "facing": "up",
+        "south": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_south"
+      }
     },
-    "facing=north": {
-      "model": "ctcdungeons:block/torn_sail",
-      "x": 90
+    {
+      "when": {
+        "facing": "up",
+        "west": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_west"
+      }
     },
-    "facing=south": {
-      "model": "ctcdungeons:block/torn_sail",
-      "x": 90,
-      "y": 180
+    {
+      "when": {
+        "facing": "up",
+        "east": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_east"
+      }
     },
-    "facing=east": {
-      "model": "ctcdungeons:block/torn_sail",
-      "x": 90,
-      "y": 90
+    {
+      "when": {
+        "facing": "up",
+        "west": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_west_north"
+      }
     },
-    "facing=west": {
-      "model": "ctcdungeons:block/torn_sail",
-      "x": 90,
-      "y": 270
+    {
+      "when": {
+        "facing": "up",
+        "west": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_west_south"
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "east": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_east_north"
+      }
+    },
+    {
+      "when": {
+        "facing": "up",
+        "east": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_east_south"
+      }
+    },
+    {
+      "when": {
+        "facing": "up"
+      },
+      "apply": [
+        {
+          "model": "ctcdungeons:block/sail/canvas_0",
+          "weight": 4
+        },
+        {
+          "model": "ctcdungeons:block/sail/canvas_1",
+          "weight": 2
+        },
+        {
+          "model": "ctcdungeons:block/sail/canvas_2",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "down",
+        "south": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_north",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "north": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_south",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "west": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_west",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "east": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_east",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "west": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_west_north",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "west": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_west_south",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "east": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_east_north",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "down",
+        "east": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_east_south",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "down"
+      },
+      "apply": [
+        {
+          "model": "ctcdungeons:block/sail/canvas_0",
+          "weight": 4,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/sail/canvas_1",
+          "weight": 2,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/sail/canvas_2",
+          "weight": 1,
+          "x": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "north",
+        "down": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_north",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "up": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_south",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "west": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_west",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "east": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_east",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "west": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_west_north",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "west": "false",
+        "up": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_west_south",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "east": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_east_north",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "east": "false",
+        "up": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_east_south",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": [
+        {
+          "model": "ctcdungeons:block/sail/canvas_0",
+          "weight": 4,
+          "x": 90
+        },
+        {
+          "model": "ctcdungeons:block/sail/canvas_1",
+          "weight": 2,
+          "x": 90
+        },
+        {
+          "model": "ctcdungeons:block/sail/canvas_2",
+          "weight": 1,
+          "x": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "south",
+        "down": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_north",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "up": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_south",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "east": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_west",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "west": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_east",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "east": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_west_north",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "east": "false",
+        "up": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_west_south",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "west": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_east_north",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "west": "false",
+        "up": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_east_south",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": [
+        {
+          "model": "ctcdungeons:block/sail/canvas_0",
+          "weight": 4,
+          "x": 90,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/sail/canvas_1",
+          "weight": 2,
+          "x": 90,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/sail/canvas_2",
+          "weight": 1,
+          "x": 90,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "east",
+        "down": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_north",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "up": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_south",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "north": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_west",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "south": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_east",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "north": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_west_north",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "north": "false",
+        "up": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_west_south",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "south": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_east_north",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "south": "false",
+        "up": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_east_south",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": [
+        {
+          "model": "ctcdungeons:block/sail/canvas_0",
+          "weight": 4,
+          "x": 90,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/sail/canvas_1",
+          "weight": 2,
+          "x": 90,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/sail/canvas_2",
+          "weight": 1,
+          "x": 90,
+          "y": 90
+        }
+      ]
+    },
+    {
+      "when": {
+        "facing": "west",
+        "down": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_north",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "up": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_south",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "south": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_west",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "north": "false"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/bar_east",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "south": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_west_north",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "south": "false",
+        "up": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_west_south",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "north": "false",
+        "down": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_east_north",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "north": "false",
+        "up": "true"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/sail/corner_east_south",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": [
+        {
+          "model": "ctcdungeons:block/sail/canvas_0",
+          "weight": 4,
+          "x": 90,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/sail/canvas_1",
+          "weight": 2,
+          "x": 90,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/sail/canvas_2",
+          "weight": 1,
+          "x": 90,
+          "y": 270
+        }
+      ]
     }
-  }
+  ]
 }
