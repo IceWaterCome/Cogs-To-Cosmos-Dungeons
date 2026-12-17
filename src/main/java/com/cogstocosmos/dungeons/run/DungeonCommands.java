@@ -77,16 +77,6 @@ public final class DungeonCommands {
                                 .then(Commands.literal("cooldown")
                                         .then(Commands.argument("seconds", IntegerArgumentType.integer(0, 86400))
                                                 .executes(c -> gate(c, gate -> gate.setCooldownSeconds(IntegerArgumentType.getInteger(c, "seconds"))))))
-                                .then(Commands.literal("protect")
-                                        .then(Commands.argument("radius", IntegerArgumentType.integer(0, 128))
-                                                .executes(c -> gate(c, gate -> gate.setProtection(
-                                                        IntegerArgumentType.getInteger(c, "radius"), gate.protectDown(), gate.protectUp())))
-                                                .then(Commands.argument("down", IntegerArgumentType.integer(0, 128))
-                                                        .then(Commands.argument("up", IntegerArgumentType.integer(0, 384))
-                                                                .executes(c -> gate(c, gate -> gate.setProtection(
-                                                                        IntegerArgumentType.getInteger(c, "radius"),
-                                                                        IntegerArgumentType.getInteger(c, "down"),
-                                                                        IntegerArgumentType.getInteger(c, "up"))))))))
                                 .then(Commands.literal("reset").executes(c -> gate(c, DungeonGateBlockEntity::resetUses))))));
     }
 
@@ -115,8 +105,7 @@ public final class DungeonCommands {
                 gate.dungeon() == null ? "-" : gate.dungeon().toString(),
                 gate.cost().isEmpty() ? Component.literal("-")
                         : Component.literal(gate.cost().getCount() + " x ").append(gate.cost().getHoverName()),
-                gate.uses().key(), gate.cooldownSeconds(), gate.protectRadius() <= 0 ? "-"
-                        : gate.protectRadius() + " (-" + gate.protectDown() + " / +" + gate.protectUp() + ")"), true);
+                gate.uses().key(), gate.cooldownSeconds()), true);
         return 1;
     }
 

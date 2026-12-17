@@ -5,6 +5,7 @@ import com.cogstocosmos.dungeons.block.DungeonGateBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import com.cogstocosmos.dungeons.block.DungeonAltarBlock;
 import com.cogstocosmos.dungeons.block.DungeonExitBlock;
+import com.cogstocosmos.dungeons.decor.RustyBlocks;
 import com.cogstocosmos.dungeons.item.DungeonKeyItem;
 import com.cogstocosmos.dungeons.run.DungeonEvents;
 import com.cogstocosmos.dungeons.world.DungeonChunkGenerator;
@@ -104,6 +105,7 @@ public final class CtcDungeons {
                         output.accept(DUNGEON_STONE_ITEM.get());
                         output.accept(DUNGEON_LAMP_ITEM.get());
                         output.accept(DUNGEON_EXIT_ITEM.get());
+                        RustyBlocks.items().forEach(item -> output.accept(item.get()));
                     })
                     .build());
 
@@ -114,6 +116,7 @@ public final class CtcDungeons {
     public CtcDungeons(IEventBus modBus, ModContainer container) {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
+        RustyBlocks.register(modBus);
         TABS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         CHUNK_GENERATORS.register(modBus);

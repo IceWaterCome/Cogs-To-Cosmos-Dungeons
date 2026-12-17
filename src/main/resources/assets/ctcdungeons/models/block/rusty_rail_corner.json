@@ -1,0 +1,7 @@
+{
+  "parent": "block/rail_curved",
+  "textures": {
+    "rail": "ctcdungeons:block/rusty_rail_corner"
+  },
+  "render_type": "minecraft:cutout"
+}

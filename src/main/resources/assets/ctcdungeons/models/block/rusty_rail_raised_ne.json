@@ -1,0 +1,7 @@
+{
+  "parent": "block/template_rail_raised_ne",
+  "textures": {
+    "rail": "ctcdungeons:block/rusty_rail"
+  },
+  "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "block/rail_flat",
+  "textures": {
+    "rail": "ctcdungeons:block/rusty_rail"
+  },
+  "render_type": "minecraft:cutout"
+}

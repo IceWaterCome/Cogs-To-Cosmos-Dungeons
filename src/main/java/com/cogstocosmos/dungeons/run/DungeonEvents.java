@@ -13,7 +13,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RespawnAnchorBlock;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import com.cogstocosmos.dungeons.block.GateProtection;
 import net.neoforged.neoforge.event.entity.EntityMobGriefingEvent;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -53,7 +52,6 @@ public final class DungeonEvents {
         bus.addListener(DungeonEvents::onMobGriefing);
         bus.addListener(DungeonEvents::onExplosion);
         bus.addListener(DungeonEvents::onEntityJoin);
-        GateProtection.register(bus);
     }
 
     /** Ad Astra's wandering trader of the Moon; it would come to dungeon planets too. */

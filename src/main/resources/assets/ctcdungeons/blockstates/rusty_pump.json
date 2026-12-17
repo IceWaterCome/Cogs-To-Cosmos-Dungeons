@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "ctcdungeons:block/rusty_pump"
+    },
+    "facing=down": {
+      "model": "ctcdungeons:block/rusty_pump",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "ctcdungeons:block/rusty_pump",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "ctcdungeons:block/rusty_pump",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "ctcdungeons:block/rusty_pump",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "ctcdungeons:block/rusty_pump",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

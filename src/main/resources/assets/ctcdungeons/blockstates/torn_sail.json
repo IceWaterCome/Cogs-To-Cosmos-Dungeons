@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "ctcdungeons:block/torn_sail"
+    },
+    "facing=down": {
+      "model": "ctcdungeons:block/torn_sail",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "ctcdungeons:block/torn_sail",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "ctcdungeons:block/torn_sail",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "ctcdungeons:block/torn_sail",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "ctcdungeons:block/torn_sail",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

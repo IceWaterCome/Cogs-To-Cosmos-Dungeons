@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "ctcdungeons:block/rusty_shaft"
+    },
+    "axis=x": {
+      "model": "ctcdungeons:block/rusty_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "ctcdungeons:block/rusty_shaft",
+      "x": 90
+    }
+  }
+}

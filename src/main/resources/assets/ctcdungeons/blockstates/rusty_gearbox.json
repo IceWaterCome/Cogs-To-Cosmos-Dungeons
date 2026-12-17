@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "ctcdungeons:block/rusty_gearbox"
+    },
+    "axis=x": {
+      "model": "ctcdungeons:block/rusty_gearbox",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "ctcdungeons:block/rusty_gearbox",
+      "x": 90
+    }
+  }
+}

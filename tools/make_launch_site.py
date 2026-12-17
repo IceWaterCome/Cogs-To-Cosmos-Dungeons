@@ -6,7 +6,9 @@ Run from the repository root:  python tools/make_launch_site.py
 An abandoned Create-era rocket launch site: a rocket between two gantry towers on a raised pad, a radar building
 with a dish on the left, a control tower with a glass room on the right, walkways between them, pipes, crates and
 a rail loop around it all, overgrown with moss and vines. A dungeon gate in front of the rocket opens the Earth
-orbit arena. The build uses Create blocks; without Create they load as air.
+orbit arena. It is drawn with Create blocks, then decorate() swaps every functional or valuable part for decoration:
+Create Deco sheet metal, supports, windows and ladders for the structure, and the mod's own rusty look-alikes
+(ctcdungeons:rusty_*) for the machines and rails, which drop nothing. Without Create Deco its blocks load as air.
 
 The template is 81 x 48 x 57 (x, y, z). y = 4 is ground level: the structure is placed 4 blocks down
 (start_height -4), so the foundation sits in the ground. The front faces south (+z).
@@ -22,7 +24,7 @@ SX, SY, SZ = 81, 48, 57
 GROUND = 4
 SHIFT = 6
 GATE_NBT = {"id": "ctcdungeons:dungeon_gate", "dungeon": "ctcdungeons:arena_orbit", "uses": "unlimited",
-            "cooldown": 0, "protect": 42, "protectDown": 8, "protectUp": 44}
+            "cooldown": 0}
 LOOT = "ctcdungeons:chests/launch_site"
 
 rng = random.Random(20261217)
@@ -1157,6 +1159,62 @@ def girders():
             b.blocks[(x, y, z)] = (name, new, nbt)
 
 
+# Structure blocks that become Create Deco blocks (properties dropped unless noted in decorate())
+DECO_STRUCTURE = {
+    "create:andesite_casing": "createdeco:andesite_sheet_metal",
+    "create:copper_casing": "createdeco:copper_sheet_metal",
+    "create:brass_casing": "createdeco:brass_sheet_metal",
+    "create:industrial_iron_block": "createdeco:industrial_iron_sheet_metal",
+    "minecraft:iron_block": "createdeco:iron_sheet_metal",
+    "create:industrial_iron_window": "createdeco:industrial_iron_window",
+}
+# Machine parts that become rusty look-alikes, keeping the named properties
+RUSTY = {
+    "create:shaft": ("ctcdungeons:rusty_shaft", ("axis",)),
+    "create:cogwheel": ("ctcdungeons:rusty_cogwheel", ("axis",)),
+    "create:large_cogwheel": ("ctcdungeons:rusty_large_cogwheel", ("axis",)),
+    "create:gearbox": ("ctcdungeons:rusty_gearbox", ("axis",)),
+    "create:andesite_encased_shaft": ("ctcdungeons:rusty_gearbox", ("axis",)),
+    "create:clutch": ("ctcdungeons:rusty_gearbox", ("axis",)),
+    "create:mechanical_pump": ("ctcdungeons:rusty_pump", ("facing",)),
+    "create:fluid_pipe": ("ctcdungeons:rusty_pipe", ("north", "south", "west", "east", "up", "down")),
+    "create:fluid_tank": ("ctcdungeons:rusty_tank", ()),
+    "create:mechanical_press": ("ctcdungeons:rusty_press", ()),
+    "create:basin": ("ctcdungeons:rusty_basin", ()),
+    "create:windmill_bearing": ("ctcdungeons:rusty_bearing", ("facing",)),
+    "create:sail_frame": ("ctcdungeons:rusty_sail_frame", ("facing",)),
+    "create:white_sail": ("ctcdungeons:torn_sail", ("facing",)),
+    "create:hand_crank": ("ctcdungeons:rusty_hand_crank", ("facing",)),
+    "minecraft:rail": ("ctcdungeons:rusty_rail", ("shape",)),
+}
+OPPOSITE = {"north": "south", "south": "north", "west": "east", "east": "west", "up": "down", "down": "up"}
+
+
+def decorate():
+    """Swaps the functional and valuable blocks for decoration, so the site cannot be mined for machines."""
+    for pos, (name, props, nbt) in list(b.blocks.items()):
+        new = None
+        if name in DECO_STRUCTURE:
+            new = (DECO_STRUCTURE[name], {"axis": "y"} if name.endswith(("casing", "_block")) else {})
+        elif name == "create:metal_girder":
+            facing = "east" if props.get("x") == "true" else "south" if props.get("z") == "true" else "up"
+            new = ("createdeco:industrial_iron_support", {"facing": facing})
+        elif name == "create:andesite_ladder":
+            new = ("createdeco:industrial_iron_ladder", {"facing": props.get("facing", "north")})
+        elif name == "create:steam_engine":
+            face = props.get("face", "floor")
+            new = ("ctcdungeons:rusty_steam_engine",
+                   {"facing": {"floor": "up", "ceiling": "down"}.get(face, props.get("facing", "north"))})
+        elif name == "create:fluid_valve":
+            facing = props.get("facing", "north")
+            new = ("ctcdungeons:rusty_pipe", {facing: "true", OPPOSITE[facing]: "true"})
+        elif name in RUSTY:
+            target, keep = RUSTY[name]
+            new = (target, {k: v for k, v in props.items() if k in keep})
+        if new:
+            b.blocks[pos] = (new[0], new[1], None)
+
+
 def save():
     palette, index, blocks = [], {}, []
     for (x, y, z), (name, props, nbt) in sorted(b.blocks.items(), key=lambda item: (item[0][1], item[0][2], item[0][0])):
@@ -1208,4 +1266,5 @@ if __name__ == "__main__":
     vines()
     girders()
     connect()
+    decorate()
     save()
