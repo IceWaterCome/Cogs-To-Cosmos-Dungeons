@@ -26,6 +26,10 @@ def _payload(value):
         return 1, struct.pack(">b", int(value))
     if isinstance(value, int):
         return 3, struct.pack(">i", value)
+    if isinstance(value, tuple):
+        return 11, struct.pack(">i", len(value)) + b"".join(struct.pack(">i", item) for item in value)
+    if isinstance(value, float):
+        return 6, struct.pack(">d", value)
     if isinstance(value, str):
         raw = value.encode("utf-8")
         return 8, struct.pack(">H", len(raw)) + raw

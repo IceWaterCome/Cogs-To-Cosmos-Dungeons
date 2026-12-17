@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ctcdungeons:lost_launch_site",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 482917305,
+    "spacing": 40,
+    "separation": 16
+  }
+}

@@ -51,5 +51,6 @@
   "message.ctcdungeons.gate_cooldown": "入口将在 %s 秒后再次开启",
   "message.ctcdungeons.gate_cost": "入口需要 %s 个%s：请拿在手上",
   "message.ctcdungeons.not_a_gate": "该方块不是副本入口",
-  "message.ctcdungeons.gate_info": "入口：副本 %s，费用 %s，次数 %s，冷却 %s 秒"
+  "message.ctcdungeons.gate_info": "入口：副本 %s，费用 %s，次数 %s，冷却 %s 秒",
+  "structure.ctcdungeons.lost_launch_site": "失落的发射场"
 }

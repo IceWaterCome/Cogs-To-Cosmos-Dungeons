@@ -54,6 +54,25 @@ When the boss of a dungeon dies, every member in the run gets the dungeon's `adv
 `ctcdungeons:dungeons/<dungeon>`, hidden, with no toast). A quest checks for it with an advancement task, for
 example "clear the Lunar Asteroid Field".
 
+### Lost Launch Site
+
+A world structure (`ctcdungeons:lost_launch_site`): an abandoned Create-era launch site, about 81 x 57 blocks and
+45 high. A rocket stands between two gantry towers on a raised pad. Around it: a half-collapsed radar building with a dish;
+a top-heavy control tower (stone plinth, narrow shaft, overhanging glass room) with a switchback stair up its side;
+Create fluid tanks, a steam engine driving a pump, pipes to the pad; fuel tanks, walkways, crates, a tool shed, and a
+rail loop with spurs and minecarts. Behind: a spare rocket stage on cradles, a pump house on a manifold from the
+fuel tanks, and a windmill pumping water into the tower's tank. Inside: a mezzanine, map tables, bookshelves and a
+line shaft driving a press in the radar building; a workshop, bunks and a control room in the tower. Moss, vines,
+cobwebs and rubble everywhere.
+Chests hold `ctcdungeons:chests/launch_site` loot. A dungeon gate in front of the rocket opens the Earth orbit arena
+(free, unlimited; change it in `tools/make_launch_site.py`, or per world with `/ctcdungeons gate`).
+
+It spawns in plains, sunflower plains, meadows, savannas and deserts
+(`#ctcdungeons:has_structure/lost_launch_site`), one per 40 x 40 chunk cell at most (`spacing` 40, `separation`
+16), and levels the ground under it. `/locate structure ctcdungeons:lost_launch_site` finds one; a quest can point
+there. The template is generated: `python tools/make_launch_site.py` writes
+`data/ctcdungeons/structure/launch_site/main.nbt`. It uses Create blocks, which load as air without Create.
+
 ### Space arenas
 
 `ctcdungeons:arena_orbit`, `ctcdungeons:arena_moon` and `ctcdungeons:arena_mars` are arenas. They have no key: a

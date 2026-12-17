@@ -51,5 +51,6 @@
   "message.ctcdungeons.gate_cooldown": "The gate opens again in %s seconds",
   "message.ctcdungeons.gate_cost": "The gate asks for %s x %s: hold it in your hand",
   "message.ctcdungeons.not_a_gate": "That block is not a dungeon gate",
-  "message.ctcdungeons.gate_info": "Gate: dungeon %s, cost %s, uses %s, cooldown %s s"
+  "message.ctcdungeons.gate_info": "Gate: dungeon %s, cost %s, uses %s, cooldown %s s",
+  "structure.ctcdungeons.lost_launch_site": "Lost Launch Site"
 }
