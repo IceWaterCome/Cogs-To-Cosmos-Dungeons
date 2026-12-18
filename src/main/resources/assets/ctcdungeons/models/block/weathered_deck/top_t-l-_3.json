@@ -1,0 +1,27 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "t": "ctcdungeons:block/weathered_deck/top_t-l-_3",
+    "particle": "ctcdungeons:block/weathered_deck/top_t-l-_3"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        16,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#t",
+          "cullface": "up"
+        }
+      }
+    }
+  ]
+}

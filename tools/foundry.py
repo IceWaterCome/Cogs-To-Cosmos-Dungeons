@@ -11,7 +11,6 @@ STEEL = (84, 88, 92)
 EDGE = (154, 155, 147)
 GOLD = (195, 132, 58)
 COPPER = (164, 86, 49)
-OXIDE = (66, 117, 102)
 CLEAR = (0, 0, 0, 0)
 
 
@@ -85,106 +84,6 @@ def panel(seed):
     t.wear(7)
     for x in (3, 28):
         for y in (3, 28):
-            t.rivet(x, y)
-    return t
-
-
-def machinery():
-    for i, name in enumerate(("plate", "gearbox", "bearing", "cog", "engine", "press", "press_head",
-                              "basin", "pipe", "axle", "axle_end", "wood")):
-        t = panel(i)
-        if name in ("bearing", "gearbox", "cog", "axle_end"):
-            if name == "cog":
-                t = Tile(GOLD, i)
-                for y in range(32):
-                    for x in range(32):
-                        t.dot(x, y, shade(GOLD, 35-(x+y)*1.35))
-                t.wear(6)
-            t.ring(0, 13, INK)
-            t.ring(8, 12, GOLD if name != "gearbox" else COPPER)
-            t.ring(9, 10, (244, 187, 93))
-            t.ring(5, 7, EDGE if name != "cog" else GOLD)
-            for x, y in ((6, 16), (16, 6), (26, 16), (16, 26)):
-                t.rivet(x, y)
-            if name == "bearing":
-                t.ring(0, 4, COPPER)
-            if name == "axle_end":
-                t.bevel(12, 12, 8, 8, EDGE)
-                t.rect(15, 14, 16, 17, INK)
-        elif name in ("pipe", "axle", "wood"):
-            for x in range(32):
-                if name == "wood":
-                    c = shade((106, 65, 38), t.rng.randrange(-20, 20))
-                else:
-                    c = shade(COPPER if name == "pipe" else STEEL, [0, 12, 36, 60, 28, 8, -7, -17, -24, -37, -52, -54][(x-10)%12])
-                for y in range(32):
-                    t.dot(x, y, shade(c, t.rng.randrange(-5, 6)))
-            t.wear(5, OXIDE if name == "pipe" else (100, 60, 38))
-            if name != "wood":
-                for y in ((0, 8, 21, 29) if name == "pipe" else (1, 28)):
-                    for j, c in enumerate((INK, GOLD, shade(GOLD, -60))):
-                        t.rect(0, y+j, 31, y+j, c)
-        elif name == "engine":
-            for y in range(7, 25, 4):
-                t.bevel(5, y, 22, 4, COPPER)
-            t.rect(14, 6, 17, 25, INK)
-            t.rect(15, 6, 16, 25, GOLD)
-        elif name == "basin":
-            t.bevel(2, 2, 28, 28, EDGE)
-            t.bevel(5, 5, 22, 22, INK)
-            t.ring(4, 6, STEEL)
-            t.wear(8, OXIDE)
-        elif name.startswith("press"):
-            for y in (5, 21):
-                t.rect(0, y-1, 31, y+5, INK)
-                for x in range(32):
-                    for k in range(5):
-                        if (x+k)%10 < 5:
-                            t.dot(x, y+k, shade(GOLD, -k*8))
-            t.bevel(10, 11, 12, 10, EDGE)
-        else:
-            for y in range(10, 23, 4):
-                t.rect(8, y, 23, y+2, EDGE)
-                t.rect(8, y, 23, y+1, INK)
-        t.save("rusty_"+name)
-
-
-def sheet(material, variant, edges, deck=False):
-    # Matching, unframed margins on every continuous edge, including mixed variants.
-    base = (91, 94, 94) if deck else (147, 82, 55)
-    t = Tile(base, 131+variant+(material == "top")*5)
-    for _ in range(40):
-        x, y = t.rng.randrange(2, 26), t.rng.randrange(2, 28)
-        t.rect(x, y, x+t.rng.randrange(1, 5), y+t.rng.randrange(2), shade(base, t.rng.randrange(-10, 10)))
-    if deck:
-        for y in range(3, 31, 8):
-            for x in range(3, 31, 8):
-                for k in range(3):
-                    u = x+k if (x+y)%16 else x+2-k
-                    t.dot(u, y+k, shade(base, 14))
-                    t.dot(u, y+k+1, shade(base, -17))
-    t.wear([1, 7, 12][variant], COPPER if deck else OXIDE)
-    if variant == 1:
-        for x in (8, 10, 22):
-            for y in range(5, t.rng.randrange(12, 28)):
-                t.dot(x, y, shade(base, y-32))
-    if variant == 2 and deck:
-        for k in range(10):
-            t.dot(10+k, 21-k//2, shade(STEEL, -40))
-            t.dot(10+k, 22-k//2, EDGE)
-    elif variant == 2:
-        for x, y in ((11, 13), (14, 15), (21, 23)):
-            t.ring(0, 3, COPPER, x, y)
-            t.ring(0, 2, INK, x, y)
-    for edge in edges:
-        for k in range(32):
-            for d, c in enumerate((INK, EDGE, STEEL, shade(STEEL, -21), INK)):
-                x, y = {"top": (k, d), "bottom": (k, 31-d), "left": (d, k), "right": (31-d, k)}[edge]
-                distances = {"top": y, "bottom": 31-y, "left": x, "right": 31-x}
-                if min(distances[e] for e in edges) == d:
-                    t.dot(x, y, c)
-        for k in (7, 24):
-            x, y = {"top": (k, 2), "bottom": (k, 29), "left": (2, k), "right": (29, k)}[edge]
             t.rivet(x, y)
     return t
 

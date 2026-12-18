@@ -20,11 +20,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class RustyPipeBlock extends Block {
     public static final MapCodec<RustyPipeBlock> CODEC = simpleCodec(RustyPipeBlock::new);
     private static final Map<Direction, BooleanProperty> ARMS = PipeBlock.PROPERTY_BY_DIRECTION;
-    private static final VoxelShape CORE = box(4, 4, 4, 12, 12, 12);
+    private static final VoxelShape CORE = box(5, 5, 5, 11, 11, 11);
+    private static final VoxelShape ELBOW = box(4, 4, 4, 12, 12, 12);
     private static final Map<Direction, VoxelShape> ARM_SHAPES = Map.of(
-            Direction.NORTH, box(5, 5, 0, 11, 11, 4), Direction.SOUTH, box(5, 5, 12, 11, 11, 16),
-            Direction.WEST, box(0, 5, 5, 4, 11, 11), Direction.EAST, box(12, 5, 5, 16, 11, 11),
-            Direction.DOWN, box(5, 0, 5, 11, 4, 11), Direction.UP, box(5, 12, 5, 11, 16, 11));
+            Direction.NORTH, box(5, 5, 0, 11, 11, 5), Direction.SOUTH, box(5, 5, 11, 11, 11, 16),
+            Direction.WEST, box(0, 5, 5, 5, 11, 11), Direction.EAST, box(11, 5, 5, 16, 11, 11),
+            Direction.DOWN, box(5, 0, 5, 11, 5, 11), Direction.UP, box(5, 11, 5, 11, 16, 11));
 
     public RustyPipeBlock(Properties properties) {
         super(properties);
@@ -47,13 +48,20 @@ public class RustyPipeBlock extends Block {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        int count = 0;
+        Direction.Axis firstAxis = null;
+        boolean turns = false;
         VoxelShape shape = CORE;
         for (Map.Entry<Direction, BooleanProperty> arm : ARMS.entrySet()) {
             if (state.getValue(arm.getValue())) {
+                count++;
+                Direction.Axis axis = arm.getKey().getAxis();
+                if (firstAxis == null) firstAxis = axis;
+                else if (firstAxis != axis) turns = true;
                 shape = Shapes.or(shape, ARM_SHAPES.get(arm.getKey()));
             }
         }
-        return shape;
+        return count == 2 && turns ? Shapes.or(shape, ELBOW) : shape;
     }
 
     @Override

@@ -80,7 +80,7 @@ Look-alikes of machine parts for the ruins around dungeon entrances: shaft, cogw
 pipe, tank, press, basin, steam engine, bearing, sail frame, torn sail and hand crank
 (`ctcdungeons:rusty_*`, `ctcdungeons:torn_sail`). They do nothing and they drop
 nothing when broken. They are in the creative tab for building more ruins. Models and textures are drawn by
-`python tools/make_rusty_assets.py` (Python 3, standard library only). The script regenerates the 32 px machine, deck, dungeon and key textures using [foundry.py](tools/foundry.py). Weathered steel decks connect to adjacent decks on all six sides. Entrance structures should use only these and other decorative
+`python tools/make_rusty_assets.py` (Python 3, standard library only). The script draws 16 px weathered machinery and plating with [weathered.py](tools/weathered.py) and 32 px dungeon, key and sail textures with [foundry.py](tools/foundry.py). Weathered steel decks connect to adjacent decks on all six sides. Entrance structures should use only these and other decorative
 blocks, so a ruin is never a free source of machines or metal.
 
 ### Space arenas

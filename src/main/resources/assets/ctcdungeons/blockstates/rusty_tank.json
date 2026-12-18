@@ -10,16 +10,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_----_0",
-          "weight": 5,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_----_1",
-          "weight": 2,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_----_2",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_----_3",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_----_4",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_----_5",
           "weight": 1,
           "y": 0
         }
@@ -35,16 +50,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_t---_0",
-          "weight": 5,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t---_1",
-          "weight": 2,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t---_2",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t---_3",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t---_4",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t---_5",
           "weight": 1,
           "y": 0
         }
@@ -60,16 +90,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b--_0",
-          "weight": 5,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b--_1",
-          "weight": 2,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b--_2",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b--_3",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b--_4",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b--_5",
           "weight": 1,
           "y": 0
         }
@@ -85,16 +130,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb--_0",
-          "weight": 5,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb--_1",
-          "weight": 2,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb--_2",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb--_3",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb--_4",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb--_5",
           "weight": 1,
           "y": 0
         }
@@ -110,16 +170,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_--l-_0",
-          "weight": 5,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_--l-_1",
-          "weight": 2,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_--l-_2",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--l-_3",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--l-_4",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--l-_5",
           "weight": 1,
           "y": 0
         }
@@ -135,16 +210,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-l-_0",
-          "weight": 5,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-l-_1",
-          "weight": 2,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-l-_2",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-l-_3",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-l-_4",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-l-_5",
           "weight": 1,
           "y": 0
         }
@@ -160,16 +250,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_-bl-_0",
-          "weight": 5,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-bl-_1",
-          "weight": 2,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-bl-_2",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-bl-_3",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-bl-_4",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-bl-_5",
           "weight": 1,
           "y": 0
         }
@@ -185,16 +290,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_tbl-_0",
-          "weight": 5,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tbl-_1",
-          "weight": 2,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tbl-_2",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tbl-_3",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tbl-_4",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tbl-_5",
           "weight": 1,
           "y": 0
         }
@@ -210,16 +330,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_---r_0",
-          "weight": 5,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_---r_1",
-          "weight": 2,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_---r_2",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_---r_3",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_---r_4",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_---r_5",
           "weight": 1,
           "y": 0
         }
@@ -235,16 +370,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_t--r_0",
-          "weight": 5,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t--r_1",
-          "weight": 2,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t--r_2",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t--r_3",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t--r_4",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t--r_5",
           "weight": 1,
           "y": 0
         }
@@ -260,16 +410,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b-r_0",
-          "weight": 5,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b-r_1",
-          "weight": 2,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b-r_2",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b-r_3",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b-r_4",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b-r_5",
           "weight": 1,
           "y": 0
         }
@@ -285,16 +450,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb-r_0",
-          "weight": 5,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb-r_1",
-          "weight": 2,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb-r_2",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb-r_3",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb-r_4",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb-r_5",
           "weight": 1,
           "y": 0
         }
@@ -310,16 +490,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_--lr_0",
-          "weight": 5,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_--lr_1",
-          "weight": 2,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_--lr_2",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--lr_3",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--lr_4",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--lr_5",
           "weight": 1,
           "y": 0
         }
@@ -335,16 +530,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-lr_0",
-          "weight": 5,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-lr_1",
-          "weight": 2,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-lr_2",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-lr_3",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-lr_4",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-lr_5",
           "weight": 1,
           "y": 0
         }
@@ -360,16 +570,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_-blr_0",
-          "weight": 5,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-blr_1",
-          "weight": 2,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-blr_2",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-blr_3",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-blr_4",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-blr_5",
           "weight": 1,
           "y": 0
         }
@@ -385,16 +610,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_tblr_0",
-          "weight": 5,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tblr_1",
-          "weight": 2,
+          "weight": 1,
           "y": 0
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tblr_2",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tblr_3",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tblr_4",
+          "weight": 1,
+          "y": 0
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tblr_5",
           "weight": 1,
           "y": 0
         }
@@ -410,16 +650,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_----_0",
-          "weight": 5,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_----_1",
-          "weight": 2,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_----_2",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_----_3",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_----_4",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_----_5",
           "weight": 1,
           "y": 90
         }
@@ -435,16 +690,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_t---_0",
-          "weight": 5,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t---_1",
-          "weight": 2,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t---_2",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t---_3",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t---_4",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t---_5",
           "weight": 1,
           "y": 90
         }
@@ -460,16 +730,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b--_0",
-          "weight": 5,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b--_1",
-          "weight": 2,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b--_2",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b--_3",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b--_4",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b--_5",
           "weight": 1,
           "y": 90
         }
@@ -485,16 +770,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb--_0",
-          "weight": 5,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb--_1",
-          "weight": 2,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb--_2",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb--_3",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb--_4",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb--_5",
           "weight": 1,
           "y": 90
         }
@@ -510,16 +810,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_--l-_0",
-          "weight": 5,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_--l-_1",
-          "weight": 2,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_--l-_2",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--l-_3",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--l-_4",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--l-_5",
           "weight": 1,
           "y": 90
         }
@@ -535,16 +850,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-l-_0",
-          "weight": 5,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-l-_1",
-          "weight": 2,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-l-_2",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-l-_3",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-l-_4",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-l-_5",
           "weight": 1,
           "y": 90
         }
@@ -560,16 +890,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_-bl-_0",
-          "weight": 5,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-bl-_1",
-          "weight": 2,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-bl-_2",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-bl-_3",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-bl-_4",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-bl-_5",
           "weight": 1,
           "y": 90
         }
@@ -585,16 +930,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_tbl-_0",
-          "weight": 5,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tbl-_1",
-          "weight": 2,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tbl-_2",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tbl-_3",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tbl-_4",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tbl-_5",
           "weight": 1,
           "y": 90
         }
@@ -610,16 +970,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_---r_0",
-          "weight": 5,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_---r_1",
-          "weight": 2,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_---r_2",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_---r_3",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_---r_4",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_---r_5",
           "weight": 1,
           "y": 90
         }
@@ -635,16 +1010,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_t--r_0",
-          "weight": 5,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t--r_1",
-          "weight": 2,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t--r_2",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t--r_3",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t--r_4",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t--r_5",
           "weight": 1,
           "y": 90
         }
@@ -660,16 +1050,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b-r_0",
-          "weight": 5,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b-r_1",
-          "weight": 2,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b-r_2",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b-r_3",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b-r_4",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b-r_5",
           "weight": 1,
           "y": 90
         }
@@ -685,16 +1090,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb-r_0",
-          "weight": 5,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb-r_1",
-          "weight": 2,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb-r_2",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb-r_3",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb-r_4",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb-r_5",
           "weight": 1,
           "y": 90
         }
@@ -710,16 +1130,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_--lr_0",
-          "weight": 5,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_--lr_1",
-          "weight": 2,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_--lr_2",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--lr_3",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--lr_4",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--lr_5",
           "weight": 1,
           "y": 90
         }
@@ -735,16 +1170,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-lr_0",
-          "weight": 5,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-lr_1",
-          "weight": 2,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-lr_2",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-lr_3",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-lr_4",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-lr_5",
           "weight": 1,
           "y": 90
         }
@@ -760,16 +1210,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_-blr_0",
-          "weight": 5,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-blr_1",
-          "weight": 2,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-blr_2",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-blr_3",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-blr_4",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-blr_5",
           "weight": 1,
           "y": 90
         }
@@ -785,16 +1250,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_tblr_0",
-          "weight": 5,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tblr_1",
-          "weight": 2,
+          "weight": 1,
           "y": 90
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tblr_2",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tblr_3",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tblr_4",
+          "weight": 1,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tblr_5",
           "weight": 1,
           "y": 90
         }
@@ -810,16 +1290,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_----_0",
-          "weight": 5,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_----_1",
-          "weight": 2,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_----_2",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_----_3",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_----_4",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_----_5",
           "weight": 1,
           "y": 180
         }
@@ -835,16 +1330,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_t---_0",
-          "weight": 5,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t---_1",
-          "weight": 2,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t---_2",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t---_3",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t---_4",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t---_5",
           "weight": 1,
           "y": 180
         }
@@ -860,16 +1370,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b--_0",
-          "weight": 5,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b--_1",
-          "weight": 2,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b--_2",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b--_3",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b--_4",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b--_5",
           "weight": 1,
           "y": 180
         }
@@ -885,16 +1410,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb--_0",
-          "weight": 5,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb--_1",
-          "weight": 2,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb--_2",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb--_3",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb--_4",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb--_5",
           "weight": 1,
           "y": 180
         }
@@ -910,16 +1450,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_--l-_0",
-          "weight": 5,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_--l-_1",
-          "weight": 2,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_--l-_2",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--l-_3",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--l-_4",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--l-_5",
           "weight": 1,
           "y": 180
         }
@@ -935,16 +1490,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-l-_0",
-          "weight": 5,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-l-_1",
-          "weight": 2,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-l-_2",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-l-_3",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-l-_4",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-l-_5",
           "weight": 1,
           "y": 180
         }
@@ -960,16 +1530,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_-bl-_0",
-          "weight": 5,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-bl-_1",
-          "weight": 2,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-bl-_2",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-bl-_3",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-bl-_4",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-bl-_5",
           "weight": 1,
           "y": 180
         }
@@ -985,16 +1570,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_tbl-_0",
-          "weight": 5,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tbl-_1",
-          "weight": 2,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tbl-_2",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tbl-_3",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tbl-_4",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tbl-_5",
           "weight": 1,
           "y": 180
         }
@@ -1010,16 +1610,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_---r_0",
-          "weight": 5,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_---r_1",
-          "weight": 2,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_---r_2",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_---r_3",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_---r_4",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_---r_5",
           "weight": 1,
           "y": 180
         }
@@ -1035,16 +1650,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_t--r_0",
-          "weight": 5,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t--r_1",
-          "weight": 2,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t--r_2",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t--r_3",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t--r_4",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t--r_5",
           "weight": 1,
           "y": 180
         }
@@ -1060,16 +1690,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b-r_0",
-          "weight": 5,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b-r_1",
-          "weight": 2,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b-r_2",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b-r_3",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b-r_4",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b-r_5",
           "weight": 1,
           "y": 180
         }
@@ -1085,16 +1730,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb-r_0",
-          "weight": 5,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb-r_1",
-          "weight": 2,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb-r_2",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb-r_3",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb-r_4",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb-r_5",
           "weight": 1,
           "y": 180
         }
@@ -1110,16 +1770,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_--lr_0",
-          "weight": 5,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_--lr_1",
-          "weight": 2,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_--lr_2",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--lr_3",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--lr_4",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--lr_5",
           "weight": 1,
           "y": 180
         }
@@ -1135,16 +1810,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-lr_0",
-          "weight": 5,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-lr_1",
-          "weight": 2,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-lr_2",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-lr_3",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-lr_4",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-lr_5",
           "weight": 1,
           "y": 180
         }
@@ -1160,16 +1850,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_-blr_0",
-          "weight": 5,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-blr_1",
-          "weight": 2,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-blr_2",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-blr_3",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-blr_4",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-blr_5",
           "weight": 1,
           "y": 180
         }
@@ -1185,16 +1890,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_tblr_0",
-          "weight": 5,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tblr_1",
-          "weight": 2,
+          "weight": 1,
           "y": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tblr_2",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tblr_3",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tblr_4",
+          "weight": 1,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tblr_5",
           "weight": 1,
           "y": 180
         }
@@ -1210,16 +1930,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_----_0",
-          "weight": 5,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_----_1",
-          "weight": 2,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_----_2",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_----_3",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_----_4",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_----_5",
           "weight": 1,
           "y": 270
         }
@@ -1235,16 +1970,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_t---_0",
-          "weight": 5,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t---_1",
-          "weight": 2,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t---_2",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t---_3",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t---_4",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t---_5",
           "weight": 1,
           "y": 270
         }
@@ -1260,16 +2010,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b--_0",
-          "weight": 5,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b--_1",
-          "weight": 2,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b--_2",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b--_3",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b--_4",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b--_5",
           "weight": 1,
           "y": 270
         }
@@ -1285,16 +2050,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb--_0",
-          "weight": 5,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb--_1",
-          "weight": 2,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb--_2",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb--_3",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb--_4",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb--_5",
           "weight": 1,
           "y": 270
         }
@@ -1310,16 +2090,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_--l-_0",
-          "weight": 5,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_--l-_1",
-          "weight": 2,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_--l-_2",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--l-_3",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--l-_4",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--l-_5",
           "weight": 1,
           "y": 270
         }
@@ -1335,16 +2130,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-l-_0",
-          "weight": 5,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-l-_1",
-          "weight": 2,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-l-_2",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-l-_3",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-l-_4",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-l-_5",
           "weight": 1,
           "y": 270
         }
@@ -1360,16 +2170,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_-bl-_0",
-          "weight": 5,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-bl-_1",
-          "weight": 2,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-bl-_2",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-bl-_3",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-bl-_4",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-bl-_5",
           "weight": 1,
           "y": 270
         }
@@ -1385,16 +2210,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_tbl-_0",
-          "weight": 5,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tbl-_1",
-          "weight": 2,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tbl-_2",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tbl-_3",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tbl-_4",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tbl-_5",
           "weight": 1,
           "y": 270
         }
@@ -1410,16 +2250,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_---r_0",
-          "weight": 5,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_---r_1",
-          "weight": 2,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_---r_2",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_---r_3",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_---r_4",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_---r_5",
           "weight": 1,
           "y": 270
         }
@@ -1435,16 +2290,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_t--r_0",
-          "weight": 5,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t--r_1",
-          "weight": 2,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t--r_2",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t--r_3",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t--r_4",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t--r_5",
           "weight": 1,
           "y": 270
         }
@@ -1460,16 +2330,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b-r_0",
-          "weight": 5,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b-r_1",
-          "weight": 2,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-b-r_2",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b-r_3",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b-r_4",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-b-r_5",
           "weight": 1,
           "y": 270
         }
@@ -1485,16 +2370,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb-r_0",
-          "weight": 5,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb-r_1",
-          "weight": 2,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tb-r_2",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb-r_3",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb-r_4",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tb-r_5",
           "weight": 1,
           "y": 270
         }
@@ -1510,16 +2410,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_--lr_0",
-          "weight": 5,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_--lr_1",
-          "weight": 2,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_--lr_2",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--lr_3",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--lr_4",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_--lr_5",
           "weight": 1,
           "y": 270
         }
@@ -1535,16 +2450,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-lr_0",
-          "weight": 5,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-lr_1",
-          "weight": 2,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_t-lr_2",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-lr_3",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-lr_4",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_t-lr_5",
           "weight": 1,
           "y": 270
         }
@@ -1560,16 +2490,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_-blr_0",
-          "weight": 5,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-blr_1",
-          "weight": 2,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_-blr_2",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-blr_3",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-blr_4",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_-blr_5",
           "weight": 1,
           "y": 270
         }
@@ -1585,16 +2530,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/side_tblr_0",
-          "weight": 5,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tblr_1",
-          "weight": 2,
+          "weight": 1,
           "y": 270
         },
         {
           "model": "ctcdungeons:block/rusty_tank/side_tblr_2",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tblr_3",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tblr_4",
+          "weight": 1,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/side_tblr_5",
           "weight": 1,
           "y": 270
         }
@@ -1610,14 +2570,26 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_----_0",
-          "weight": 5
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_----_1",
-          "weight": 2
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_----_2",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_----_3",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_----_4",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_----_5",
           "weight": 1
         }
       ]
@@ -1632,14 +2604,26 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_t---_0",
-          "weight": 5
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_t---_1",
-          "weight": 2
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_t---_2",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t---_3",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t---_4",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t---_5",
           "weight": 1
         }
       ]
@@ -1654,14 +2638,26 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_-b--_0",
-          "weight": 5
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_-b--_1",
-          "weight": 2
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_-b--_2",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-b--_3",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-b--_4",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-b--_5",
           "weight": 1
         }
       ]
@@ -1676,14 +2672,26 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_tb--_0",
-          "weight": 5
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_tb--_1",
-          "weight": 2
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_tb--_2",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tb--_3",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tb--_4",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tb--_5",
           "weight": 1
         }
       ]
@@ -1698,14 +2706,26 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_--l-_0",
-          "weight": 5
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_--l-_1",
-          "weight": 2
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_--l-_2",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_--l-_3",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_--l-_4",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_--l-_5",
           "weight": 1
         }
       ]
@@ -1720,14 +2740,26 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_t-l-_0",
-          "weight": 5
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_t-l-_1",
-          "weight": 2
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_t-l-_2",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t-l-_3",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t-l-_4",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t-l-_5",
           "weight": 1
         }
       ]
@@ -1742,14 +2774,26 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_-bl-_0",
-          "weight": 5
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_-bl-_1",
-          "weight": 2
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_-bl-_2",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-bl-_3",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-bl-_4",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-bl-_5",
           "weight": 1
         }
       ]
@@ -1764,14 +2808,26 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_tbl-_0",
-          "weight": 5
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_tbl-_1",
-          "weight": 2
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_tbl-_2",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tbl-_3",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tbl-_4",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tbl-_5",
           "weight": 1
         }
       ]
@@ -1786,14 +2842,26 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_---r_0",
-          "weight": 5
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_---r_1",
-          "weight": 2
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_---r_2",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_---r_3",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_---r_4",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_---r_5",
           "weight": 1
         }
       ]
@@ -1808,14 +2876,26 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_t--r_0",
-          "weight": 5
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_t--r_1",
-          "weight": 2
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_t--r_2",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t--r_3",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t--r_4",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t--r_5",
           "weight": 1
         }
       ]
@@ -1830,14 +2910,26 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_-b-r_0",
-          "weight": 5
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_-b-r_1",
-          "weight": 2
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_-b-r_2",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-b-r_3",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-b-r_4",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-b-r_5",
           "weight": 1
         }
       ]
@@ -1852,14 +2944,26 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_tb-r_0",
-          "weight": 5
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_tb-r_1",
-          "weight": 2
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_tb-r_2",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tb-r_3",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tb-r_4",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tb-r_5",
           "weight": 1
         }
       ]
@@ -1874,14 +2978,26 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_--lr_0",
-          "weight": 5
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_--lr_1",
-          "weight": 2
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_--lr_2",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_--lr_3",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_--lr_4",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_--lr_5",
           "weight": 1
         }
       ]
@@ -1896,14 +3012,26 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_t-lr_0",
-          "weight": 5
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_t-lr_1",
-          "weight": 2
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_t-lr_2",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t-lr_3",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t-lr_4",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t-lr_5",
           "weight": 1
         }
       ]
@@ -1918,14 +3046,26 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_-blr_0",
-          "weight": 5
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_-blr_1",
-          "weight": 2
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_-blr_2",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-blr_3",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-blr_4",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-blr_5",
           "weight": 1
         }
       ]
@@ -1940,14 +3080,26 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_tblr_0",
-          "weight": 5
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_tblr_1",
-          "weight": 2
+          "weight": 1
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_tblr_2",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tblr_3",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tblr_4",
+          "weight": 1
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tblr_5",
           "weight": 1
         }
       ]
@@ -1962,16 +3114,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_----_0",
-          "weight": 5,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_----_1",
-          "weight": 2,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_----_2",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_----_3",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_----_4",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_----_5",
           "weight": 1,
           "x": 180
         }
@@ -1987,16 +3154,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_t---_0",
-          "weight": 5,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_t---_1",
-          "weight": 2,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_t---_2",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t---_3",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t---_4",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t---_5",
           "weight": 1,
           "x": 180
         }
@@ -2012,16 +3194,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_-b--_0",
-          "weight": 5,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_-b--_1",
-          "weight": 2,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_-b--_2",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-b--_3",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-b--_4",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-b--_5",
           "weight": 1,
           "x": 180
         }
@@ -2037,16 +3234,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_tb--_0",
-          "weight": 5,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_tb--_1",
-          "weight": 2,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_tb--_2",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tb--_3",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tb--_4",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tb--_5",
           "weight": 1,
           "x": 180
         }
@@ -2062,16 +3274,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_--l-_0",
-          "weight": 5,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_--l-_1",
-          "weight": 2,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_--l-_2",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_--l-_3",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_--l-_4",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_--l-_5",
           "weight": 1,
           "x": 180
         }
@@ -2087,16 +3314,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_t-l-_0",
-          "weight": 5,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_t-l-_1",
-          "weight": 2,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_t-l-_2",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t-l-_3",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t-l-_4",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t-l-_5",
           "weight": 1,
           "x": 180
         }
@@ -2112,16 +3354,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_-bl-_0",
-          "weight": 5,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_-bl-_1",
-          "weight": 2,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_-bl-_2",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-bl-_3",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-bl-_4",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-bl-_5",
           "weight": 1,
           "x": 180
         }
@@ -2137,16 +3394,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_tbl-_0",
-          "weight": 5,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_tbl-_1",
-          "weight": 2,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_tbl-_2",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tbl-_3",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tbl-_4",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tbl-_5",
           "weight": 1,
           "x": 180
         }
@@ -2162,16 +3434,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_---r_0",
-          "weight": 5,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_---r_1",
-          "weight": 2,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_---r_2",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_---r_3",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_---r_4",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_---r_5",
           "weight": 1,
           "x": 180
         }
@@ -2187,16 +3474,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_t--r_0",
-          "weight": 5,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_t--r_1",
-          "weight": 2,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_t--r_2",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t--r_3",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t--r_4",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t--r_5",
           "weight": 1,
           "x": 180
         }
@@ -2212,16 +3514,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_-b-r_0",
-          "weight": 5,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_-b-r_1",
-          "weight": 2,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_-b-r_2",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-b-r_3",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-b-r_4",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-b-r_5",
           "weight": 1,
           "x": 180
         }
@@ -2237,16 +3554,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_tb-r_0",
-          "weight": 5,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_tb-r_1",
-          "weight": 2,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_tb-r_2",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tb-r_3",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tb-r_4",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tb-r_5",
           "weight": 1,
           "x": 180
         }
@@ -2262,16 +3594,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_--lr_0",
-          "weight": 5,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_--lr_1",
-          "weight": 2,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_--lr_2",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_--lr_3",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_--lr_4",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_--lr_5",
           "weight": 1,
           "x": 180
         }
@@ -2287,16 +3634,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_t-lr_0",
-          "weight": 5,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_t-lr_1",
-          "weight": 2,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_t-lr_2",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t-lr_3",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t-lr_4",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_t-lr_5",
           "weight": 1,
           "x": 180
         }
@@ -2312,16 +3674,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_-blr_0",
-          "weight": 5,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_-blr_1",
-          "weight": 2,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_-blr_2",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-blr_3",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-blr_4",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_-blr_5",
           "weight": 1,
           "x": 180
         }
@@ -2337,16 +3714,31 @@
       "apply": [
         {
           "model": "ctcdungeons:block/rusty_tank/top_tblr_0",
-          "weight": 5,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_tblr_1",
-          "weight": 2,
+          "weight": 1,
           "x": 180
         },
         {
           "model": "ctcdungeons:block/rusty_tank/top_tblr_2",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tblr_3",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tblr_4",
+          "weight": 1,
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_tank/top_tblr_5",
           "weight": 1,
           "x": 180
         }

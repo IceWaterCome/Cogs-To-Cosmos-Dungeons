@@ -1,0 +1,27 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "t": "ctcdungeons:block/rusty_tank/side_---r_5",
+    "particle": "ctcdungeons:block/rusty_tank/side_---r_5"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t",
+          "cullface": "north"
+        }
+      }
+    }
+  ]
+}

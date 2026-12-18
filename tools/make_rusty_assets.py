@@ -5,9 +5,11 @@ Run from the repository root:  python tools/make_rusty_assets.py
 
 Everything here is drawn from scratch: shapes are simple boxes, textures are made from noise, seams and rivets.
 """
+from itertools import combinations
 import json
 import os
-from foundry import dungeon, machinery, sail_canvas, sheet
+from foundry import dungeon, sail_canvas
+from weathered import PIPE_FINISHES, machinery, sheet
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources", "assets", "ctcdungeons")
 MODELS = os.path.join(ROOT, "models", "block")
@@ -69,33 +71,47 @@ def models():
     shaft = el((6, 0, 6), (10, 16, 10), {"side": "axle", "up": "end", "down": "end"})
     model("rusty_shaft", {"axle": t("rusty_axle"), "end": t("rusty_axle_end"), "particle": t("rusty_axle")}, [shaft])
 
-    # Overlapping disks and crossing teeth would share top and bottom faces and flicker (z-fighting), so each one
-    # is a little thinner than the one before.
-    def bars(length, angles_x, angles_z):
-        out = []
-        for k, (along, angle) in enumerate([("x", a) for a in angles_x] + [("z", a) for a in angles_z]):
-            y0, y1 = 6.5 + 0.06 * k, 9.5 - 0.06 * k
-            lo, hi = 8 - length / 2, 8 + length / 2
-            f, t2 = ((lo, y0, 6.5), (hi, y1, 9.5)) if along == "x" else ((6.5, y0, lo), (9.5, y1, hi))
-            out.append(el(f, t2, "cog", ("y", angle) if angle else None))
-        return out
+    # Build a recessed web, octagonal rim and separate teeth. Each adjoining
+    # segment has slightly different thickness to keep overlapping faces apart.
+    cog_tex = {"axle": t("rusty_axle"), "end": t("rusty_axle_end"),
+               "cog": t("rusty_cog"), "particle": t("rusty_cog")}
 
-    cog = [shaft, el((2, 6, 2), (14, 10, 14), "cog"), el((2, 6.04, 2), (14, 9.96, 14), "cog", ("y", 45)),
-           el((5, 5.5, 5), (11, 10.5, 11), "cog")] + bars(18, (0, 45, -45), (0,))
-    cog_tex = {"axle": t("rusty_axle"), "end": t("rusty_axle_end"), "cog": t("rusty_cog"), "particle": t("rusty_cog")}
-    model("rusty_cogwheel", cog_tex, cog)
+    def wheel(large):
+        outer, tip, hub = (11, 15, 4) if large else (6, 9, 3)
+        half = 4.6 if large else 2.5
+        parts = [shaft, el((8-hub, 5, 8-hub), (8+hub, 11, 8+hub), "plate")]
+        for axis in (0, 2):
+            for sign in (-1, 1):
+                def segment(start, end, width, depth, angle, finish="cog"):
+                    lo, hi = sorted((8+sign*start, 8+sign*end))
+                    a, b = [8-width, 8-depth, 8-width], [8+width, 8+depth, 8+width]
+                    a[axis], b[axis] = lo, hi
+                    parts.append(el(a, b, finish, ("y", angle) if angle else None))
 
-    large = [shaft, el((-2, 6, -2), (18, 10, 18), "cog"), el((-2, 6.04, -2), (18, 9.96, 18), "cog", ("y", 45)),
-             el((3, 5, 3), (13, 11, 13), "cog")] + bars(30, (0, 22.5, 45, -22.5, -45), (0, 22.5, -22.5))
-    model("rusty_large_cogwheel", cog_tex, large)
+                for angle in (0, 45):
+                    segment(0, outer-1, 1.25, 1.2+axis*.025+angle*.002, angle)
+                    segment(outer-2.6, outer, half, 2 if angle == 0 else 1.94, angle)
+                for angle in ((0, 45, 22.5, -22.5) if large else (0, 45)):
+                    segment(outer-.75, tip, 1.45, 1.65, angle, "tooth")
+        return parts
+
+    cog_tex["plate"] = t("rusty_hub")
+    cog_tex["tooth"] = t("rusty_tooth")
+    model("rusty_cogwheel", cog_tex, wheel(False))
+    model("rusty_large_cogwheel", cog_tex, wheel(True))
 
     model("rusty_gearbox", {"plate": t("rusty_plate"), "hole": t("rusty_gearbox"), "particle": t("rusty_plate")},
           [el((0, 0, 0), (16, 16, 16), {"side": "hole", "up": "plate", "down": "plate"})])
 
-    pipe = {"pipe": t("rusty_pipe"), "particle": t("rusty_pipe")}
-    model("rusty_pipe_core", pipe, [el((4, 4, 4), (12, 12, 12), "pipe")])
-    model("rusty_pipe_arm", pipe, [el((5, 12, 5), (11, 16, 11), "pipe", faces=("north", "south", "west", "east")),
-                                   el((4, 15, 4), (12, 16, 12), "pipe")])
+    # Straight runs and tees share the same six-pixel bore. A single collar
+    # surrounds the centre only on two-way, perpendicular elbows.
+    for suffix in PIPE_FINISHES:
+        metal = {"pipe": t("rusty_pipe"+suffix), "particle": t("rusty_pipe")}
+        model("rusty_pipe_core"+suffix, metal, [el((5, 5, 5), (11, 11, 11), "pipe")])
+        model("rusty_pipe_arm"+suffix, metal, [
+            el((5, 11, 5), (11, 16, 11), "pipe", faces=("north", "south", "west", "east"))])
+    model("rusty_pipe_elbow", {"band": t("rusty_band"), "particle": t("rusty_pipe")},
+          [el((4, 4, 4), (12, 12, 12), "band")])
 
     model("rusty_pump", {"plate": t("rusty_plate"), "pipe": t("rusty_pipe"), "particle": t("rusty_plate")},
           [el((3, 3, 3), (13, 13, 13), "plate"), el((2, 0, 2), (14, 3, 14), "pipe"), el((2, 13, 2), (14, 16, 14), "pipe"),
@@ -144,9 +160,14 @@ def blockstates():
         state(name, {f"facing={f}": {"model": t(name), **r} for f, r in FACING.items()})
     for name in ("rusty_press", "rusty_basin"):
         state(name, {"": {"model": t(name)}})
-    parts = [{"apply": {"model": t("rusty_pipe_core")}}]
+    parts = [{"apply": [{"model": t("rusty_pipe_core"+s)} for s in PIPE_FINISHES]}]
     for f, r in FACING.items():
-        parts.append({"when": {f: "true"}, "apply": {"model": t("rusty_pipe_arm"), **r}})
+        parts.append({"when": {f: "true"}, "apply": [{"model": t("rusty_pipe_arm"+s), **r} for s in PIPE_FINISHES]})
+    elbows = []
+    for a, b in combinations(FACING, 2):
+        if not any(i*j for i, j in zip(DIRS[a], DIRS[b])):
+            elbows.append({f: str(f in (a, b)).lower() for f in FACING})
+    parts.append({"when": {"OR": elbows}, "apply": {"model": t("rusty_pipe_elbow")}})
     write(os.path.join(STATES, "rusty_pipe.json"), {"multipart": parts})
 
 
@@ -200,7 +221,7 @@ DIRS = {"north": (0, 0, -1), "south": (0, 0, 1), "west": (-1, 0, 0), "east": (1,
         "down": (0, -1, 0)}
 NAME_OF = {v: k for k, v in DIRS.items()}
 EDGES = ("top", "bottom", "left", "right")
-SHEET_VARIANTS = ((0, 5), (1, 2), (2, 1))  # (variant, weight): clean, streaked, dented and holed
+SHEET_VARIANTS = tuple((i, 1) for i in range(6))
 SAIL_VARIANTS = ((0, 4), (1, 2), (2, 1))  # a few holes, a long tear, shredded
 
 

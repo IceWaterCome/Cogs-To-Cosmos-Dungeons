@@ -1,64 +1,270 @@
 {
   "multipart": [
     {
-      "apply": {
-        "model": "ctcdungeons:block/rusty_pipe_core"
-      }
+      "apply": [
+        {
+          "model": "ctcdungeons:block/rusty_pipe_core"
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_core_dull"
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_core_oxide"
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_core_pitted"
+        }
+      ]
     },
     {
       "when": {
         "up": "true"
       },
-      "apply": {
-        "model": "ctcdungeons:block/rusty_pipe_arm"
-      }
+      "apply": [
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm"
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_dull"
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_oxide"
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_pitted"
+        }
+      ]
     },
     {
       "when": {
         "down": "true"
       },
-      "apply": {
-        "model": "ctcdungeons:block/rusty_pipe_arm",
-        "x": 180
-      }
+      "apply": [
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm",
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_dull",
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_oxide",
+          "x": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_pitted",
+          "x": 180
+        }
+      ]
     },
     {
       "when": {
         "north": "true"
       },
-      "apply": {
-        "model": "ctcdungeons:block/rusty_pipe_arm",
-        "x": 90
-      }
+      "apply": [
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm",
+          "x": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_dull",
+          "x": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_oxide",
+          "x": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_pitted",
+          "x": 90
+        }
+      ]
     },
     {
       "when": {
         "south": "true"
       },
-      "apply": {
-        "model": "ctcdungeons:block/rusty_pipe_arm",
-        "x": 90,
-        "y": 180
-      }
+      "apply": [
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm",
+          "x": 90,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_dull",
+          "x": 90,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_oxide",
+          "x": 90,
+          "y": 180
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_pitted",
+          "x": 90,
+          "y": 180
+        }
+      ]
     },
     {
       "when": {
         "east": "true"
       },
-      "apply": {
-        "model": "ctcdungeons:block/rusty_pipe_arm",
-        "x": 90,
-        "y": 90
-      }
+      "apply": [
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm",
+          "x": 90,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_dull",
+          "x": 90,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_oxide",
+          "x": 90,
+          "y": 90
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_pitted",
+          "x": 90,
+          "y": 90
+        }
+      ]
     },
     {
       "when": {
         "west": "true"
       },
+      "apply": [
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm",
+          "x": 90,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_dull",
+          "x": 90,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_oxide",
+          "x": 90,
+          "y": 270
+        },
+        {
+          "model": "ctcdungeons:block/rusty_pipe_arm_pitted",
+          "x": 90,
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "up": "true",
+            "down": "false",
+            "north": "true",
+            "south": "false",
+            "east": "false",
+            "west": "false"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "north": "false",
+            "south": "true",
+            "east": "false",
+            "west": "false"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "north": "false",
+            "south": "false",
+            "east": "true",
+            "west": "false"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "north": "false",
+            "south": "false",
+            "east": "false",
+            "west": "true"
+          },
+          {
+            "up": "false",
+            "down": "true",
+            "north": "true",
+            "south": "false",
+            "east": "false",
+            "west": "false"
+          },
+          {
+            "up": "false",
+            "down": "true",
+            "north": "false",
+            "south": "true",
+            "east": "false",
+            "west": "false"
+          },
+          {
+            "up": "false",
+            "down": "true",
+            "north": "false",
+            "south": "false",
+            "east": "true",
+            "west": "false"
+          },
+          {
+            "up": "false",
+            "down": "true",
+            "north": "false",
+            "south": "false",
+            "east": "false",
+            "west": "true"
+          },
+          {
+            "up": "false",
+            "down": "false",
+            "north": "true",
+            "south": "false",
+            "east": "true",
+            "west": "false"
+          },
+          {
+            "up": "false",
+            "down": "false",
+            "north": "true",
+            "south": "false",
+            "east": "false",
+            "west": "true"
+          },
+          {
+            "up": "false",
+            "down": "false",
+            "north": "false",
+            "south": "true",
+            "east": "true",
+            "west": "false"
+          },
+          {
+            "up": "false",
+            "down": "false",
+            "north": "false",
+            "south": "true",
+            "east": "false",
+            "west": "true"
+          }
+        ]
+      },
       "apply": {
-        "model": "ctcdungeons:block/rusty_pipe_arm",
-        "x": 90,
-        "y": 270
+        "model": "ctcdungeons:block/rusty_pipe_elbow"
       }
     }
   ]
