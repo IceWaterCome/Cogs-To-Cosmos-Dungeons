@@ -6,5 +6,5 @@
   "terrain_adaptation": "beard_box",
   "template": "ctcdungeons:launch_site/meridian",
   "ground": 4,
-  "max_spread": 14
+  "max_spread": 10
 }

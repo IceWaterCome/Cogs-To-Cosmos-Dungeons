@@ -76,11 +76,12 @@ Follow the freight siding past the steam pipes to the control tower with the red
 Climb the service ladders for salvage. The gate and loot use the same settings as the original launch site.
 Create Deco supplies the sheet metal, windows, supports and ladders.
 
-It spawns in plains, sunflower plains, meadows, savannas and deserts
-(`#ctcdungeons:has_structure/lost_launch_site`), one per 40 x 40 chunk cell at most (`spacing` 40, `separation`
-16). It is a `ctcdungeons:site` structure (see `worldgen/structure/lost_launch_site.json`): the ground height is
-sampled over the whole footprint and the site goes a little below the middle of it, places that are too steep
-(`max_spread`) or flooded get no site, the ground is filled in under the template where it falls away, and the
+It spawns in open grassland: plains, sunflower plains, meadows and savannas
+(`#ctcdungeons:has_structure/lost_launch_site`), one per 24 x 24 chunk cell at most (`spacing` 24, `separation`
+8), and only where the ground fits. It is a `ctcdungeons:site` structure (see `worldgen/structure/lost_launch_site.json`): the ground height is
+sampled over the whole footprint and the site goes a little below the middle of it; places that are too steep
+(`max_spread`), touch water within 6 blocks, or where the footprint reaches outside those biomes
+get no site; the ground is filled in under the template where it falls away, and the
 terrain within 10 blocks is banked up or cut back into a slope to meet the site's edge.
 `/locate structure ctcdungeons:lost_launch_site` finds one; a quest can point
 there. The template is generated: `python tools/make_meridian.py` writes

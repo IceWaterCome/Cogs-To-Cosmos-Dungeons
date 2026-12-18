@@ -4,9 +4,13 @@ import com.cogstocosmos.dungeons.CtcDungeons;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
+import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -41,8 +45,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * One large template set into the terrain, like the Lost Launch Site. Jigsaw structures take the ground height at a
  * single point (the centre), which lifts a wide site off the ground whenever that point is high. This one samples the
- * ground over the whole footprint, sinks the site a little below the middle height, skips places that are too steep
- * or under water, and fills the ground down under the parts that still hang over a dip.
+ * ground over the whole footprint, sinks the site a little below the middle height, and skips places that are too
+ * steep, touch water, or reach out of the structure's biomes (checked over the footprint and the ring around it).
+ * After placing, it fills the ground in under the template and slopes the terrain around it to meet its edge.
  *
  * @param template  the structure template
  * @param ground    template y of the ground layer (the layer that sits at terrain height)
@@ -65,8 +70,20 @@ public class SiteStructure extends Structure {
     public static final DeferredHolder<StructurePieceType, StructurePieceType> PIECE =
             PIECES.register("site", () -> (StructurePieceType.StructureTemplateType) Piece::new);
 
-    /** Samples per side of the footprint. */
+    /** How far above sea level the lowest ground under the site must be. */
+    private static final int ABOVE_SEA = 0;
+    /** Water this shallow next to a placed site is groundwater its reshaping let in, and gets filled. */
+    private static final int SHALLOW = 3;
+    /** Distance between the spots tried around a cell's chunk. */
+    private static final int SPOT_STEP = 48;
+    /** Samples per side of the footprint, for the ground height. */
     private static final int SAMPLES = 7;
+    /** Samples per side of the footprint and the ring around it, for biome and water. */
+    private static final int RING_SAMPLES = 9;
+    /** How far around the footprint biome and water are checked. */
+    private static final int RING = 6;
+    /** Ring points that may lie outside the structure's biomes. */
+    private static final int MAX_STRAYS = 6;
     /** Which of the sorted heights the site's ground goes to: a little below the middle, so it sinks in. */
     private static final double HEIGHT_RANK = 0.4;
     /** How far the ground is filled down under the template, or banked up around it, at most. */
@@ -100,14 +117,54 @@ public class SiteStructure extends Structure {
         Rotation rotation = Rotation.getRandom(context.random());
         StructureTemplate structure = context.structureTemplateManager().getOrCreate(template);
         ChunkPos chunk = context.chunkPos();
-        BlockPos corner = new BlockPos(chunk.getMinBlockX(), 0, chunk.getMinBlockZ());
+        // Good open grassland is patchy: try a few spots around the cell's chunk and take the first that fits
+        List<BlockPos> spots = new ArrayList<>();
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                spots.add(new BlockPos(chunk.getMinBlockX() + dx * SPOT_STEP, 0, chunk.getMinBlockZ() + dz * SPOT_STEP));
+            }
+        }
+        Util.shuffle(spots, context.random());
+        for (BlockPos corner : spots) {
+            Optional<GenerationStub> stub = tryAt(context, structure, rotation, corner);
+            if (stub.isPresent()) {
+                return stub;
+            }
+        }
+        return Optional.empty();
+    }
+
+    private Optional<GenerationStub> tryAt(GenerationContext context, StructureTemplate structure, Rotation rotation,
+                                           BlockPos corner) {
         BoundingBox box = structure.getBoundingBox(settings(rotation), corner);
 
         ChunkGenerator generator = context.chunkGenerator();
         LevelHeightAccessor heights = context.heightAccessor();
         RandomState random = context.randomState();
+        // The whole site and the ring of slopes around it must lie in the structure's biomes (open grassland) and
+        // stay dry: a site across a biome border, on a shore or over a river looks torn out of the landscape.
+        int reach = RING;
+        int strays = 0;
+        for (int a = 0; a < RING_SAMPLES; a++) {
+            for (int b = 0; b < RING_SAMPLES; b++) {
+                int x = box.minX() - reach + (box.getXSpan() - 1 + 2 * reach) * a / (RING_SAMPLES - 1);
+                int z = box.minZ() - reach + (box.getZSpan() - 1 + 2 * reach) * b / (RING_SAMPLES - 1);
+                int top = generator.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, heights, random);
+                int floor = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, heights, random);
+                if (top != floor) {
+                    return Optional.empty();
+                }
+                if (!biomes().contains(context.biomeSource().getNoiseBiome(QuartPos.fromBlock(x),
+                        QuartPos.fromBlock(top), QuartPos.fromBlock(z), random.sampler()))) {
+                    // The footprint must be all grassland; a few points of the ring may reach just past it
+                    boolean edge = a == 0 || b == 0 || a == RING_SAMPLES - 1 || b == RING_SAMPLES - 1;
+                    if (!edge || ++strays > MAX_STRAYS) {
+                        return Optional.empty();
+                    }
+                }
+            }
+        }
         int[] surface = new int[SAMPLES * SAMPLES];
-        int wet = 0;
         int n = 0;
         for (int a = 0; a < SAMPLES; a++) {
             for (int b = 0; b < SAMPLES; b++) {
@@ -115,15 +172,11 @@ public class SiteStructure extends Structure {
                 int z = box.minZ() + (box.getZSpan() - 1) * b / (SAMPLES - 1);
                 int top = generator.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, heights, random);
                 int floor = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, heights, random);
-                if (top - floor > 1) {
-                    wet++;
+                if (top != floor) {
+                    return Optional.empty();
                 }
                 surface[n++] = floor;
             }
-        }
-        // Rivers, lakes and the sea: a few wet corners are fine, a flooded site is not
-        if (wet > surface.length / 6) {
-            return Optional.empty();
         }
         Arrays.sort(surface);
         int low = surface[surface.length / 10];
@@ -132,8 +185,14 @@ public class SiteStructure extends Structure {
             return Optional.empty();
         }
         int groundY = surface[(int) (surface.length * HEIGHT_RANK)];
+        // Ground below sea level: the reshaped edge would fill with groundwater
+        if (surface[0] < generator.getSeaLevel() + ABOVE_SEA) {
+            return Optional.empty();
+        }
         BlockPos origin = corner.atY(groundY - ground);
-        return Optional.of(new GenerationStub(origin,
+        // The game checks the biome once more at the stub's position: give it the middle of the site at ground level
+        BlockPos middle = new BlockPos(box.getCenter().getX(), groundY, box.getCenter().getZ());
+        return Optional.of(new GenerationStub(middle,
                 builder -> builder.addPiece(new Piece(context.structureTemplateManager(), template, origin, rotation))));
     }
 
@@ -227,9 +286,9 @@ public class SiteStructure extends Structure {
         if (top >= target || target - top > MAX_FILL) {
             return;
         }
-        pos.set(x, top + 1, z);
-        if (!level.getFluidState(pos).isEmpty()) {
-            return;  // do not dam rivers or fill lakes
+        int water = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1 - top;
+        if (water > SHALLOW) {
+            return;  // a real river or lake: leave it
         }
         pos.set(x, top, z);
         BlockState surface = level.getBlockState(pos);
@@ -242,7 +301,7 @@ public class SiteStructure extends Structure {
         for (int y = top + 1; y <= target; y++) {
             pos.set(x, y, z);
             BlockState here = level.getBlockState(pos);
-            if (!here.isAir() && !here.canBeReplaced()) {
+            if (!here.isAir() && !here.canBeReplaced() && here.getFluidState().isEmpty()) {
                 return;  // a tree trunk, a rock: leave it
             }
             level.setBlock(pos, y == target ? cover : fill, 2);
