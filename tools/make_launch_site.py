@@ -395,15 +395,14 @@ def radar_building():
     radar_dish()
 
 
-def radar_dish():
-    cx, cz = 13, 22
-    b.fill(cx - 1, RADAR_ROOF + 1, cz - 1, cx + 1, RADAR_ROOF + 1, cz + 1, "create:andesite_casing")
-    b.fill(cx, RADAR_ROOF + 2, cz, cx, RADAR_ROOF + 4, cz, "create:industrial_iron_block")
-    b.set(cx + 1, RADAR_ROOF + 2, cz, "create:large_cogwheel", {"axis": "y"})
-    b.set(cx + 2, RADAR_ROOF + 2, cz + 1, "create:cogwheel", {"axis": "y"})
-    b.set(cx + 2, RADAR_ROOF + 1, cz + 1, "create:shaft", {"axis": "y"})
-    b.set(cx + 2, RADAR_ROOF, cz + 1, "create:gearbox", {"axis": "y"})
-    vertex = (cx + 0.5, RADAR_ROOF + 5.5, cz + 0.5)
+def radar_dish(cx=13, cz=22, roof=RADAR_ROOF):
+    b.fill(cx - 1, roof + 1, cz - 1, cx + 1, roof + 1, cz + 1, "create:andesite_casing")
+    b.fill(cx, roof + 2, cz, cx, roof + 4, cz, "create:industrial_iron_block")
+    b.set(cx + 1, roof + 2, cz, "create:large_cogwheel", {"axis": "y"})
+    b.set(cx + 2, roof + 2, cz + 1, "create:cogwheel", {"axis": "y"})
+    b.set(cx + 2, roof + 1, cz + 1, "create:shaft", {"axis": "y"})
+    b.set(cx + 2, roof, cz + 1, "create:gearbox", {"axis": "y"})
+    vertex = (cx + 0.5, roof + 5.5, cz + 0.5)
     axis = (-0.5, 0.72, 0.48)
     n = math.sqrt(sum(a * a for a in axis))
     axis = tuple(a / n for a in axis)
@@ -1223,6 +1222,8 @@ def wear_windmill():
         if rng.random() < 0.18:
             b.blocks[pos] = ("minecraft:air", {}, None)
     frames = [pos for pos, (name, _, _) in b.blocks.items() if name == "ctcdungeons:rusty_sail_frame"]
+    if not frames:
+        return
     tip = max(frames, key=lambda p: p[1])  # top of the upper arm
     for pos, (name, _, _) in list(b.blocks.items()):
         if name in ("ctcdungeons:torn_sail", "ctcdungeons:rusty_sail_frame") and pos[1] >= tip[1] - 1 \

@@ -58,7 +58,8 @@ example "clear the Lunar Asteroid Field".
 
 The Lost Launch Site (`ctcdungeons:lost_launch_site`) uses the Meridian template, 105 x 72 x 91 (X, Y, Z).
 Approach from the south along the marked runway. The orbit gate sits under the brass arch above the steps.
-A four-booster rocket and hammerhead crane overlook the rail hangar, tank farm and wind-driven control tower.
+Twin service towers flank a four-booster rocket. A radar dish crowns the damaged rail hangar.
+Follow the freight siding past the steam pipes to the control tower with the red gear pennant.
 Climb the service ladders for salvage. The gate and loot use the same settings as the original launch site.
 Create Deco supplies the sheet metal, windows, supports and ladders.
 
