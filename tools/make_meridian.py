@@ -186,7 +186,10 @@ def portal():
     for x, z, r in circle(52, 40, 7):
         if b.get(x, 4, z) == "minecraft:magma_block":
             set_block(x, 4, z, "minecraft:blackstone")
-    fill(51, 4, 39, 53, 4, 41, "ctcdungeons:dungeon_portal")
+    for x in range(51, 54):
+        for z in range(39, 42):
+            set_block(x, 4, z, "ctcdungeons:dungeon_portal",
+                      {"tile": 5 + (z-39)*3 + x-51})
     fill(51, 5, 39, 53, 7, 41, air)
     set_block(52, 3, 40, "ctcdungeons:dungeon_gate", None, site.GATE_NBT)
     for y in range(5, 12):

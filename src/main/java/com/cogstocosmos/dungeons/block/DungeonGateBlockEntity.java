@@ -60,6 +60,16 @@ public class DungeonGateBlockEntity extends BlockEntity {
         super(CtcDungeons.DUNGEON_GATE_ENTITY.get(), pos, state);
     }
 
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        // Existing saves have no tile indices. Defer until the neighbouring chunks are ready.
+        if (level instanceof net.minecraft.server.level.ServerLevel server) {
+            server.scheduleTick(worldPosition.above(), CtcDungeons.DUNGEON_PORTAL.get(), 2);
+            server.scheduleTick(worldPosition.above(2), CtcDungeons.DUNGEON_PORTAL.get(), 2);
+        }
+    }
+
     public ResourceLocation dungeon() {
         return dungeon;
     }

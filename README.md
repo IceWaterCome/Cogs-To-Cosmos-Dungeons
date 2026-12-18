@@ -66,6 +66,11 @@ example "clear the Lunar Asteroid Field".
 The Lost Launch Site (`ctcdungeons:lost_launch_site`) uses the Meridian template, 105 x 72 x 91 (X, Y, Z).
 Approach from the south along the marked runway and climb the steps to the pad. The black portal to the orbit arena
 lies on the floor of the flame pit, right under the rocket; a ladder on the pit's south-east wall leads down.
+The 3 x 3 portal uses one animated vortex. Build a level square of dungeon portal blocks (1 x 1 through
+9 x 9) over a dungeon gate one or two blocks below its center. For even sides use the southeast center block.
+Leave a flat surround for the quarter-block mist border. Run `python tools/make_portal_assets.py` to regenerate
+the animated sprites and tile models.
+
 Twin service towers flank a four-booster rocket. A radar dish crowns the damaged rail hangar.
 Follow the freight siding past the steam pipes to the control tower with the red gear pennant.
 Climb the service ladders for salvage. The gate and loot use the same settings as the original launch site.

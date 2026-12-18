@@ -1,0 +1,83 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "void": "ctcdungeons:block/dungeon_portal",
+    "particle": "ctcdungeons:block/dungeon_portal"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#void",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#void",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#void",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#void",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "cullface": "east"
+        },
+        "up": {
+          "texture": "#void",
+          "uv": [
+            2.9375,
+            8.0,
+            4.625,
+            9.6875
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#void",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

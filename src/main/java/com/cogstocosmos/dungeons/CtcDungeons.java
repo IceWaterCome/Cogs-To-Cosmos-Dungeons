@@ -84,7 +84,7 @@ public final class CtcDungeons {
             BLOCK_ENTITIES.register("dungeon_gate",
                     () -> BlockEntityType.Builder.of(DungeonGateBlockEntity::new, DUNGEON_GATE.get()).build(null));
 
-    /** The black 3 x 3 surface over a hidden gate; using it uses the gate. */
+    /** The black surface (up to 9 x 9) over a hidden gate; using it uses the gate. */
     public static final DeferredBlock<DungeonPortalBlock> DUNGEON_PORTAL = BLOCKS.registerBlock("dungeon_portal",
             DungeonPortalBlock::new, unbreakable().mapColor(MapColor.COLOR_BLACK).lightLevel(state -> 6)
                     .sound(SoundType.AMETHYST));

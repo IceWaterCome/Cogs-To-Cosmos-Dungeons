@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "ambientocclusion": false,
+  "textures": {
+    "mist": "ctcdungeons:block/dungeon_portal_mist",
+    "particle": "ctcdungeons:block/dungeon_portal"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        16.04,
+        -4
+      ],
+      "to": [
+        16,
+        16.04,
+        0
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mist",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ]
+        }
+      }
+    }
+  ]
+}

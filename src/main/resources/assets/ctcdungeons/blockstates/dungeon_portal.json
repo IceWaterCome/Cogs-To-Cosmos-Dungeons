@@ -1,7 +1,2356 @@
 {
-  "variants": {
-    "": {
-      "model": "ctcdungeons:block/dungeon_portal"
+  "multipart": [
+    {
+      "when": {
+        "tile": "0"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal"
+      }
+    },
+    {
+      "when": {
+        "tile": "1"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_2_00"
+      }
+    },
+    {
+      "when": {
+        "tile": "2"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_2_10"
+      }
+    },
+    {
+      "when": {
+        "tile": "3"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_2_01"
+      }
+    },
+    {
+      "when": {
+        "tile": "4"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_2_11"
+      }
+    },
+    {
+      "when": {
+        "tile": "5"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_00"
+      }
+    },
+    {
+      "when": {
+        "tile": "6"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_10"
+      }
+    },
+    {
+      "when": {
+        "tile": "7"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_20"
+      }
+    },
+    {
+      "when": {
+        "tile": "8"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_01"
+      }
+    },
+    {
+      "when": {
+        "tile": "9"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_11"
+      }
+    },
+    {
+      "when": {
+        "tile": "10"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_21"
+      }
+    },
+    {
+      "when": {
+        "tile": "11"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_02"
+      }
+    },
+    {
+      "when": {
+        "tile": "12"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_12"
+      }
+    },
+    {
+      "when": {
+        "tile": "13"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_22"
+      }
+    },
+    {
+      "when": {
+        "tile": "14"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_4_00"
+      }
+    },
+    {
+      "when": {
+        "tile": "15"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_4_10"
+      }
+    },
+    {
+      "when": {
+        "tile": "16"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_4_20"
+      }
+    },
+    {
+      "when": {
+        "tile": "17"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_4_30"
+      }
+    },
+    {
+      "when": {
+        "tile": "18"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_4_01"
+      }
+    },
+    {
+      "when": {
+        "tile": "19"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_4_11"
+      }
+    },
+    {
+      "when": {
+        "tile": "20"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_4_21"
+      }
+    },
+    {
+      "when": {
+        "tile": "21"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_4_31"
+      }
+    },
+    {
+      "when": {
+        "tile": "22"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_4_02"
+      }
+    },
+    {
+      "when": {
+        "tile": "23"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_4_12"
+      }
+    },
+    {
+      "when": {
+        "tile": "24"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_4_22"
+      }
+    },
+    {
+      "when": {
+        "tile": "25"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_4_32"
+      }
+    },
+    {
+      "when": {
+        "tile": "26"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_4_03"
+      }
+    },
+    {
+      "when": {
+        "tile": "27"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_4_13"
+      }
+    },
+    {
+      "when": {
+        "tile": "28"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_4_23"
+      }
+    },
+    {
+      "when": {
+        "tile": "29"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_4_33"
+      }
+    },
+    {
+      "when": {
+        "tile": "30"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_00"
+      }
+    },
+    {
+      "when": {
+        "tile": "31"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_10"
+      }
+    },
+    {
+      "when": {
+        "tile": "32"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_20"
+      }
+    },
+    {
+      "when": {
+        "tile": "33"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_30"
+      }
+    },
+    {
+      "when": {
+        "tile": "34"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_40"
+      }
+    },
+    {
+      "when": {
+        "tile": "35"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_01"
+      }
+    },
+    {
+      "when": {
+        "tile": "36"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_11"
+      }
+    },
+    {
+      "when": {
+        "tile": "37"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_21"
+      }
+    },
+    {
+      "when": {
+        "tile": "38"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_31"
+      }
+    },
+    {
+      "when": {
+        "tile": "39"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_41"
+      }
+    },
+    {
+      "when": {
+        "tile": "40"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_02"
+      }
+    },
+    {
+      "when": {
+        "tile": "41"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_12"
+      }
+    },
+    {
+      "when": {
+        "tile": "42"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_22"
+      }
+    },
+    {
+      "when": {
+        "tile": "43"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_32"
+      }
+    },
+    {
+      "when": {
+        "tile": "44"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_42"
+      }
+    },
+    {
+      "when": {
+        "tile": "45"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_03"
+      }
+    },
+    {
+      "when": {
+        "tile": "46"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_13"
+      }
+    },
+    {
+      "when": {
+        "tile": "47"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_23"
+      }
+    },
+    {
+      "when": {
+        "tile": "48"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_33"
+      }
+    },
+    {
+      "when": {
+        "tile": "49"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_43"
+      }
+    },
+    {
+      "when": {
+        "tile": "50"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_04"
+      }
+    },
+    {
+      "when": {
+        "tile": "51"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_14"
+      }
+    },
+    {
+      "when": {
+        "tile": "52"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_24"
+      }
+    },
+    {
+      "when": {
+        "tile": "53"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_34"
+      }
+    },
+    {
+      "when": {
+        "tile": "54"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_5_44"
+      }
+    },
+    {
+      "when": {
+        "tile": "55"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_00"
+      }
+    },
+    {
+      "when": {
+        "tile": "56"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_10"
+      }
+    },
+    {
+      "when": {
+        "tile": "57"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_20"
+      }
+    },
+    {
+      "when": {
+        "tile": "58"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_30"
+      }
+    },
+    {
+      "when": {
+        "tile": "59"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_40"
+      }
+    },
+    {
+      "when": {
+        "tile": "60"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_50"
+      }
+    },
+    {
+      "when": {
+        "tile": "61"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_01"
+      }
+    },
+    {
+      "when": {
+        "tile": "62"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_11"
+      }
+    },
+    {
+      "when": {
+        "tile": "63"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_21"
+      }
+    },
+    {
+      "when": {
+        "tile": "64"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_31"
+      }
+    },
+    {
+      "when": {
+        "tile": "65"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_41"
+      }
+    },
+    {
+      "when": {
+        "tile": "66"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_51"
+      }
+    },
+    {
+      "when": {
+        "tile": "67"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_02"
+      }
+    },
+    {
+      "when": {
+        "tile": "68"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_12"
+      }
+    },
+    {
+      "when": {
+        "tile": "69"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_22"
+      }
+    },
+    {
+      "when": {
+        "tile": "70"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_32"
+      }
+    },
+    {
+      "when": {
+        "tile": "71"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_42"
+      }
+    },
+    {
+      "when": {
+        "tile": "72"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_52"
+      }
+    },
+    {
+      "when": {
+        "tile": "73"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_03"
+      }
+    },
+    {
+      "when": {
+        "tile": "74"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_13"
+      }
+    },
+    {
+      "when": {
+        "tile": "75"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_23"
+      }
+    },
+    {
+      "when": {
+        "tile": "76"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_33"
+      }
+    },
+    {
+      "when": {
+        "tile": "77"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_43"
+      }
+    },
+    {
+      "when": {
+        "tile": "78"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_53"
+      }
+    },
+    {
+      "when": {
+        "tile": "79"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_04"
+      }
+    },
+    {
+      "when": {
+        "tile": "80"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_14"
+      }
+    },
+    {
+      "when": {
+        "tile": "81"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_24"
+      }
+    },
+    {
+      "when": {
+        "tile": "82"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_34"
+      }
+    },
+    {
+      "when": {
+        "tile": "83"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_44"
+      }
+    },
+    {
+      "when": {
+        "tile": "84"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_54"
+      }
+    },
+    {
+      "when": {
+        "tile": "85"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_05"
+      }
+    },
+    {
+      "when": {
+        "tile": "86"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_15"
+      }
+    },
+    {
+      "when": {
+        "tile": "87"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_25"
+      }
+    },
+    {
+      "when": {
+        "tile": "88"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_35"
+      }
+    },
+    {
+      "when": {
+        "tile": "89"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_45"
+      }
+    },
+    {
+      "when": {
+        "tile": "90"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_6_55"
+      }
+    },
+    {
+      "when": {
+        "tile": "91"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_00"
+      }
+    },
+    {
+      "when": {
+        "tile": "92"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_10"
+      }
+    },
+    {
+      "when": {
+        "tile": "93"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_20"
+      }
+    },
+    {
+      "when": {
+        "tile": "94"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_30"
+      }
+    },
+    {
+      "when": {
+        "tile": "95"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_40"
+      }
+    },
+    {
+      "when": {
+        "tile": "96"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_50"
+      }
+    },
+    {
+      "when": {
+        "tile": "97"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_60"
+      }
+    },
+    {
+      "when": {
+        "tile": "98"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_01"
+      }
+    },
+    {
+      "when": {
+        "tile": "99"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_11"
+      }
+    },
+    {
+      "when": {
+        "tile": "100"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_21"
+      }
+    },
+    {
+      "when": {
+        "tile": "101"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_31"
+      }
+    },
+    {
+      "when": {
+        "tile": "102"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_41"
+      }
+    },
+    {
+      "when": {
+        "tile": "103"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_51"
+      }
+    },
+    {
+      "when": {
+        "tile": "104"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_61"
+      }
+    },
+    {
+      "when": {
+        "tile": "105"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_02"
+      }
+    },
+    {
+      "when": {
+        "tile": "106"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_12"
+      }
+    },
+    {
+      "when": {
+        "tile": "107"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_22"
+      }
+    },
+    {
+      "when": {
+        "tile": "108"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_32"
+      }
+    },
+    {
+      "when": {
+        "tile": "109"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_42"
+      }
+    },
+    {
+      "when": {
+        "tile": "110"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_52"
+      }
+    },
+    {
+      "when": {
+        "tile": "111"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_62"
+      }
+    },
+    {
+      "when": {
+        "tile": "112"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_03"
+      }
+    },
+    {
+      "when": {
+        "tile": "113"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_13"
+      }
+    },
+    {
+      "when": {
+        "tile": "114"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_23"
+      }
+    },
+    {
+      "when": {
+        "tile": "115"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_33"
+      }
+    },
+    {
+      "when": {
+        "tile": "116"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_43"
+      }
+    },
+    {
+      "when": {
+        "tile": "117"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_53"
+      }
+    },
+    {
+      "when": {
+        "tile": "118"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_63"
+      }
+    },
+    {
+      "when": {
+        "tile": "119"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_04"
+      }
+    },
+    {
+      "when": {
+        "tile": "120"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_14"
+      }
+    },
+    {
+      "when": {
+        "tile": "121"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_24"
+      }
+    },
+    {
+      "when": {
+        "tile": "122"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_34"
+      }
+    },
+    {
+      "when": {
+        "tile": "123"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_44"
+      }
+    },
+    {
+      "when": {
+        "tile": "124"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_54"
+      }
+    },
+    {
+      "when": {
+        "tile": "125"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_64"
+      }
+    },
+    {
+      "when": {
+        "tile": "126"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_05"
+      }
+    },
+    {
+      "when": {
+        "tile": "127"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_15"
+      }
+    },
+    {
+      "when": {
+        "tile": "128"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_25"
+      }
+    },
+    {
+      "when": {
+        "tile": "129"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_35"
+      }
+    },
+    {
+      "when": {
+        "tile": "130"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_45"
+      }
+    },
+    {
+      "when": {
+        "tile": "131"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_55"
+      }
+    },
+    {
+      "when": {
+        "tile": "132"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_65"
+      }
+    },
+    {
+      "when": {
+        "tile": "133"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_06"
+      }
+    },
+    {
+      "when": {
+        "tile": "134"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_16"
+      }
+    },
+    {
+      "when": {
+        "tile": "135"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_26"
+      }
+    },
+    {
+      "when": {
+        "tile": "136"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_36"
+      }
+    },
+    {
+      "when": {
+        "tile": "137"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_46"
+      }
+    },
+    {
+      "when": {
+        "tile": "138"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_56"
+      }
+    },
+    {
+      "when": {
+        "tile": "139"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_7_66"
+      }
+    },
+    {
+      "when": {
+        "tile": "140"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_00"
+      }
+    },
+    {
+      "when": {
+        "tile": "141"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_10"
+      }
+    },
+    {
+      "when": {
+        "tile": "142"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_20"
+      }
+    },
+    {
+      "when": {
+        "tile": "143"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_30"
+      }
+    },
+    {
+      "when": {
+        "tile": "144"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_40"
+      }
+    },
+    {
+      "when": {
+        "tile": "145"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_50"
+      }
+    },
+    {
+      "when": {
+        "tile": "146"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_60"
+      }
+    },
+    {
+      "when": {
+        "tile": "147"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_70"
+      }
+    },
+    {
+      "when": {
+        "tile": "148"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_01"
+      }
+    },
+    {
+      "when": {
+        "tile": "149"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_11"
+      }
+    },
+    {
+      "when": {
+        "tile": "150"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_21"
+      }
+    },
+    {
+      "when": {
+        "tile": "151"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_31"
+      }
+    },
+    {
+      "when": {
+        "tile": "152"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_41"
+      }
+    },
+    {
+      "when": {
+        "tile": "153"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_51"
+      }
+    },
+    {
+      "when": {
+        "tile": "154"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_61"
+      }
+    },
+    {
+      "when": {
+        "tile": "155"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_71"
+      }
+    },
+    {
+      "when": {
+        "tile": "156"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_02"
+      }
+    },
+    {
+      "when": {
+        "tile": "157"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_12"
+      }
+    },
+    {
+      "when": {
+        "tile": "158"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_22"
+      }
+    },
+    {
+      "when": {
+        "tile": "159"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_32"
+      }
+    },
+    {
+      "when": {
+        "tile": "160"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_42"
+      }
+    },
+    {
+      "when": {
+        "tile": "161"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_52"
+      }
+    },
+    {
+      "when": {
+        "tile": "162"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_62"
+      }
+    },
+    {
+      "when": {
+        "tile": "163"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_72"
+      }
+    },
+    {
+      "when": {
+        "tile": "164"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_03"
+      }
+    },
+    {
+      "when": {
+        "tile": "165"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_13"
+      }
+    },
+    {
+      "when": {
+        "tile": "166"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_23"
+      }
+    },
+    {
+      "when": {
+        "tile": "167"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_33"
+      }
+    },
+    {
+      "when": {
+        "tile": "168"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_43"
+      }
+    },
+    {
+      "when": {
+        "tile": "169"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_53"
+      }
+    },
+    {
+      "when": {
+        "tile": "170"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_63"
+      }
+    },
+    {
+      "when": {
+        "tile": "171"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_73"
+      }
+    },
+    {
+      "when": {
+        "tile": "172"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_04"
+      }
+    },
+    {
+      "when": {
+        "tile": "173"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_14"
+      }
+    },
+    {
+      "when": {
+        "tile": "174"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_24"
+      }
+    },
+    {
+      "when": {
+        "tile": "175"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_34"
+      }
+    },
+    {
+      "when": {
+        "tile": "176"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_44"
+      }
+    },
+    {
+      "when": {
+        "tile": "177"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_54"
+      }
+    },
+    {
+      "when": {
+        "tile": "178"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_64"
+      }
+    },
+    {
+      "when": {
+        "tile": "179"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_74"
+      }
+    },
+    {
+      "when": {
+        "tile": "180"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_05"
+      }
+    },
+    {
+      "when": {
+        "tile": "181"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_15"
+      }
+    },
+    {
+      "when": {
+        "tile": "182"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_25"
+      }
+    },
+    {
+      "when": {
+        "tile": "183"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_35"
+      }
+    },
+    {
+      "when": {
+        "tile": "184"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_45"
+      }
+    },
+    {
+      "when": {
+        "tile": "185"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_55"
+      }
+    },
+    {
+      "when": {
+        "tile": "186"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_65"
+      }
+    },
+    {
+      "when": {
+        "tile": "187"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_75"
+      }
+    },
+    {
+      "when": {
+        "tile": "188"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_06"
+      }
+    },
+    {
+      "when": {
+        "tile": "189"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_16"
+      }
+    },
+    {
+      "when": {
+        "tile": "190"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_26"
+      }
+    },
+    {
+      "when": {
+        "tile": "191"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_36"
+      }
+    },
+    {
+      "when": {
+        "tile": "192"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_46"
+      }
+    },
+    {
+      "when": {
+        "tile": "193"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_56"
+      }
+    },
+    {
+      "when": {
+        "tile": "194"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_66"
+      }
+    },
+    {
+      "when": {
+        "tile": "195"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_76"
+      }
+    },
+    {
+      "when": {
+        "tile": "196"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_07"
+      }
+    },
+    {
+      "when": {
+        "tile": "197"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_17"
+      }
+    },
+    {
+      "when": {
+        "tile": "198"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_27"
+      }
+    },
+    {
+      "when": {
+        "tile": "199"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_37"
+      }
+    },
+    {
+      "when": {
+        "tile": "200"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_47"
+      }
+    },
+    {
+      "when": {
+        "tile": "201"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_57"
+      }
+    },
+    {
+      "when": {
+        "tile": "202"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_67"
+      }
+    },
+    {
+      "when": {
+        "tile": "203"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_8_77"
+      }
+    },
+    {
+      "when": {
+        "tile": "204"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_00"
+      }
+    },
+    {
+      "when": {
+        "tile": "205"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_10"
+      }
+    },
+    {
+      "when": {
+        "tile": "206"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_20"
+      }
+    },
+    {
+      "when": {
+        "tile": "207"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_30"
+      }
+    },
+    {
+      "when": {
+        "tile": "208"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_40"
+      }
+    },
+    {
+      "when": {
+        "tile": "209"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_50"
+      }
+    },
+    {
+      "when": {
+        "tile": "210"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_60"
+      }
+    },
+    {
+      "when": {
+        "tile": "211"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_70"
+      }
+    },
+    {
+      "when": {
+        "tile": "212"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_80"
+      }
+    },
+    {
+      "when": {
+        "tile": "213"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_01"
+      }
+    },
+    {
+      "when": {
+        "tile": "214"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_11"
+      }
+    },
+    {
+      "when": {
+        "tile": "215"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_21"
+      }
+    },
+    {
+      "when": {
+        "tile": "216"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_31"
+      }
+    },
+    {
+      "when": {
+        "tile": "217"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_41"
+      }
+    },
+    {
+      "when": {
+        "tile": "218"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_51"
+      }
+    },
+    {
+      "when": {
+        "tile": "219"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_61"
+      }
+    },
+    {
+      "when": {
+        "tile": "220"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_71"
+      }
+    },
+    {
+      "when": {
+        "tile": "221"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_81"
+      }
+    },
+    {
+      "when": {
+        "tile": "222"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_02"
+      }
+    },
+    {
+      "when": {
+        "tile": "223"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_12"
+      }
+    },
+    {
+      "when": {
+        "tile": "224"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_22"
+      }
+    },
+    {
+      "when": {
+        "tile": "225"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_32"
+      }
+    },
+    {
+      "when": {
+        "tile": "226"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_42"
+      }
+    },
+    {
+      "when": {
+        "tile": "227"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_52"
+      }
+    },
+    {
+      "when": {
+        "tile": "228"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_62"
+      }
+    },
+    {
+      "when": {
+        "tile": "229"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_72"
+      }
+    },
+    {
+      "when": {
+        "tile": "230"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_82"
+      }
+    },
+    {
+      "when": {
+        "tile": "231"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_03"
+      }
+    },
+    {
+      "when": {
+        "tile": "232"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_13"
+      }
+    },
+    {
+      "when": {
+        "tile": "233"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_23"
+      }
+    },
+    {
+      "when": {
+        "tile": "234"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_33"
+      }
+    },
+    {
+      "when": {
+        "tile": "235"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_43"
+      }
+    },
+    {
+      "when": {
+        "tile": "236"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_53"
+      }
+    },
+    {
+      "when": {
+        "tile": "237"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_63"
+      }
+    },
+    {
+      "when": {
+        "tile": "238"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_73"
+      }
+    },
+    {
+      "when": {
+        "tile": "239"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_83"
+      }
+    },
+    {
+      "when": {
+        "tile": "240"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_04"
+      }
+    },
+    {
+      "when": {
+        "tile": "241"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_14"
+      }
+    },
+    {
+      "when": {
+        "tile": "242"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_24"
+      }
+    },
+    {
+      "when": {
+        "tile": "243"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_34"
+      }
+    },
+    {
+      "when": {
+        "tile": "244"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_44"
+      }
+    },
+    {
+      "when": {
+        "tile": "245"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_54"
+      }
+    },
+    {
+      "when": {
+        "tile": "246"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_64"
+      }
+    },
+    {
+      "when": {
+        "tile": "247"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_74"
+      }
+    },
+    {
+      "when": {
+        "tile": "248"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_84"
+      }
+    },
+    {
+      "when": {
+        "tile": "249"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_05"
+      }
+    },
+    {
+      "when": {
+        "tile": "250"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_15"
+      }
+    },
+    {
+      "when": {
+        "tile": "251"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_25"
+      }
+    },
+    {
+      "when": {
+        "tile": "252"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_35"
+      }
+    },
+    {
+      "when": {
+        "tile": "253"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_45"
+      }
+    },
+    {
+      "when": {
+        "tile": "254"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_55"
+      }
+    },
+    {
+      "when": {
+        "tile": "255"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_65"
+      }
+    },
+    {
+      "when": {
+        "tile": "256"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_75"
+      }
+    },
+    {
+      "when": {
+        "tile": "257"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_85"
+      }
+    },
+    {
+      "when": {
+        "tile": "258"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_06"
+      }
+    },
+    {
+      "when": {
+        "tile": "259"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_16"
+      }
+    },
+    {
+      "when": {
+        "tile": "260"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_26"
+      }
+    },
+    {
+      "when": {
+        "tile": "261"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_36"
+      }
+    },
+    {
+      "when": {
+        "tile": "262"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_46"
+      }
+    },
+    {
+      "when": {
+        "tile": "263"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_56"
+      }
+    },
+    {
+      "when": {
+        "tile": "264"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_66"
+      }
+    },
+    {
+      "when": {
+        "tile": "265"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_76"
+      }
+    },
+    {
+      "when": {
+        "tile": "266"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_86"
+      }
+    },
+    {
+      "when": {
+        "tile": "267"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_07"
+      }
+    },
+    {
+      "when": {
+        "tile": "268"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_17"
+      }
+    },
+    {
+      "when": {
+        "tile": "269"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_27"
+      }
+    },
+    {
+      "when": {
+        "tile": "270"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_37"
+      }
+    },
+    {
+      "when": {
+        "tile": "271"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_47"
+      }
+    },
+    {
+      "when": {
+        "tile": "272"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_57"
+      }
+    },
+    {
+      "when": {
+        "tile": "273"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_67"
+      }
+    },
+    {
+      "when": {
+        "tile": "274"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_77"
+      }
+    },
+    {
+      "when": {
+        "tile": "275"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_87"
+      }
+    },
+    {
+      "when": {
+        "tile": "276"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_08"
+      }
+    },
+    {
+      "when": {
+        "tile": "277"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_18"
+      }
+    },
+    {
+      "when": {
+        "tile": "278"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_28"
+      }
+    },
+    {
+      "when": {
+        "tile": "279"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_38"
+      }
+    },
+    {
+      "when": {
+        "tile": "280"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_48"
+      }
+    },
+    {
+      "when": {
+        "tile": "281"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_58"
+      }
+    },
+    {
+      "when": {
+        "tile": "282"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_68"
+      }
+    },
+    {
+      "when": {
+        "tile": "283"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_78"
+      }
+    },
+    {
+      "when": {
+        "tile": "284"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_9_88"
+      }
+    },
+    {
+      "when": {
+        "tile": "0|1|2|5|6|7|14|15|16|17|30|31|32|33|34|55|56|57|58|59|60|91|92|93|94|95|96|97|140|141|142|143|144|145|146|147|204|205|206|207|208|209|210|211|212"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_edge",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "tile": "0|2|4|7|10|13|17|21|25|29|34|39|44|49|54|60|66|72|78|84|90|97|104|111|118|125|132|139|147|155|163|171|179|187|195|203|212|221|230|239|248|257|266|275|284"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_edge",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tile": "0|3|4|11|12|13|26|27|28|29|50|51|52|53|54|85|86|87|88|89|90|133|134|135|136|137|138|139|196|197|198|199|200|201|202|203|276|277|278|279|280|281|282|283|284"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_edge",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tile": "0|1|3|5|8|11|14|18|22|26|30|35|40|45|50|55|61|67|73|79|85|91|98|105|112|119|126|133|140|148|156|164|172|180|188|196|204|213|222|231|240|249|258|267|276"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_edge",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "tile": "0|1|5|14|30|55|91|140|204"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_corner",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "tile": "0|2|7|17|34|60|97|147|212"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_corner",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "tile": "0|4|13|29|54|90|139|203|284"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_corner",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "tile": "0|3|11|26|50|85|133|196|276"
+      },
+      "apply": {
+        "model": "ctcdungeons:block/dungeon_portal_corner",
+        "y": 270
+      }
     }
-  }
+  ]
 }
