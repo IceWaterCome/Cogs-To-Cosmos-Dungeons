@@ -27,10 +27,13 @@ Site.
 5. A **combat room seals** its doors once a player is inside, and opens when all its mobs are dead. If nobody is left
    inside, or after 5 minutes, it opens anyway; mobs left over glow after a minute.
 6. **Treasure chests** stay locked until the mobs of their room are dead.
-7. Find the boss room and kill the boss, the **Ignition Brute**: it punches, charges in a straight line after a line
+7. Find the boss room and kill the boss, the **Ignition Brute**: it punches with either fist, sweeps everyone within 4 blocks away, charges in a straight line after a line
    of flames shows where (and is stunned when it hits a wall), and slams the ground to slow everyone within 6 blocks.
    At half health it calls for help once. It drops one share of loot for every
    player in the run, an exit appears, and everyone is sent home 30 seconds later.
+8. When the boss dies, every player in the run also gets the reward shown on the entry screen: one **Navigation
+   Core** (`cogstocosmos:navigation_core`), an item of the Create: Cogs to Cosmos modpack that its rocket needs.
+   Without that pack the item does not exist, and the dungeon shows and gives no such reward.
 
 **More players, stronger mobs.** The number of mobs never changes. For every player past the first, mobs get +50%
 health and +15% damage, the boss +75% health and +15% damage. The party is counted when a room wakes up, so later
