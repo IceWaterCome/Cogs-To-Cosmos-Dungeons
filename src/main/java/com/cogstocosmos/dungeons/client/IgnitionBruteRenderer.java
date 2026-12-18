@@ -102,10 +102,27 @@ public final class IgnitionBruteRenderer extends MobRenderer<IgnitionBrute, Igni
                     left.zRot = -right.zRot;
                     step = 0;
                 }
-                case PUNCH -> {
+                case SWEEP -> {
+                    float frame = t*IgnitionBrute.Move.SWEEP.duration;
+                    float spread = Mth.clamp(Math.min(frame, 28-frame)/8,0,1);
+                    float spin = Mth.clamp((frame-IgnitionBrute.SWEEP_HIT+5)/10,0,1);
+                    root.yRot = Mth.TWO_PI*spin*spin*(3-2*spin);
+                    chest.yRot = -.75F*spread*(1-2*spin);
+                    chest.xRot = .08F;
+                    right.zRot = .14F+1.62F*spread;
+                    left.zRot = -right.zRot;
+                    right.xRot = left.xRot = -.25F;
+                    step = 0;
+                }
+                case PUNCH_LEFT, PUNCH_RIGHT -> {
+                    boolean useLeft = e.action()==IgnitionBrute.Move.PUNCH_LEFT;
                     float strike = Mth.clamp(1-Math.abs(t-.54F)*3,0,1);
-                    chest.yRot = -.35F*Mth.sin(t*Mth.PI)+strike*.94F;
-                    right.xRot = .55F-2.55F*strike;
+                    chest.yRot = (useLeft ? 1 : -1)*(-.35F*Mth.sin(t*Mth.PI)+strike*.94F);
+                    ModelPart fist = useLeft ? left : right;
+                    right.xRot = left.xRot = -.33F;
+                    fist.xRot += .88F*Mth.sin(t*Mth.PI)-2.55F*strike;
+                    fist.zRot *= 1-strike;
+                    step = 0;
                 }
                 case BRACE, RUSH -> {
                     float lean = e.action()==IgnitionBrute.Move.RUSH ? 1 : t;

@@ -52,7 +52,7 @@ public final class IgnitionBrute extends Monster {
     }
 
     public enum Move {
-        WALK(0), PUNCH(15), BRACE(23), RUSH(16), RECOVER(18), SLAM(38);
+        WALK(0), PUNCH_RIGHT(15), BRACE(23), RUSH(16), RECOVER(18), SLAM(38), PUNCH_LEFT(15), SWEEP(28);
         public final int duration;
         Move(int duration) { this.duration = duration; }
     }
@@ -63,7 +63,9 @@ public final class IgnitionBrute extends Monster {
             SynchedEntityData.defineId(IgnitionBrute.class, EntityDataSerializers.FLOAT);
     public static final int SLAM_HIT = 22;
     private static final int SLAM_RADIUS = 6;
-    private int started, punchDelay, rushDelay = 35, slamDelay = 70;
+    public static final int SWEEP_HIT = 14;
+    private static final int SWEEP_RADIUS = 4;
+    private int started, punchDelay, rushDelay = 35, slamDelay = 70, sweepDelay = 45;
     private final Set<Integer> struck = new HashSet<>();
 
     public IgnitionBrute(EntityType<? extends IgnitionBrute> type, Level level) {
@@ -118,9 +120,9 @@ public final class IgnitionBrute extends Monster {
         return player.isAlive() && !player.isCreative() && !player.isSpectator() && !player.isRemoved();
     }
 
-    private boolean inSlamRange(ServerPlayer player) {
+    private boolean inArea(ServerPlayer player, double radius) {
         return Math.abs(player.getY()-getY()) <= 2
-                && position().subtract(player.position()).horizontalDistanceSqr() <= SLAM_RADIUS*SLAM_RADIUS
+                && position().subtract(player.position()).horizontalDistanceSqr() <= radius*radius
                 && hasLineOfSight(player);
     }
 
@@ -139,6 +141,7 @@ public final class IgnitionBrute extends Monster {
         if (!(level() instanceof ServerLevel server)) return;
         if (rushDelay > 0) rushDelay--;
         if (slamDelay > 0) slamDelay--;
+        if (sweepDelay > 0) sweepDelay--;
         if (punchDelay > 0) punchDelay--;
         Move move = action();
         int age = elapsed();
@@ -157,15 +160,19 @@ public final class IgnitionBrute extends Monster {
                 double d = distanceTo(target);
                 getLookControl().setLookAt(target, 30, 20);
                 aim(target);
-                if (slamDelay == 0 && onGround() && inSlamRange(target)) {
+                if (slamDelay == 0 && onGround() && inArea(target, SLAM_RADIUS)) {
                     slamDelay = 200;
                     begin(Move.SLAM);
                     playSound(SoundEvents.IRON_GOLEM_REPAIR, 1.4F, .52F);
+                } else if (sweepDelay == 0 && inArea(target, SWEEP_RADIUS)) {
+                    sweepDelay = 140;
+                    begin(Move.SWEEP);
+                    playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.2F, .6F);
                 } else if (d < 3.1 && hasLineOfSight(target)) {
                     getNavigation().stop();
                     if (punchDelay == 0) {
                         punchDelay = 27;
-                        begin(Move.PUNCH);
+                        begin(random.nextBoolean() ? Move.PUNCH_LEFT : Move.PUNCH_RIGHT);
                     }
                 } else if (rushDelay == 0 && d >= 5 && d < 22 && Math.abs(target.getY()-getY()) < 2 && hasLineOfSight(target)) {
                     rushDelay = 145;
@@ -183,14 +190,32 @@ public final class IgnitionBrute extends Monster {
                     server.sendParticles(ParticleTypes.POOF, getX(), getY()+.15, getZ(), 45, 1, .1, 1, .14);
                     for (ServerPlayer p : server.getEntitiesOfClass(ServerPlayer.class,
                             getBoundingBox().inflate(SLAM_RADIUS, 2, SLAM_RADIUS), IgnitionBrute::eligible)) {
-                        if (inSlamRange(p)) {
+                        if (inArea(p, SLAM_RADIUS)) {
                             p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1), this);
                         }
                     }
                 }
                 if (age >= move.duration) begin(Move.WALK);
             }
-            case PUNCH -> {
+            case SWEEP -> {
+                if (age == SWEEP_HIT) {
+                    playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2F, .65F);
+                    for (int i = 0; i < 16; i++) {
+                        double angle = i*Math.PI/8;
+                        server.sendParticles(ParticleTypes.SWEEP_ATTACK,
+                                getX()+3*Math.cos(angle), getY()+1.1, getZ()+3*Math.sin(angle),
+                                1, 0, 0, 0, 0);
+                    }
+                    for (ServerPlayer p : server.getEntitiesOfClass(ServerPlayer.class,
+                            getBoundingBox().inflate(SWEEP_RADIUS, 2, SWEEP_RADIUS), IgnitionBrute::eligible)) {
+                        if (!inArea(p, SWEEP_RADIUS)) continue;
+                        Vec3 away = p.position().subtract(position()).multiply(1, 0, 1);
+                        launch(p, away.lengthSqr() < 1.0E-6 ? heading() : away.normalize(), 1.32, .5);
+                    }
+                }
+                if (age >= move.duration) begin(Move.WALK);
+            }
+            case PUNCH_LEFT, PUNCH_RIGHT -> {
                 if (age == 8 && target != null && inFront(target, 3.55)) doHurtTarget(target);
                 if (age >= move.duration) begin(Move.WALK);
             }
@@ -210,7 +235,7 @@ public final class IgnitionBrute extends Monster {
             case RUSH -> {
                 for (ServerPlayer p : server.getEntitiesOfClass(ServerPlayer.class,
                         getBoundingBox().inflate(.4, .05, .4), IgnitionBrute::eligible)) {
-                    if (hasLineOfSight(p) && struck.add(p.getId())) launch(p, 1.52, .69);
+                    if (hasLineOfSight(p) && struck.add(p.getId())) launch(p, heading(), 1.52, .69);
                 }
                 if (horizontalCollision || age >= move.duration) {
                     playSound(SoundEvents.ANVIL_LAND, .85F, .65F);
@@ -227,9 +252,8 @@ public final class IgnitionBrute extends Monster {
         }
     }
 
-    private void launch(ServerPlayer player, double power, double lift) {
+    private void launch(ServerPlayer player, Vec3 dir, double power, double lift) {
         player.hurt(damageSources().mobAttack(this), (float)getAttributeValue(Attributes.ATTACK_DAMAGE));
-        Vec3 dir = heading();
         player.setDeltaMovement(dir.x*power, lift, dir.z*power);
         player.hurtMarked = true;
         player.connection.send(new ClientboundSetEntityMotionPacket(player));
