@@ -159,6 +159,7 @@ public class DungeonGateBlockEntity extends BlockEntity {
         }
         tag.putString("uses", uses.key());
         tag.putInt("cooldown", cooldownSeconds);
+        tag.putInt("rev", REVISION);
         if (used) {
             tag.putBoolean("used", true);
         }
@@ -186,5 +187,15 @@ public class DungeonGateBlockEntity extends BlockEntity {
             usedBy.add(NbtUtils.loadUUID(element));
         }
         lastUse = tag.contains("lastUse") ? tag.getLong("lastUse") : Long.MIN_VALUE;
+        if (tag.getInt("rev") < 1 && OLD_SITE_DUNGEON.equals(dungeon)) {
+            // Launch sites generated before 0.3.0 led to the orbit arena, a stand-in for the dungeon below them
+            dungeon = CtcDungeons.id("dungeon");
+            cooldownSeconds = Math.max(cooldownSeconds, 30);
+            setChanged();
+        }
     }
+
+    /** Version of the saved settings; gates saved by older versions of the mod carry none. */
+    private static final int REVISION = 1;
+    private static final ResourceLocation OLD_SITE_DUNGEON = CtcDungeons.id("arena_orbit");
 }

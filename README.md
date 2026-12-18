@@ -70,6 +70,8 @@ The gate asks for whatever it is set to:
 
 Set them with `/ctcdungeons gate <pos> dungeon|cost|uses|cooldown ...`, or as block entity data
 (`/data merge block <pos> {dungeon: "ctcdungeons:arena_moon", cost: {id: "minecraft:diamond", count: 2}, uses: "per_player", cooldown: 60}`).
+A gate that still names `ctcdungeons:arena_orbit` from before 0.3.0 (the launch sites of older worlds) leads to
+`ctcdungeons:dungeon` instead; block entity data that means the orbit arena must also carry `rev: 1`.
 `/ctcdungeons gate <pos>` shows them; `/ctcdungeons gate <pos> reset` forgets who used the gate. A start that is
 cancelled before anyone got in does not count as a use. Gates cannot be broken.
 
