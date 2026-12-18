@@ -1,5 +1,10 @@
 package com.cogstocosmos.dungeons.run;
 
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.Item;
+import net.minecraft.network.chat.MutableComponent;
+import com.cogstocosmos.dungeons.data.BriefingDef;
 import com.cogstocosmos.dungeons.Config;
 import com.cogstocosmos.dungeons.block.DungeonGateBlockEntity;
 import com.cogstocosmos.dungeons.CtcDungeons;
@@ -1022,9 +1027,63 @@ public final class DungeonManager extends SavedData {
                     Component.translatable("title.ctcdungeons.victory").withStyle(ChatFormatting.GREEN)));
             player.sendSystemMessage(Component.translatable("message.ctcdungeons.victory",
                     Config.EXIT_DELAY_SECONDS.get()));
+            if (dungeon != null && dungeon.briefing().isPresent()) {
+                giveRewards(player, dungeon.briefing().get());
+            }
         }
         updateBars(level, run);
         setDirty();
+    }
+
+    /**
+     * Gives a player the rewards the entry screen promised, and says so. What does not fit in the inventory drops at
+     * the player's feet, for that player only, with a warning.
+     */
+    private static void giveRewards(ServerPlayer player, BriefingDef briefing) {
+        MutableComponent given = Component.empty();
+        MutableComponent dropped = Component.empty();
+        boolean anyGiven = false;
+        boolean anyDropped = false;
+        for (BriefingDef.Reward reward : briefing.rewards()) {
+            Item item = BuiltInRegistries.ITEM.getOptional(reward.id()).orElse(null);
+            if (item == null) {
+                continue; // from a mod that is not installed: the entry screen did not show it either
+            }
+            ItemStack stack = new ItemStack(item, reward.count());
+            Component name = stack.getHoverName();
+            player.getInventory().add(stack); // takes what fits and leaves the rest in the stack
+            int left = stack.getCount();
+            if (left < reward.count()) {
+                given.append(anyGiven ? ", " : "").append(Component.translatable("message.ctcdungeons.reward_entry",
+                        reward.count() - left, name));
+                anyGiven = true;
+            }
+            if (left > 0) {
+                dropped.append(anyDropped ? ", " : "").append(Component.translatable(
+                        "message.ctcdungeons.reward_entry", left, name));
+                anyDropped = true;
+                // Laid down, not thrown: it stays where the message says it is
+                ItemEntity entity = new ItemEntity(player.level(), player.getX(), player.getY() + 0.25, player.getZ(),
+                        stack.copy(), 0, 0, 0);
+                entity.setNoPickUpDelay();
+                entity.setTarget(player.getUUID()); // nobody else picks it up
+                player.level().addFreshEntity(entity);
+            }
+        }
+        if (anyGiven) {
+            player.sendSystemMessage(Component.translatable("message.ctcdungeons.rewards_given", given)
+                    .withStyle(ChatFormatting.GREEN));
+        }
+        if (anyDropped) {
+            player.sendSystemMessage(Component.translatable("message.ctcdungeons.rewards_dropped", dropped)
+                    .withStyle(ChatFormatting.RED));
+            player.displayClientMessage(Component.translatable("message.ctcdungeons.inventory_full")
+                    .withStyle(ChatFormatting.RED), true);
+        }
+        if (anyGiven || anyDropped) {
+            player.inventoryMenu.broadcastChanges();
+            player.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6F, 1.2F);
+        }
     }
 
     /** Drops the items of a loot table at a position, rolled that many times. */
