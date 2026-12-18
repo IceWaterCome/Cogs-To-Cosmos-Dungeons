@@ -116,7 +116,7 @@ def dungeon():
     t.wear(14, (99, 102, 93))
     t.save("dungeon_stone")
     for i, (name, glow) in enumerate((("lamp", (255, 184, 68)), ("gate", (60, 174, 226)),
-                                      ("exit", (61, 212, 151)), ("altar", (175, 110, 235)))):
+                                      ("exit", (61, 212, 151)))):
         t = panel(42+i)
         t.ring(0, 14, INK)
         t.ring(10, 13, GOLD)
@@ -130,26 +130,7 @@ def dungeon():
                 u, v = x-16, y-16
                 mark = {"lamp": abs(u) in (2, 6) and u*u+v*v < 84,
                         "gate": abs(u) == 5 and -3 <= v <= 6 or abs(u)-v == 8 and -6 <= v <= -3 or abs(v) <= 1 and abs(u) <= 1,
-                        "exit": abs(u+abs(v)-5) <= 1 or abs(v) <= 1 and -6 <= u <= 4,
-                        "altar": 5 <= abs(u)+abs(v) <= 7 or abs(u)+abs(v) <= 1}[name]
+                        "exit": abs(u+abs(v)-5) <= 1 or abs(v) <= 1 and -6 <= u <= 4}[name]
                 if mark:
                     t.dot(x, y, INK if i == 0 else shade(glow, 145))
         t.save("dungeon_"+name)
-    for tier, (metal, gem) in enumerate(((EDGE, (87, 191, 208)), (GOLD, (132, 226, 124)),
-                                          (COPPER, (246, 135, 76))), 1):
-        t = Tile(CLEAR)
-        for x in range(3, 22):
-            t.rect(x, 26-x, x, 32-x, INK)
-            t.rect(x, 27-x, x, 31-x, shade(metal, -44))
-            t.rect(x, 27-x, x, 28-x, shade(metal, 47))
-        for j in range(tier):
-            x = 4+j*4
-            t.bevel(x, 30-x, 5, 5, metal)
-        t.ring(0, 9, INK, 22, 9)
-        t.ring(5, 8, metal, 22, 9)
-        t.ring(6, 7, shade(metal, 55), 22, 9)
-        for x in range(18, 27):
-            for y in range(5, 14):
-                if abs(x-22)+abs(y-9) <= 3:
-                    t.dot(x, y, shade(gem, (31-x-y)*22))
-        t.save(f"dungeon_key_{tier}", "item")

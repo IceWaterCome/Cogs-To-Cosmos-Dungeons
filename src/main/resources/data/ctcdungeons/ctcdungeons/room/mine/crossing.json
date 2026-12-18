@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/mine/crossing",
+  "weight": 10,
+  "zones": [
+    "mine"
+  ]
+}

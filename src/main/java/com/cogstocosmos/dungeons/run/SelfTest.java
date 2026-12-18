@@ -109,6 +109,11 @@ final class SelfTest {
                     }
                 } else {
                     checkWorld(level);
+                    RunLayout.Cell combat = run.layout.first(RoomType.COMBAT);
+                    String doors = combat == null ? null : manager.testDoors(level, run, combat);
+                    if (doors != null) {
+                        failures.add(doors);
+                    }
                     for (RunLayout.Cell cell : run.layout.cells()) {
                         if (cell.type() != RoomType.START && run.activated.add(cell.key())) {
                             manager.activateRoom(level, run, cell);
@@ -307,8 +312,14 @@ final class SelfTest {
                 long rooms = run.layout.cells().stream().filter(cell -> cell.type() == type).count();
                 types.append(' ').append(rooms).append(' ').append(type.getSerializedName());
             }
-            summary = String.format("%s, %d rooms (%s), %d loot chests, %d ores, %d mobs",
-                    run.layout.dungeon(), run.layout.cells().size(), types.toString().trim(), chests, ores, mobs);
+            int zoneCount = run.layout.cells().stream().mapToInt(RunLayout.Cell::zone).max().orElse(0) + 1;
+            StringBuilder zones = new StringBuilder();
+            for (int zone = 0; zone < zoneCount; zone++) {
+                int index = zone;
+                zones.append(zone == 0 ? "" : "/").append(run.layout.cells().stream().filter(cell -> cell.zone() == index).count());
+            }
+            summary = String.format("%s, %d rooms (%s; by zone %s), %d loot chests, %d ores, %d mobs",
+                    run.layout.dungeon(), run.layout.cells().size(), types.toString().trim(), zones, chests, ores, mobs);
         }
         manager.end(server, run, DungeonManager.LeaveReason.ABORTED);
         if (failures.isEmpty()) {

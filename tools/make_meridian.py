@@ -181,7 +181,7 @@ def stair_damage():
 
 
 def portal():
-    """The way into the orbit arena: a 3 x 3 black portal on the floor of the flame pit, right under the rocket,
+    """The way into the dungeon under the site: a 3 x 3 black portal on the floor of the flame pit, right under the rocket,
     over a hidden dungeon gate that holds the settings. A ladder on the south-east wall leads down from the pad."""
     for x, z, r in circle(52, 40, 7):
         if b.get(x, 4, z) == "minecraft:magma_block":

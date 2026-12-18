@@ -50,9 +50,9 @@
       "weight": 3
     }
   ],
-  "common_loot": "ctcdungeons:chests/tier_2_common",
+  "common_loot": "ctcdungeons:chests/dungeon_foundry_common",
   "treasure_loot": "ctcdungeons:chests/arena_treasure",
-  "boss_loot": "ctcdungeons:boss/tier_2",
+  "boss_loot": "ctcdungeons:boss/arena",
   "arena": {
     "shell": "ad_astra:moon_stone",
     "core": "ad_astra:moon_deepslate",

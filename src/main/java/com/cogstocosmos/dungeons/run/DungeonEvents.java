@@ -6,7 +6,11 @@ import com.cogstocosmos.dungeons.world.DungeonLayouts;
 import com.cogstocosmos.dungeons.world.RoomTemplates;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
@@ -52,6 +56,7 @@ public final class DungeonEvents {
         bus.addListener(DungeonEvents::onMobGriefing);
         bus.addListener(DungeonEvents::onExplosion);
         bus.addListener(DungeonEvents::onEntityJoin);
+        bus.addListener(DungeonEvents::onBreak);
     }
 
     /** Ad Astra's wandering trader of the Moon; it would come to dungeon planets too. */
@@ -159,7 +164,21 @@ public final class DungeonEvents {
             Block block = event.getLevel().getBlockState(event.getPos()).getBlock();
             if (block instanceof BedBlock || block instanceof RespawnAnchorBlock) {
                 event.setCanceled(true);
+            } else if (event.getLevel() instanceof ServerLevel level && event.getEntity() instanceof ServerPlayer player
+                    && !player.isCreative() && DungeonManager.get(level.getServer()).isLockedVault(level, event.getPos())) {
+                // The treasure of a room opens once its mobs are dead
+                event.setCanceled(true);
+                player.displayClientMessage(Component.translatable("message.ctcdungeons.vault_locked")
+                        .withStyle(ChatFormatting.RED), true);
             }
+        }
+    }
+
+    private static void onBreak(BlockEvent.BreakEvent event) {
+        // Closed doors and locked vaults cannot be broken open
+        if (event.getLevel() instanceof ServerLevel level && DungeonManager.isDungeon(level)
+                && !event.getPlayer().isCreative() && DungeonManager.get(level.getServer()).isGuarded(level, event.getPos())) {
+            event.setCanceled(true);
         }
     }
 

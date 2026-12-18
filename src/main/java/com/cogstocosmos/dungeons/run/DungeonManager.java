@@ -6,12 +6,13 @@ import com.cogstocosmos.dungeons.CtcDungeons;
 import com.cogstocosmos.dungeons.data.DungeonData;
 import com.cogstocosmos.dungeons.data.RoomType;
 import com.cogstocosmos.dungeons.data.TierDef;
-import com.cogstocosmos.dungeons.item.DungeonKeyItem;
 import com.cogstocosmos.dungeons.world.ArenaBuilder;
 import com.cogstocosmos.dungeons.world.ArenaLayout;
 import com.cogstocosmos.dungeons.world.DungeonLayouts;
 import com.cogstocosmos.dungeons.world.LayoutBuilder;
+import com.cogstocosmos.dungeons.world.RoomGeometry;
 import com.cogstocosmos.dungeons.world.RoomTemplates;
+import com.cogstocosmos.dungeons.world.TunnelTheme;
 import com.cogstocosmos.dungeons.world.RunLayout;
 import com.cogstocosmos.dungeons.world.Slots;
 import java.util.ArrayList;
@@ -60,6 +61,9 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -203,7 +207,7 @@ public final class DungeonManager extends SavedData {
         if (cooldown != null) {
             return cooldown;
         }
-        int radius = Config.ALTAR_RADIUS.get();
+        int radius = Config.PARTY_RADIUS.get();
         List<ServerPlayer> party = new ArrayList<>();
         party.add(activator);
         List<ServerPlayer> nearby = others != null ? new ArrayList<>(others)
@@ -212,8 +216,10 @@ public final class DungeonManager extends SavedData {
                         && !player.isSpectator() && runOf(player.getUUID()) == null);
         Vec3 center = Vec3.atCenterOf(altar);
         nearby.sort(Comparator.comparingDouble(player -> player.distanceToSqr(center)));
+        TierDef def = DungeonData.dungeon(dungeon);
+        int limit = def != null ? def.partyLimit(Config.MAX_PARTY_SIZE.get()) : Config.MAX_PARTY_SIZE.get();
         for (ServerPlayer player : nearby) {
-            if (party.size() < Config.MAX_PARTY_SIZE.get()) {
+            if (party.size() < limit) {
                 party.add(player);
             }
         }
@@ -422,6 +428,8 @@ public final class DungeonManager extends SavedData {
         if (second) {
             if (run.layout.isArena()) {
                 tickArena(server, level, run);
+            } else if (run.state == DungeonRun.State.ACTIVE) {
+                tickRooms(level, run);
             }
             updateBars(level, run);
         }
@@ -552,37 +560,325 @@ public final class DungeonManager extends SavedData {
 
     // ------------------------------------------------------------------ rooms and mobs
 
-    /** Spawns the mobs of a room. Called once per room, when the first player enters its cell. */
+    /**
+     * Spawns the first wave of a room. Called once per room, when the first player enters its cell. A room with
+     * enough mobs keeps half of them for a second wave, which comes when the first is nearly gone; the elite of a
+     * combat room comes with the last wave.
+     */
     void activateRoom(ServerLevel level, DungeonRun run, RunLayout.Cell cell) {
         TierDef tier = DungeonData.of(run.layout);
         if (tier == null) {
             return;
         }
-        List<BlockPos> spots = new ArrayList<>(
-                run.layout.markers(level.getServer().getStructureManager(), cell, RoomTemplates.MOB));
-        Collections.shuffle(spots, new java.util.Random(random.nextLong()));
-        int wanted = cell.type() == RoomType.COMBAT ? tier.mobsPerRoom() : tier.mobsPerRoom() / 2;
-        wanted = Math.min(wanted, Config.MAX_MOBS_PER_RUN.get() - run.mobs.size());
-        for (int i = 0; i < wanted && !spots.isEmpty(); i++) {
-            TierDef.WeightedId entry = TierDef.pick(tier.mobs(), random);
-            if (entry != null) {
-                spawn(level, run, entry.id(), spots.get(i % spots.size()), tier.healthMultiplier(),
-                        tier.damageMultiplier(), 0F, -1);
-            }
+        announceZone(level, run, tier, cell);
+        int total = cell.type() == RoomType.COMBAT ? tier.mobsPerRoom(cell.zone()) : tier.mobsPerRoom(cell.zone()) / 2;
+        boolean elite = cell.type() == RoomType.COMBAT && tier.elite().isPresent() && total > 0;
+        int normal = elite ? total - 1 : total;
+        int first = normal >= 6 ? (normal + 1) / 2 : normal;
+        if (normal - first > 0) {
+            run.pending.put(cell.key(), normal - first);
         }
+        if (elite) {
+            run.elitePending.add(cell.key());
+        }
+        spawnWave(level, run, tier, cell, first, run.pending.isEmpty() || !run.pending.containsKey(cell.key()));
         if (cell.type() == RoomType.BOSS && run.bossId == null && !run.bossKilled) {
             List<BlockPos> bossSpots = run.layout.markers(level.getServer().getStructureManager(), cell, RoomTemplates.BOSS);
             BlockPos spot = bossSpots.isEmpty() ? Slots.cellCenter(run.slot(), cell.x(), cell.z()) : bossSpots.get(0);
-            spawnBoss(level, run, tier, spot, -1);
+            spawnBoss(level, run, tier, spot, cell.key());
         }
         setDirty();
+    }
+
+    /** Spawns mobs of a room at its mob markers, away from players where it can, and its elite if it is due. */
+    private void spawnWave(ServerLevel level, DungeonRun run, TierDef tier, RunLayout.Cell cell, int count,
+                           boolean withElite) {
+        List<BlockPos> spots = new ArrayList<>(
+                run.layout.markers(level.getServer().getStructureManager(), cell, RoomTemplates.MOB));
+        if (spots.isEmpty()) {
+            run.elitePending.remove(cell.key());
+            return;
+        }
+        Collections.shuffle(spots, new java.util.Random(random.nextLong()));
+        List<ServerPlayer> players = onlineMembers(level, run);
+        spots.sort(Comparator.comparing(spot -> players.stream().anyMatch(player -> player.blockPosition()
+                .distSqr(spot) < 36)));
+        int players0 = partySize(level, run, tier);
+        float health = tier.healthMultiplier() * scaling(tier, players0, false, true);
+        float damage = tier.damageMultiplier() * scaling(tier, players0, false, false);
+        int wanted = Math.max(0, Math.min(count, Config.MAX_MOBS_PER_RUN.get() - run.mobs.size()));
+        for (int i = 0; i < wanted; i++) {
+            TierDef.WeightedId entry = TierDef.pick(tier.mobs(cell.zone()), random);
+            if (entry != null) {
+                spawn(level, run, entry.id(), spots.get(i % spots.size()), health, damage, 0F, cell.key());
+            }
+        }
+        if (withElite && run.elitePending.remove(cell.key())) {
+            TierDef.EliteDef def = tier.elite().orElse(null);
+            TierDef.WeightedId entry = TierDef.pick(tier.mobs(cell.zone()), random);
+            Entity entity = def == null || entry == null ? null : spawn(level, run, entry.id(),
+                    spots.get(wanted % spots.size()), health * def.healthMultiplier(), damage * def.damageMultiplier(),
+                    0F, cell.key());
+            if (entity instanceof LivingEntity living) {
+                AttributeInstance scale = living.getAttribute(Attributes.SCALE);
+                if (scale != null) {
+                    scale.setBaseValue(def.scale());
+                }
+                entity.getPersistentData().putString(DungeonRun.ELITE_TAG,
+                        def.loot().map(ResourceLocation::toString).orElse(""));
+                entity.setCustomName(Component.translatable("entity.ctcdungeons.elite", entity.getType().getDescription())
+                        .withStyle(ChatFormatting.GOLD));
+                entity.setCustomNameVisible(true);
+            }
+        }
+    }
+
+    /** Tells the party the name of a zone when they enter its first room. */
+    private void announceZone(ServerLevel level, DungeonRun run, TierDef tier, RunLayout.Cell cell) {
+        TierDef.ZoneDef zone = tier.zone(cell.zone());
+        if (zone == null || zone.label().isEmpty()) {
+            return;
+        }
+        for (int key : run.activated) {
+            RunLayout.Cell other = run.layout.cell(key);
+            if (other != null && other != cell && other.zone() == cell.zone()) {
+                return;
+            }
+        }
+        for (ServerPlayer player : onlineMembers(level, run)) {
+            player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(
+                    zone.label().get().copy().withStyle(ChatFormatting.GRAY)));
+            player.connection.send(new ClientboundSetTitleTextPacket(Component.empty()));
+        }
+    }
+
+    /** Players of the run inside its dimension, at least 1 and at most the dungeon's limit. */
+    private int partySize(ServerLevel level, DungeonRun run, TierDef tier) {
+        return Math.clamp(onlineMembers(level, run).size(), 1, tier.partyLimit(Config.MAX_PARTY_SIZE.get()));
+    }
+
+    /** The multiplier the party size adds to mobs: 1 for one player. */
+    private static float scaling(TierDef tier, int players, boolean boss, boolean health) {
+        TierDef.PartyScaling scaling = tier.partyScaling().orElse(null);
+        if (scaling == null || players <= 1) {
+            return 1F;
+        }
+        float step = boss ? (health ? scaling.bossHealth() : scaling.bossDamage())
+                : (health ? scaling.health() : scaling.damage());
+        return 1F + step * (players - 1);
+    }
+
+    /**
+     * Once a second for a room run: closes the doors of combat rooms the party went into, sends second waves, opens
+     * rooms whose mobs are all dead, and lets the boss call its minions.
+     */
+    private void tickRooms(ServerLevel level, DungeonRun run) {
+        TierDef tier = DungeonData.of(run.layout);
+        if (tier == null) {
+            return;
+        }
+        List<ServerPlayer> players = onlineMembers(level, run);
+        for (int key : new ArrayList<>(run.activated)) {
+            RunLayout.Cell cell = run.layout.cell(key);
+            if (cell == null || cell.type() == RoomType.START || run.cleared.contains(key)) {
+                continue;
+            }
+            BlockPos center = Slots.cellCenter(run.slot(), cell.x(), cell.z());
+            if (!level.isPositionEntityTicking(center)) {
+                continue;
+            }
+            AABB inside = RoomGeometry.inside(run.layout, cell);
+            boolean partyInside = players.stream().anyMatch(player -> !player.isSpectator()
+                    && inside.contains(player.position()));
+            List<Mob> alive = level.getEntitiesOfClass(Mob.class, RoomGeometry.reach(run.layout, cell),
+                    mob -> mob.isAlive() && mob.getPersistentData().getLong(DungeonRun.RUN_TAG) == run.id()
+                            && mob.getPersistentData().contains(DungeonRun.ZONE_TAG)
+                            && mob.getPersistentData().getInt(DungeonRun.ZONE_TAG) == key);
+            int pending = run.pending.getOrDefault(key, 0);
+            if (pending > 0 && alive.size() <= 2) {
+                run.pending.remove(key);
+                spawnWave(level, run, tier, cell, pending, true);
+                continue;
+            }
+            if (cell.type() == RoomType.BOSS) {
+                callMinions(level, run, tier, cell);
+            }
+            boolean bossAlive = cell.type() == RoomType.BOSS && !run.bossKilled;
+            if (pending == 0 && !run.elitePending.contains(key) && alive.isEmpty() && !bossAlive) {
+                clearRoom(level, run, cell);
+                continue;
+            }
+            boolean lockable = cell.type() == RoomType.COMBAT || cell.type() == RoomType.BOSS;
+            boolean gaveUp = run.lockedSeconds.getOrDefault(key, 0) > LOCK_LIMIT_SECONDS;
+            if (lockable && !run.locked.contains(key) && partyInside && !gaveUp) {
+                run.locked.add(key);
+                run.lockedSeconds.put(key, 0);
+                for (ServerPlayer player : players) {
+                    if (inside.contains(player.position())) {
+                        player.displayClientMessage(Component.translatable("message.ctcdungeons.room_locked")
+                                .withStyle(ChatFormatting.RED), true);
+                    }
+                }
+            }
+            if (run.locked.contains(key)) {
+                int seconds = run.lockedSeconds.merge(key, 1, Integer::sum);
+                if (!partyInside || seconds > LOCK_LIMIT_SECONDS) {
+                    // Nobody left to fight (they died or left), or a mob hides out of reach: never trap anyone
+                    openDoors(level, run, cell);
+                    if (seconds > LOCK_LIMIT_SECONDS) {
+                        run.lockedSeconds.put(key, seconds); // and do not close this room again
+                    }
+                    continue;
+                }
+                closeDoors(level, run, cell, tier);
+                if (seconds > 60) {
+                    for (Mob mob : alive) {
+                        mob.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                                net.minecraft.world.effect.MobEffects.GLOWING, 40, 0, false, false));
+                    }
+                }
+            }
+        }
+    }
+
+    /** Longest time the doors of a room stay closed; then they open even with mobs left. */
+    private static final int LOCK_LIMIT_SECONDS = 300;
+
+    /** All mobs of a room are dead: open its doors and its vault. */
+    private void clearRoom(ServerLevel level, DungeonRun run, RunLayout.Cell cell) {
+        run.cleared.add(cell.key());
+        boolean wasLocked = run.locked.contains(cell.key());
+        openDoors(level, run, cell);
+        boolean vault = !run.layout.markers(level.getServer().getStructureManager(), cell, RoomTemplates.TREASURE)
+                .isEmpty();
+        if (!wasLocked && !vault) {
+            return;
+        }
+        AABB reach = RoomGeometry.inside(run.layout, cell).inflate(8);
+        for (ServerPlayer player : onlineMembers(level, run)) {
+            if (reach.contains(player.position())) {
+                player.displayClientMessage(Component.translatable(vault ? "message.ctcdungeons.vault_open"
+                        : "message.ctcdungeons.room_cleared").withStyle(ChatFormatting.GREEN), true);
+                level.playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.IRON_DOOR_OPEN,
+                        net.minecraft.sounds.SoundSource.BLOCKS, 1F, 0.8F);
+            }
+        }
+        setDirty();
+    }
+
+    /** Fills the doorways of a locked room with bars, leaving out blocks where someone stands. */
+    private void closeDoors(ServerLevel level, DungeonRun run, RunLayout.Cell cell, TierDef tier) {
+        TierDef.ZoneDef zone = tier.zone(cell.zone());
+        BlockState door = (zone == null ? TunnelTheme.STONE : TunnelTheme.byName(zone.tunnel())).door();
+        for (BlockPos pos : RoomGeometry.doorways(run.layout, cell)) {
+            if (level.getBlockState(pos).isAir()
+                    && level.getEntitiesOfClass(LivingEntity.class, new AABB(pos)).isEmpty()) {
+                level.setBlockAndUpdate(pos, Block.updateFromNeighbourShapes(door, level, pos));
+            }
+        }
+    }
+
+    /** Takes the bars out of the doorways of a room. */
+    private void openDoors(ServerLevel level, DungeonRun run, RunLayout.Cell cell) {
+        run.locked.remove(cell.key());
+        run.lockedSeconds.remove(cell.key());
+        for (BlockPos pos : RoomGeometry.doorways(run.layout, cell)) {
+            if (!level.getBlockState(pos).isAir()) {
+                level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+            }
+        }
+        setDirty();
+    }
+
+    /** At half health the boss calls its minions, once. */
+    private void callMinions(ServerLevel level, DungeonRun run, TierDef tier, RunLayout.Cell cell) {
+        if (run.bossMinions <= 0 || run.bossId == null || run.bossKilled
+                || !(level.getEntity(run.bossId) instanceof LivingEntity boss)
+                || boss.getHealth() > boss.getMaxHealth() / 2) {
+            return;
+        }
+        int count = run.bossMinions;
+        run.bossMinions = 0;
+        List<BlockPos> spots = run.layout.markers(level.getServer().getStructureManager(), cell, RoomTemplates.MOB);
+        if (spots.isEmpty()) {
+            spots = List.of(boss.blockPosition());
+        }
+        int players = partySize(level, run, tier);
+        for (int i = 0; i < count && run.mobs.size() < Config.MAX_MOBS_PER_RUN.get(); i++) {
+            TierDef.WeightedId entry = TierDef.pick(tier.mobs(cell.zone()), random);
+            if (entry != null) {
+                spawn(level, run, entry.id(), spots.get(random.nextInt(spots.size())),
+                        tier.healthMultiplier() * scaling(tier, players, false, true),
+                        tier.damageMultiplier() * scaling(tier, players, false, false), 0F, cell.key());
+            }
+        }
+        for (ServerPlayer player : onlineMembers(level, run)) {
+            player.displayClientMessage(Component.translatable("message.ctcdungeons.boss_minions", boss.getDisplayName())
+                    .withStyle(ChatFormatting.RED), true);
+        }
+        setDirty();
+    }
+
+    /** For the self test: closes and opens the doors of a room; returns what went wrong, or null. */
+    String testDoors(ServerLevel level, DungeonRun run, RunLayout.Cell cell) {
+        TierDef tier = DungeonData.of(run.layout);
+        List<BlockPos> doorways = RoomGeometry.doorways(run.layout, cell);
+        if (tier == null || doorways.isEmpty()) {
+            return "room " + cell.template() + " has no doorways";
+        }
+        run.locked.add(cell.key());
+        closeDoors(level, run, cell, tier);
+        long closed = doorways.stream().filter(pos -> !level.getBlockState(pos).isAir()).count();
+        boolean guarded = isGuarded(level, doorways.get(0));
+        openDoors(level, run, cell);
+        long open = doorways.stream().filter(pos -> level.getBlockState(pos).isAir()).count();
+        if (closed != doorways.size()) {
+            return "the doors of " + cell.template() + " closed " + closed + " of " + doorways.size() + " blocks";
+        }
+        if (!guarded) {
+            return "the closed doors of " + cell.template() + " are not protected";
+        }
+        return open == doorways.size() ? null : "the doors of " + cell.template() + " did not open again";
+    }
+
+    /** Whether players may not take this block: closed doors, and the vault chests of rooms not yet cleared. */
+    public boolean isGuarded(ServerLevel level, BlockPos pos) {
+        DungeonRun run = runs.get(Slots.slotAt(pos.getX(), pos.getZ()));
+        if (run == null || run.layout.isArena() || run.layout.dimension() != level.dimension()) {
+            return false;
+        }
+        RunLayout.Cell cell = run.layout.cellAt(pos);
+        if (cell == null || cell.type() == RoomType.START) {
+            return false;
+        }
+        if (run.locked.contains(cell.key()) && RoomGeometry.doorways(run.layout, cell).contains(pos)) {
+            return true;
+        }
+        return isVault(level, run, cell, pos);
+    }
+
+    /** Whether the block is a treasure chest of a room whose mobs still live. */
+    public boolean isLockedVault(ServerLevel level, BlockPos pos) {
+        DungeonRun run = runs.get(Slots.slotAt(pos.getX(), pos.getZ()));
+        if (run == null || run.layout.isArena() || run.layout.dimension() != level.dimension()) {
+            return false;
+        }
+        RunLayout.Cell cell = run.layout.cellAt(pos);
+        return cell != null && cell.type() != RoomType.START && isVault(level, run, cell, pos);
+    }
+
+    private boolean isVault(ServerLevel level, DungeonRun run, RunLayout.Cell cell, BlockPos pos) {
+        return !run.cleared.contains(cell.key()) && !run.bossKilled
+                && run.layout.markers(level.getServer().getStructureManager(), cell, RoomTemplates.TREASURE).contains(pos);
     }
 
     /** Spawns the boss of a run, or completes the run when no boss can spawn. */
     private void spawnBoss(ServerLevel level, DungeonRun run, TierDef tier, BlockPos spot, int zone) {
         TierDef.BossDef boss = tier.pickBoss(random);
+        int players = partySize(level, run, tier);
         Entity entity = boss == null ? null
-                : spawn(level, run, boss.entity(), spot, 1F, boss.damageMultiplier(), boss.health(), zone);
+                : spawn(level, run, boss.entity(), spot, 1F, boss.damageMultiplier() * scaling(tier, players, true, false),
+                boss.health() * scaling(tier, players, true, true), zone);
         if (entity instanceof LivingEntity living && boss.scale() != 1F) {
             AttributeInstance scale = living.getAttribute(Attributes.SCALE);
             if (scale != null) {
@@ -591,10 +887,12 @@ public final class DungeonManager extends SavedData {
         }
         if (entity != null) {
             entity.getPersistentData().putBoolean(DungeonRun.BOSS_TAG, true);
-            entity.setCustomName(Component.translatable("entity.ctcdungeons.boss", entity.getType().getDescription())
-                    .withStyle(ChatFormatting.RED));
+            entity.setCustomName(boss.name().map(name -> name.copy().withStyle(ChatFormatting.RED)).orElseGet(() ->
+                    Component.translatable("entity.ctcdungeons.boss", entity.getType().getDescription())
+                            .withStyle(ChatFormatting.RED)));
             entity.setCustomNameVisible(true);
             run.bossId = entity.getUUID();
+            run.bossMinions = run.layout.isArena() ? 0 : boss.minions();
             for (ServerPlayer player : onlineMembers(level, run)) {
                 player.connection.send(new ClientboundSetTitleTextPacket(
                         Component.translatable("title.ctcdungeons.boss").withStyle(ChatFormatting.RED)));
@@ -669,6 +967,12 @@ public final class DungeonManager extends SavedData {
             return;
         }
         run.mobs.remove(entity.getUUID());
+        if (data.contains(DungeonRun.ELITE_TAG)) {
+            ResourceLocation table = ResourceLocation.tryParse(data.getString(DungeonRun.ELITE_TAG));
+            if (table != null && !data.getString(DungeonRun.ELITE_TAG).isEmpty()) {
+                dropLoot(level, table, entity.position(), 1);
+            }
+        }
         if (data.getBoolean(DungeonRun.BOSS_TAG) && !run.bossKilled) {
             complete(level, run, entity.position());
         }
@@ -685,15 +989,8 @@ public final class DungeonManager extends SavedData {
         }
         TierDef tier = DungeonData.of(run.layout);
         if (tier != null) {
-            LootTable table = level.getServer().reloadableRegistries()
-                    .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, tier.bossLoot()));
-            LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, position)
-                    .create(LootContextParamSets.CHEST);
-            for (ItemStack stack : table.getRandomItems(params)) {
-                ItemEntity item = new ItemEntity(level, position.x, position.y + 0.5, position.z, stack);
-                item.setDefaultPickUpDelay();
-                level.addFreshEntity(item);
-            }
+            // One share of the boss loot for every player who fought it
+            dropLoot(level, tier.bossLoot(), position, Math.max(1, onlineMembers(level, run).size()));
         }
         // The fight is over: the remaining mobs go, so players can collect the loot in peace
         for (UUID mob : run.mobs) {
@@ -704,6 +1001,10 @@ public final class DungeonManager extends SavedData {
         }
         run.mobs.clear();
         RunLayout.Cell cell = run.layout.first(RoomType.BOSS);
+        if (cell != null && !run.layout.isArena()) {
+            run.cleared.add(cell.key());
+            openDoors(level, run, cell);
+        }
         if (run.layout.isArena()) {
             level.setBlockAndUpdate(run.layout.arena().boss().top().offset(0, 0, 3),
                     CtcDungeons.DUNGEON_EXIT.get().defaultBlockState());
@@ -724,6 +1025,21 @@ public final class DungeonManager extends SavedData {
         }
         updateBars(level, run);
         setDirty();
+    }
+
+    /** Drops the items of a loot table at a position, rolled that many times. */
+    private static void dropLoot(ServerLevel level, ResourceLocation id, Vec3 position, int rolls) {
+        LootTable table = level.getServer().reloadableRegistries()
+                .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, id));
+        for (int roll = 0; roll < rolls; roll++) {
+            LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, position)
+                    .create(LootContextParamSets.CHEST);
+            for (ItemStack stack : table.getRandomItems(params)) {
+                ItemEntity item = new ItemEntity(level, position.x, position.y + 0.5, position.z, stack);
+                item.setDefaultPickUpDelay();
+                level.addFreshEntity(item);
+            }
+        }
     }
 
     /** Gives every member inside the run the dungeon's advancement, so that quests can check for the clear. */
@@ -1152,16 +1468,6 @@ public final class DungeonManager extends SavedData {
                     ItemStack.parse(registries, stack).ifPresent(items::add);
                 }
                 manager.owed.put(entry.getUUID("player"), items);
-            }
-        }
-        // Saved before refunds were items: tier numbers of keys
-        for (Tag element : tag.getList("owedKeys", Tag.TAG_COMPOUND)) {
-            CompoundTag entry = (CompoundTag) element;
-            if (entry.hasUUID("player")) {
-                for (int tier : entry.getIntArray("tiers")) {
-                    manager.owed.computeIfAbsent(entry.getUUID("player"), uuid -> new ArrayList<>())
-                            .add(DungeonKeyItem.forTier(tier));
-                }
             }
         }
         return manager;

@@ -1,7 +1,6 @@
 package com.cogstocosmos.dungeons.run;
 
 import com.cogstocosmos.dungeons.world.RunLayout;
-import com.cogstocosmos.dungeons.item.DungeonKeyItem;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -35,8 +34,10 @@ public final class DungeonRun {
     public static final String RUN_TAG = "ctcdungeons_run";
     /** Tag on the persistent data of the boss. */
     public static final String BOSS_TAG = "ctcdungeons_boss";
-    /** Tag on the persistent data of arena mobs: the index of the zone they belong to. */
+    /** Tag on the persistent data of arena mobs (the index of their zone) and room mobs (the key of their cell). */
     public static final String ZONE_TAG = "ctcdungeons_zone";
+    /** Tag on the persistent data of elite mobs: the loot table they drop, or an empty string. */
+    public static final String ELITE_TAG = "ctcdungeons_elite";
 
     final RunLayout layout;
     State state = State.PREPARING;
@@ -50,13 +51,21 @@ public final class DungeonRun {
     final Set<Integer> activated = new HashSet<>();
     /** Arena: waves each zone still has to send, by zone index. */
     final Map<Integer, Integer> wavesLeft = new HashMap<>();
-    /** Arena: zones whose waves are all dead. */
+    /** Arena: zones whose waves are all dead. Rooms: cell keys of the rooms whose mobs are all dead. */
     final Set<Integer> cleared = new HashSet<>();
+    /** Rooms: mobs of the second wave each room still has to send, by cell key. */
+    final Map<Integer, Integer> pending = new HashMap<>();
+    /** Rooms: cell keys of the rooms whose elite comes with the next wave. */
+    final Set<Integer> elitePending = new HashSet<>();
+    /** Rooms: cell keys of the rooms whose doors are closed until their mobs are dead. */
+    final Set<Integer> locked = new HashSet<>();
+    /** Mobs the boss calls at half health; 0 once it did (or never will). */
+    int bossMinions;
     UUID bossId;
     boolean bossKilled;
-    /** What the run cost (a key, a gate's price), given back when it is cancelled before anyone entered. */
+    /** What the run cost (a gate's price), given back when it is cancelled before anyone entered. */
     ItemStack refund = ItemStack.EMPTY;
-    /** The block that started the run (altar or gate), whose use is taken back with the refund; null by command. */
+    /** The gate that started the run, whose use is taken back with the refund; null by command. */
     GlobalPos startedAt;
     /** The player who paid, who gets it back; null for runs started by command. */
     UUID activator;
@@ -68,6 +77,8 @@ public final class DungeonRun {
     final Set<UUID> mobs = new HashSet<>();
     /** Arena: server tick of the last wave of each zone. */
     final Map<Integer, Integer> lastWave = new HashMap<>();
+    /** Rooms: seconds each locked room has been closed, for the safety valve that opens it. */
+    final Map<Integer, Integer> lockedSeconds = new HashMap<>();
     final ServerBossEvent timerBar =
             new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS);
     final ServerBossEvent bossBar =
@@ -135,6 +146,12 @@ public final class DungeonRun {
         tag.put("members", memberList);
         tag.putIntArray("activated", activated.stream().mapToInt(Integer::intValue).toArray());
         tag.putIntArray("cleared", cleared.stream().mapToInt(Integer::intValue).toArray());
+        tag.putIntArray("elitePending", elitePending.stream().mapToInt(Integer::intValue).toArray());
+        tag.putIntArray("locked", locked.stream().mapToInt(Integer::intValue).toArray());
+        tag.putInt("bossMinions", bossMinions);
+        CompoundTag pendingTag = new CompoundTag();
+        pending.forEach((key, left) -> pendingTag.putInt(Integer.toString(key), left));
+        tag.put("pending", pendingTag);
         CompoundTag waves = new CompoundTag();
         wavesLeft.forEach((zone, left) -> waves.putInt(Integer.toString(zone), left));
         tag.put("wavesLeft", waves);
@@ -156,8 +173,6 @@ public final class DungeonRun {
         }
         if (tag.contains("refund")) {
             run.refund = ItemStack.parse(registries, tag.getCompound("refund")).orElse(ItemStack.EMPTY);
-        } else if (tag.getInt("refundTier") > 0) {
-            run.refund = DungeonKeyItem.forTier(tag.getInt("refundTier")); // saved before refunds were items
         }
         run.bossKilled = tag.getBoolean("bossKilled");
         run.headless = tag.getBoolean("headless");
@@ -175,6 +190,21 @@ public final class DungeonRun {
         }
         for (int zone : tag.getIntArray("cleared")) {
             run.cleared.add(zone);
+        }
+        for (int key : tag.getIntArray("elitePending")) {
+            run.elitePending.add(key);
+        }
+        for (int key : tag.getIntArray("locked")) {
+            run.locked.add(key);
+        }
+        run.bossMinions = tag.getInt("bossMinions");
+        CompoundTag pendingTag = tag.getCompound("pending");
+        for (String key : pendingTag.getAllKeys()) {
+            try {
+                run.pending.put(Integer.parseInt(key), pendingTag.getInt(key));
+            } catch (NumberFormatException ignored) {
+                // not written by us
+            }
         }
         CompoundTag waves = tag.getCompound("wavesLeft");
         for (String key : waves.getAllKeys()) {

@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/foundry/crane_bridge",
+  "weight": 10,
+  "zones": [
+    "foundry"
+  ]
+}

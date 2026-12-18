@@ -134,20 +134,50 @@ public class DungeonChunkGenerator extends ChunkGenerator {
             CtcDungeons.LOGGER.error("Dungeon room template {} is missing or changed size during a run", cell.template());
         }
 
+        skin(level, chunkBox, roomMinX, roomMinZ, roomMaxX, roomMaxZ, size.getY(), cellX, cellZ);
+
         int tunnel = Slots.TUNNEL_START;
+        TunnelTheme theme = tier != null && tier.zone(cell.zone()) != null
+                ? TunnelTheme.byName(tier.zone(cell.zone()).tunnel()) : TunnelTheme.STONE;
         int cellMaxX = cellX + Slots.CELL - 1;
         int cellMaxZ = cellZ + Slots.CELL - 1;
         if ((cell.links() & RunLayout.EAST) != 0) {
-            tunnel(level, chunkBox, true, roomMaxX + 1, cellMaxX, cellZ + tunnel, roomMaxX);
+            tunnel(level, chunkBox, true, roomMaxX + 1, cellMaxX, cellZ + tunnel, roomMaxX, theme, random);
         }
         if ((cell.links() & RunLayout.WEST) != 0) {
-            tunnel(level, chunkBox, true, cellX, roomMinX - 1, cellZ + tunnel, roomMinX);
+            tunnel(level, chunkBox, true, cellX, roomMinX - 1, cellZ + tunnel, roomMinX, theme, random);
         }
         if ((cell.links() & RunLayout.SOUTH) != 0) {
-            tunnel(level, chunkBox, false, roomMaxZ + 1, cellMaxZ, cellX + tunnel, roomMaxZ);
+            tunnel(level, chunkBox, false, roomMaxZ + 1, cellMaxZ, cellX + tunnel, roomMaxZ, theme, random);
         }
         if ((cell.links() & RunLayout.NORTH) != 0) {
-            tunnel(level, chunkBox, false, cellZ, roomMinZ - 1, cellX + tunnel, roomMinZ);
+            tunnel(level, chunkBox, false, cellZ, roomMinZ - 1, cellX + tunnel, roomMinZ, theme, random);
+        }
+    }
+
+    /**
+     * Wraps a room in a layer of dungeon stone, one block outside its template on every side that fits in the cell.
+     * The template's own walls can then be any block: breaking them only reaches the skin. The tunnels, built after,
+     * cut their way through it.
+     */
+    private static void skin(WorldGenLevel level, BoundingBox chunkBox, int minX, int minZ, int maxX, int maxZ,
+                             int height, int cellX, int cellZ) {
+        BlockState stone = CtcDungeons.DUNGEON_STONE.get().defaultBlockState();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        int bottom = Slots.FLOOR_Y - 1;
+        int top = Slots.FLOOR_Y + height;
+        for (int x = Math.max(minX - 1, cellX); x <= Math.min(maxX + 1, cellX + Slots.CELL - 1); x++) {
+            for (int z = Math.max(minZ - 1, cellZ); z <= Math.min(maxZ + 1, cellZ + Slots.CELL - 1); z++) {
+                boolean side = x < minX || x > maxX || z < minZ || z > maxZ;
+                for (int y = bottom; y <= top; y++) {
+                    if (side || y == bottom || y == top) {
+                        pos.set(x, y, z);
+                        if (chunkBox.isInside(pos)) {
+                            level.setBlock(pos, stone, Block.UPDATE_CLIENTS);
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -164,12 +194,12 @@ public class DungeonChunkGenerator extends ChunkGenerator {
                         Block.UPDATE_CLIENTS);
                 if (tier != null) {
                     ResourceLocation table = marker.kind().equals(RoomTemplates.CHEST)
-                            ? tier.commonLoot() : tier.treasureLoot();
+                            ? tier.commonLoot(cell.zone()) : tier.treasureLoot(cell.zone());
                     RandomizableContainer.setBlockEntityLootTable(level, random, pos,
                             ResourceKey.create(Registries.LOOT_TABLE, table));
                 }
             }
-            case RoomTemplates.ORE -> level.setBlock(pos, ore(tier, random), Block.UPDATE_CLIENTS);
+            case RoomTemplates.ORE -> level.setBlock(pos, ore(tier, cell.zone(), random), Block.UPDATE_CLIENTS);
             case RoomTemplates.EXIT -> {
                 // The exit of the boss room appears when the boss dies
                 if (cell.type() == RoomType.START) {
@@ -181,11 +211,11 @@ public class DungeonChunkGenerator extends ChunkGenerator {
         }
     }
 
-    private static BlockState ore(TierDef tier, RandomSource random) {
+    private static BlockState ore(TierDef tier, int zone, RandomSource random) {
         if (tier != null) {
             // Entries of mods that are not installed are skipped
             for (int attempt = 0; attempt < 8; attempt++) {
-                TierDef.WeightedId entry = TierDef.pick(tier.ores(), random);
+                TierDef.WeightedId entry = TierDef.pick(tier.ores(zone), random);
                 Optional<Block> block = entry == null ? Optional.empty() : BuiltInRegistries.BLOCK.getOptional(entry.id());
                 if (block.isPresent() && block.get() != Blocks.AIR) {
                     return block.get().defaultBlockState();
@@ -196,7 +226,7 @@ public class DungeonChunkGenerator extends ChunkGenerator {
     }
 
     /**
-     * Builds the part of a tunnel inside the chunk: a shell of dungeon stone around a 4 x 4 passage, and the doorway
+     * Builds the part of a tunnel inside the chunk: a shell in the zone's look around a 4 x 4 passage, and the doorway
      * through the room wall.
      *
      * @param alongX whether the tunnel runs along X (else along Z)
@@ -206,9 +236,7 @@ public class DungeonChunkGenerator extends ChunkGenerator {
      * @param door   position of the room wall along the tunnel axis
      */
     private static void tunnel(WorldGenLevel level, BoundingBox chunkBox, boolean alongX, int from, int to, int side,
-                               int door) {
-        BlockState stone = CtcDungeons.DUNGEON_STONE.get().defaultBlockState();
-        BlockState lamp = CtcDungeons.DUNGEON_LAMP.get().defaultBlockState();
+                               int door, TunnelTheme theme, RandomSource random) {
         BlockState air = Blocks.AIR.defaultBlockState();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int top = Slots.FLOOR_Y + Slots.TUNNEL_HEIGHT - 1;
@@ -222,11 +250,19 @@ public class DungeonChunkGenerator extends ChunkGenerator {
                         continue;
                     }
                     boolean inside = insideAcross && y > Slots.FLOOR_Y && y < top;
+                    if (y == Slots.FLOOR_Y && !isDoor) {
+                        // Under the floor: dungeon stone, so a broken floor does not open onto the void
+                        BlockPos below = pos.below();
+                        if (chunkBox.isInside(below)) {
+                            level.setBlock(below, CtcDungeons.DUNGEON_STONE.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+                        }
+                    }
                     if (inside) {
-                        level.setBlock(pos, air, Block.UPDATE_CLIENTS);
+                        level.setBlock(pos, isDoor ? air : theme.inside(along, across - side, y - Slots.FLOOR_Y),
+                                Block.UPDATE_CLIENTS);
                     } else if (!isDoor) {
-                        boolean lit = y == top && across == side + 2 && Math.floorMod(along, 6) == 0;
-                        level.setBlock(pos, lit ? lamp : stone, Block.UPDATE_CLIENTS);
+                        level.setBlock(pos, theme.shell(along, across - side, y - Slots.FLOOR_Y, random),
+                                Block.UPDATE_CLIENTS);
                     }
                 }
             }

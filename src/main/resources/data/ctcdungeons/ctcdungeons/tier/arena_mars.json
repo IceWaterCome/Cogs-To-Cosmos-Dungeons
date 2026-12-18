@@ -61,9 +61,9 @@
       "weight": 5
     }
   ],
-  "common_loot": "ctcdungeons:chests/tier_3_common",
+  "common_loot": "ctcdungeons:chests/dungeon_lab_common",
   "treasure_loot": "ctcdungeons:chests/arena_treasure",
-  "boss_loot": "ctcdungeons:boss/tier_3",
+  "boss_loot": "ctcdungeons:boss/arena_mars",
   "arena": {
     "shell": "ad_astra:mars_cobblestone",
     "core": "ad_astra:mars_stone",

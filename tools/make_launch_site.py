@@ -24,8 +24,8 @@ OUT = os.path.join(ROOT, "data", "ctcdungeons", "structure", "launch_site", "mai
 SX, SY, SZ = 81, 48, 57
 GROUND = 4
 SHIFT = 6
-GATE_NBT = {"id": "ctcdungeons:dungeon_gate", "dungeon": "ctcdungeons:arena_orbit", "uses": "unlimited",
-            "cooldown": 0}
+GATE_NBT = {"id": "ctcdungeons:dungeon_gate", "dungeon": "ctcdungeons:dungeon", "uses": "unlimited",
+            "cooldown": 30}
 LOOT = "ctcdungeons:chests/launch_site"
 
 rng = random.Random(20261217)

@@ -1,0 +1,8 @@
+{
+  "type": "ore",
+  "template": "ctcdungeons:room/foundry/ore_sorting",
+  "weight": 10,
+  "zones": [
+    "foundry"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/mine/cart_depot",
+  "weight": 10,
+  "zones": [
+    "mine"
+  ]
+}

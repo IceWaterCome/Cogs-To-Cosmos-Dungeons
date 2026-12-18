@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/mine/collapsed_shaft",
+  "weight": 10,
+  "zones": [
+    "mine"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "ore",
+  "template": "ctcdungeons:room/lab/meteor_crater",
+  "weight": 10,
+  "zones": [
+    "lab"
+  ]
+}

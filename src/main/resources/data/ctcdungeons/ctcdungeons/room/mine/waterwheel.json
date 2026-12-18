@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/mine/waterwheel",
+  "weight": 10,
+  "zones": [
+    "mine"
+  ]
+}

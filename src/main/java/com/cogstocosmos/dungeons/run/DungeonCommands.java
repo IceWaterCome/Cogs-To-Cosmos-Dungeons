@@ -3,6 +3,8 @@ package com.cogstocosmos.dungeons.run;
 import com.cogstocosmos.dungeons.block.DungeonGateBlockEntity;
 import com.cogstocosmos.dungeons.data.DungeonData;
 import com.cogstocosmos.dungeons.world.ArenaLayout;
+import com.cogstocosmos.dungeons.world.RunLayout;
+import com.cogstocosmos.dungeons.world.Slots;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import java.util.function.Consumer;
 import net.minecraft.commands.CommandBuildContext;
@@ -22,6 +24,7 @@ import java.util.List;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.commands.Commands;
+import com.cogstocosmos.dungeons.CtcDungeons;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -29,8 +32,8 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * {@code /ctcdungeons}: {@code leave} for everyone; {@code start}, {@code list}, {@code abort}, {@code selftest} and
- * {@code gate} for operators. Dungeons are named by id ({@code ctcdungeons:arena_moon}); a plain number means the
- * dungeon a key of that tier opens.
+ * {@code gate} for operators. Dungeons are named by id ({@code ctcdungeons:dungeon}); the namespace may be
+ * left out for this mod's own.
  */
 public final class DungeonCommands {
     private DungeonCommands() {
@@ -80,13 +83,13 @@ public final class DungeonCommands {
                                 .then(Commands.literal("reset").executes(c -> gate(c, DungeonGateBlockEntity::resetUses))))));
     }
 
-    /** The dungeon argument: an id, or a tier number ({@code 12} parses as {@code minecraft:12}). */
+    /** The dungeon argument: an id; without a namespace ({@code dungeon}) it may also name one of this mod. */
     private static ResourceLocation dungeonId(CommandContext<CommandSourceStack> context) {
         ResourceLocation id = ResourceLocationArgument.getId(context, "dungeon");
-        if (DungeonData.dungeon(id) == null && id.getNamespace().equals("minecraft") && id.getPath().matches("\\d{1,3}")) {
-            ResourceLocation byTier = DungeonData.idOfTier(Integer.parseInt(id.getPath()));
-            if (byTier != null) {
-                return byTier;
+        if (DungeonData.dungeon(id) == null && id.getNamespace().equals("minecraft")) {
+            ResourceLocation own = CtcDungeons.id(id.getPath());
+            if (DungeonData.dungeon(own) != null) {
+                return own;
             }
         }
         return id;
@@ -152,6 +155,20 @@ public final class DungeonCommands {
                     context.getSource().sendSuccess(() -> Component.literal(String.format("    %s %d at %d %d %d: %s",
                             index == arena.bossIndex() ? "boss zone" : "zone", index, top.getX(), top.getY(),
                             top.getZ(), state)), false);
+                }
+            } else {
+                for (RunLayout.Cell cell : run.layout().cells()) {
+                    String state = run.cleared.contains(cell.key()) ? "cleared" : run.locked.contains(cell.key())
+                            ? "doors closed" : run.activated.contains(cell.key()) ? "active" : "waiting";
+                    BlockPos center = Slots.cellCenter(run.slot(), cell.x(), cell.z());
+                    String links = ((cell.links() & RunLayout.NORTH) != 0 ? "N" : "")
+                            + ((cell.links() & RunLayout.EAST) != 0 ? "E" : "")
+                            + ((cell.links() & RunLayout.SOUTH) != 0 ? "S" : "")
+                            + ((cell.links() & RunLayout.WEST) != 0 ? "W" : "");
+                    context.getSource().sendSuccess(() -> Component.literal(String.format(
+                            "    %s %s at %d %d %d, zone %d, depth %d, doors %s: %s", cell.type().getSerializedName(),
+                            cell.template(), center.getX(), center.getY(), center.getZ(), cell.zone(), cell.depth(),
+                            links, state)), false);
                 }
             }
         }

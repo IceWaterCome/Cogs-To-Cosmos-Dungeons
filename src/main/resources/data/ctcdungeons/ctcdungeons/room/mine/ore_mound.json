@@ -1,0 +1,8 @@
+{
+  "type": "ore",
+  "template": "ctcdungeons:room/mine/ore_mound",
+  "weight": 10,
+  "zones": [
+    "mine"
+  ]
+}

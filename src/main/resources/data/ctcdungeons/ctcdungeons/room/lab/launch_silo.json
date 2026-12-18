@@ -1,0 +1,8 @@
+{
+  "type": "boss",
+  "template": "ctcdungeons:room/lab/launch_silo",
+  "weight": 10,
+  "zones": [
+    "lab"
+  ]
+}

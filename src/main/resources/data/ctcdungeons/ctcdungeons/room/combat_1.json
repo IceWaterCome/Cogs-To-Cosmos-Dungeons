@@ -1,6 +1,0 @@
-{
-  "type": "combat",
-  "template": "ctcdungeons:room/combat_1",
-  "weight": 10,
-  "min_tier": 1
-}

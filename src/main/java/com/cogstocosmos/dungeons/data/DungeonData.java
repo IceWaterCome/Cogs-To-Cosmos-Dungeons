@@ -25,8 +25,6 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
  */
 public final class DungeonData {
     private static volatile Map<ResourceLocation, TierDef> dungeons = Map.of();
-    /** For dungeon keys: the first dungeon (by id) of each tier number. */
-    private static volatile Map<Integer, ResourceLocation> byTier = Map.of();
     private static volatile List<RoomDef> rooms = List.of();
 
     private DungeonData() {
@@ -34,10 +32,7 @@ public final class DungeonData {
 
     public static void onAddReloadListeners(AddReloadListenerEvent event) {
         event.addListener(new Loader<>("ctcdungeons/tier", TierDef.CODEC, loaded -> {
-            Map<Integer, ResourceLocation> numbers = new TreeMap<>();
-            loaded.forEach((id, dungeon) -> numbers.putIfAbsent(dungeon.tier(), id));
             dungeons = Map.copyOf(loaded);
-            byTier = Map.copyOf(numbers);
             CtcDungeons.LOGGER.info("Loaded {} dungeons", loaded.size());
         }));
         event.addListener(new Loader<>("ctcdungeons/room", RoomDef.CODEC, loaded -> {
@@ -57,22 +52,16 @@ public final class DungeonData {
         return dungeons;
     }
 
-    /** Id of the dungeon a key of that tier starts, or null. */
-    public static ResourceLocation idOfTier(int tier) {
-        return byTier.get(tier);
-    }
-
-    /** The dungeon of a run; runs saved before dungeons had ids are found by their tier number. */
+    /** The dungeon of a run, or null when its definition is gone. */
     public static TierDef of(RunLayout layout) {
-        TierDef dungeon = dungeon(layout.dungeon());
-        return dungeon != null || layout.dungeon() != null ? dungeon : dungeon(idOfTier(layout.tier()));
+        return dungeon(layout.dungeon());
     }
 
-    /** Rooms of one type that the tier may use. */
-    public static List<RoomDef> rooms(RoomType type, int tier) {
+    /** Rooms of one type that the tier may use in a zone (null: any zone). */
+    public static List<RoomDef> rooms(RoomType type, int tier, String zone) {
         List<RoomDef> result = new ArrayList<>();
         for (RoomDef room : rooms) {
-            if (room.type() == type && room.minTier() <= tier) {
+            if (room.type() == type && room.minTier() <= tier && room.fits(zone)) {
                 result.add(room);
             }
         }

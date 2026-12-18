@@ -18,6 +18,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 /**
  * Builds the map of a run: a random tree of rooms on the cell grid, grown from the start room in the centre.
  * The boss room is the dead end farthest from the start; the other rooms are combat, ore or treasure rooms.
+ *
+ * <p>A dungeon with zones splits the run by depth: the rooms nearest the start belong to the first zone, the farthest
+ * (and always the boss room) to the last, and every room is drawn from the rooms of its zone.
  */
 public final class LayoutBuilder {
     private static final int[] DX = {0, 1, 0, -1};
@@ -77,13 +80,23 @@ public final class LayoutBuilder {
             }
         }
 
+        int zones = tier.zoneCount();
+        int bossDepth = boss != null ? boss.depth : 0;
+        List<RoomType> mix = mix(tier, nodes.size() - (boss == null ? 1 : 2), random);
+        java.util.Set<ResourceLocation> used = new java.util.HashSet<>();
         List<RunLayout.Cell> cells = new ArrayList<>();
         for (Node node : nodes) {
-            RoomType type = node == start ? RoomType.START : node == boss ? RoomType.BOSS : pickType(tier, random);
-            RoomDef room = pickRoom(type, tier.tier(), random);
+            RoomType type = node == start ? RoomType.START : node == boss ? RoomType.BOSS
+                    : mix.isEmpty() ? RoomType.COMBAT : mix.remove(mix.size() - 1);
+            int zone = node == boss ? zones - 1 : Math.min(zones - 1, node.depth * zones / (bossDepth + 1));
+            String zoneName = tier.zone(zone) == null ? null : tier.zone(zone).name();
+            RoomDef room = pickRoom(type, tier.tier(), zoneName, used, random);
             if (room == null && type != RoomType.START && type != RoomType.BOSS) {
                 type = RoomType.COMBAT;
-                room = pickRoom(type, tier.tier(), random);
+                room = pickRoom(type, tier.tier(), zoneName, used, random);
+            }
+            if (room != null) {
+                used.add(room.template());
             }
             Optional<RoomTemplates.Info> info = room == null ? Optional.empty() : RoomTemplates.get(templates, room.template());
             if (info.isEmpty()) {
@@ -97,9 +110,37 @@ public final class LayoutBuilder {
                 CtcDungeons.LOGGER.error("Dungeon room template {} is larger than a cell", room.template());
                 return null;
             }
-            cells.add(new RunLayout.Cell(node.x, node.z, type, room.template(), size, node.links, node.depth));
+            cells.add(new RunLayout.Cell(node.x, node.z, type, room.template(), size, node.links, node.depth, zone));
         }
         return new RunLayout(slot, id, tier.tier(), seed, dimension, cells, null);
+    }
+
+    /**
+     * The types of the rooms between start and boss, in random order: combat, ore and treasure rooms in the
+     * proportion of the dungeon's weights, so that every run has its share of each.
+     */
+    private static List<RoomType> mix(TierDef tier, int count, RandomSource random) {
+        RoomType[] types = {RoomType.COMBAT, RoomType.ORE, RoomType.TREASURE};
+        int[] weights = {tier.combatWeight(), tier.oreWeight(), tier.treasureWeight()};
+        int total = weights[0] + weights[1] + weights[2];
+        List<RoomType> mix = new ArrayList<>();
+        if (total > 0) {
+            for (int i = 0; i < 3; i++) {
+                for (int n = count * weights[i] / total; n > 0; n--) {
+                    mix.add(types[i]);
+                }
+            }
+        }
+        while (mix.size() < count) {
+            mix.add(total > 0 ? pickType(tier, random) : RoomType.COMBAT);
+        }
+        for (int i = mix.size() - 1; i > 0; i--) {
+            int j = random.nextInt(i + 1);
+            RoomType swap = mix.get(i);
+            mix.set(i, mix.get(j));
+            mix.set(j, swap);
+        }
+        return mix;
     }
 
     private static RoomType pickType(TierDef tier, RandomSource random) {
@@ -114,8 +155,21 @@ public final class LayoutBuilder {
         return roll < tier.combatWeight() + tier.oreWeight() ? RoomType.ORE : RoomType.TREASURE;
     }
 
-    private static RoomDef pickRoom(RoomType type, int tier, RandomSource random) {
-        List<RoomDef> pool = DungeonData.rooms(type, tier);
+    /**
+     * A room of the type for the zone, one the run does not have yet if possible; when the zone has none of that
+     * type, one of any zone.
+     */
+    private static RoomDef pickRoom(RoomType type, int tier, String zone, java.util.Set<ResourceLocation> used,
+                                    RandomSource random) {
+        List<RoomDef> pool = DungeonData.rooms(type, tier, zone);
+        if (pool.isEmpty() && zone != null) {
+            pool = DungeonData.rooms(type, tier, null);
+        }
+        // A room the run does not have yet, while there is one
+        List<RoomDef> fresh = pool.stream().filter(room -> !used.contains(room.template())).toList();
+        if (!fresh.isEmpty()) {
+            pool = fresh;
+        }
         int total = 0;
         for (RoomDef room : pool) {
             total += room.weight();

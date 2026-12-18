@@ -1,0 +1,8 @@
+{
+  "type": "ore",
+  "template": "ctcdungeons:room/lab/sample_vault",
+  "weight": 10,
+  "zones": [
+    "lab"
+  ]
+}

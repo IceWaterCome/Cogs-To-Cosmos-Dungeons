@@ -37,8 +37,10 @@ public final class RunLayout {
      *              datapack reload that changes the template cannot shift a room that is already partly generated
      * @param links bit set of {@link #NORTH}, {@link #EAST}, {@link #SOUTH}, {@link #WEST}: tunnels to neighbours
      * @param depth number of rooms between this one and the start room
+     * @param zone  index of the dungeon zone the room belongs to (0 for dungeons without zones)
      */
-    public record Cell(int x, int z, RoomType type, ResourceLocation template, Vec3i size, int links, int depth) {
+    public record Cell(int x, int z, RoomType type, ResourceLocation template, Vec3i size, int links, int depth,
+                       int zone) {
         public int key() {
             return z * Slots.GRID + x;
         }
@@ -172,6 +174,7 @@ public final class RunLayout {
             entry.putIntArray("size", new int[] {cell.size().getX(), cell.size().getY(), cell.size().getZ()});
             entry.putInt("links", cell.links());
             entry.putInt("depth", cell.depth());
+            entry.putInt("zone", cell.zone());
             list.add(entry);
         }
         tag.put("cells", list);
@@ -186,7 +189,8 @@ public final class RunLayout {
             int[] size = entry.getIntArray("size");
             if (template != null && size.length == 3) {
                 cells.add(new Cell(entry.getInt("x"), entry.getInt("z"), RoomType.byName(entry.getString("type")),
-                        template, new Vec3i(size[0], size[1], size[2]), entry.getInt("links"), entry.getInt("depth")));
+                        template, new Vec3i(size[0], size[1], size[2]), entry.getInt("links"), entry.getInt("depth"),
+                        entry.getInt("zone")));
             }
         }
         // Runs saved before there were several dungeon dimensions lived in the first one

@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/lab/control_hall",
+  "weight": 10,
+  "zones": [
+    "lab"
+  ]
+}

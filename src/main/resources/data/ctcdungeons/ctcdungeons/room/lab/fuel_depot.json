@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/lab/fuel_depot",
+  "weight": 10,
+  "zones": [
+    "lab"
+  ]
+}

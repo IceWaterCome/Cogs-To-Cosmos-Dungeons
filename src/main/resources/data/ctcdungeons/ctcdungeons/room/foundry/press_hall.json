@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/foundry/press_hall",
+  "weight": 10,
+  "zones": [
+    "foundry"
+  ]
+}

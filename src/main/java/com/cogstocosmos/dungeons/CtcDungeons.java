@@ -5,10 +5,8 @@ import com.cogstocosmos.dungeons.block.DungeonGateBlockEntity;
 import com.cogstocosmos.dungeons.block.DungeonPortalBlock;
 import com.cogstocosmos.dungeons.net.DungeonNetwork;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import com.cogstocosmos.dungeons.block.DungeonAltarBlock;
 import com.cogstocosmos.dungeons.block.DungeonExitBlock;
 import com.cogstocosmos.dungeons.decor.RustyBlocks;
-import com.cogstocosmos.dungeons.item.DungeonKeyItem;
 import com.cogstocosmos.dungeons.run.DungeonEvents;
 import com.cogstocosmos.dungeons.world.DungeonChunkGenerator;
 import com.mojang.logging.LogUtils;
@@ -19,7 +17,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -71,11 +68,6 @@ public final class CtcDungeons {
     /** Way out of a run; placed by the generator in the start room and by the run in the boss room. */
     public static final DeferredBlock<DungeonExitBlock> DUNGEON_EXIT =
             BLOCKS.registerBlock("dungeon_exit", DungeonExitBlock::new, unbreakable().lightLevel(state -> 12));
-    /** Players start a run by using a dungeon key on this block. */
-    public static final DeferredBlock<DungeonAltarBlock> DUNGEON_ALTAR = BLOCKS.registerBlock("dungeon_altar",
-            DungeonAltarBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(3.5F, 1200.0F)
-                    .requiresCorrectToolForDrops().lightLevel(state -> 7).sound(SoundType.STONE));
 
     /** Opens one named dungeon; placed by the pack (structures, quest sites), set up per block. */
     public static final DeferredBlock<DungeonGateBlock> DUNGEON_GATE =
@@ -93,24 +85,15 @@ public final class CtcDungeons {
     public static final DeferredItem<BlockItem> DUNGEON_STONE_ITEM = ITEMS.registerSimpleBlockItem(DUNGEON_STONE);
     public static final DeferredItem<BlockItem> DUNGEON_LAMP_ITEM = ITEMS.registerSimpleBlockItem(DUNGEON_LAMP);
     public static final DeferredItem<BlockItem> DUNGEON_EXIT_ITEM = ITEMS.registerSimpleBlockItem(DUNGEON_EXIT);
-    public static final DeferredItem<BlockItem> DUNGEON_ALTAR_ITEM = ITEMS.registerSimpleBlockItem(DUNGEON_ALTAR);
     public static final DeferredItem<BlockItem> DUNGEON_GATE_ITEM = ITEMS.registerSimpleBlockItem(DUNGEON_GATE);
-
-    public static final DeferredItem<DungeonKeyItem> DUNGEON_KEY_1 = key(1);
-    public static final DeferredItem<DungeonKeyItem> DUNGEON_KEY_2 = key(2);
-    public static final DeferredItem<DungeonKeyItem> DUNGEON_KEY_3 = key(3);
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + MOD_ID))
-                    .icon(() -> new ItemStack(DUNGEON_KEY_1.get()))
+                    .icon(() -> new ItemStack(DUNGEON_GATE_ITEM.get()))
                     .displayItems((parameters, output) -> {
-                        output.accept(DUNGEON_ALTAR_ITEM.get());
                         output.accept(DUNGEON_GATE_ITEM.get());
                         output.accept(DUNGEON_PORTAL_ITEM.get());
-                        output.accept(DUNGEON_KEY_1.get());
-                        output.accept(DUNGEON_KEY_2.get());
-                        output.accept(DUNGEON_KEY_3.get());
                         output.accept(DUNGEON_STONE_ITEM.get());
                         output.accept(DUNGEON_LAMP_ITEM.get());
                         output.accept(DUNGEON_EXIT_ITEM.get());
@@ -140,11 +123,6 @@ public final class CtcDungeons {
 
     public static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
-    }
-
-    private static DeferredItem<DungeonKeyItem> key(int tier) {
-        return ITEMS.registerItem("dungeon_key_" + tier, properties -> new DungeonKeyItem(tier, properties),
-                new Item.Properties().stacksTo(16));
     }
 
     private static BlockBehaviour.Properties unbreakable() {

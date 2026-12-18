@@ -276,12 +276,14 @@ public final class PartyInvites {
     private static List<ServerPlayer> candidates(ServerPlayer initiator, BlockPos gatePos) {
         DungeonManager manager = DungeonManager.get(initiator.server);
         List<ServerPlayer> nearby = initiator.serverLevel().getEntitiesOfClass(ServerPlayer.class,
-                new AABB(gatePos).inflate(Config.ALTAR_RADIUS.get() + 2), other -> other != initiator
+                new AABB(gatePos).inflate(Config.PARTY_RADIUS.get() + 2), other -> other != initiator
                         && other.isAlive() && !other.isSpectator() && !(other instanceof FakePlayer)
                         && manager.runOf(other.getUUID()) == null);
         Vec3 center = Vec3.atCenterOf(gatePos);
         nearby.sort(Comparator.comparingDouble(other -> other.distanceToSqr(center)));
-        int room = Config.MAX_PARTY_SIZE.get() - 1;
+        DungeonGateBlockEntity gate = gateAt(initiator.serverLevel(), gatePos);
+        TierDef tier = gate == null ? null : DungeonData.dungeon(gate.dungeon());
+        int room = (tier != null ? tier.partyLimit(Config.MAX_PARTY_SIZE.get()) : Config.MAX_PARTY_SIZE.get()) - 1;
         return nearby.size() > room ? new ArrayList<>(nearby.subList(0, room)) : nearby;
     }
 
@@ -301,8 +303,8 @@ public final class PartyInvites {
         Set<ResourceLocation> seen = new LinkedHashSet<>();
         for (TierDef.BossDef boss : tier.bosses()) {
             if (seen.add(boss.entity())) {
-                Component name = BuiltInRegistries.ENTITY_TYPE.getOptional(boss.entity())
-                        .map(type -> type.getDescription()).orElse(Component.literal(boss.entity().toString()));
+                Component name = boss.name().orElseGet(() -> BuiltInRegistries.ENTITY_TYPE.getOptional(boss.entity())
+                        .map(type -> type.getDescription()).orElse(Component.literal(boss.entity().toString())));
                 bosses = bosses == null ? name.copy() : bosses.append(" / ").append(name);
             }
         }
@@ -321,7 +323,13 @@ public final class PartyInvites {
         }
         Component description = def != null && def.description().isPresent() ? def.description().get()
                 : Component.empty();
-        return new Briefing(tier.displayName(), description, objectives, rewards, gate.cost().copy(), party,
-                Config.MAX_PARTY_SIZE.get());
+        int maxParty = tier.partyLimit(Config.MAX_PARTY_SIZE.get());
+        tier.partyScaling().ifPresent(scaling -> {
+            if (maxParty > 1 && scaling.health() > 0F) {
+                objectives.add(Component.translatable("screen.ctcdungeons.objective.scaling",
+                        Math.round(scaling.health() * 100), Math.round(scaling.damage() * 100)));
+            }
+        });
+        return new Briefing(tier.displayName(), description, objectives, rewards, gate.cost().copy(), party, maxParty);
     }
 }
