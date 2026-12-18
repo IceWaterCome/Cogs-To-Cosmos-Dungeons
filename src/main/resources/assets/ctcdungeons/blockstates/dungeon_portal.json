@@ -1,6 +1,11 @@
 {
   "multipart": [
     {
+      "apply": {
+        "model": "minecraft:block/blackstone"
+      }
+    },
+    {
       "when": {
         "tile": "0"
       },

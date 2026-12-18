@@ -13,27 +13,29 @@ BASE = "ctcdungeons:block/dungeon_portal"
 
 
 def frame(index):
-    # Use the central 108 pixels for 36 px per default tile or 12 px at 9 x 9.
-    time = math.tau * index / FRAMES
+    # At the default 3 x 3 size, 54 stepped samples across the pit approximate
+    # the pixel pitch of the surrounding stone. Neighbouring tiles share the same field.
+    t = math.tau*index/FRAMES
     rows = []
     for y in range(SIZE):
         row = []
         for x in range(SIZE):
-            u, v = (x-63.5)/54, (y-63.5)/54
+            u, v = (x//2-31.5)/27, (y//2-31.5)/27
+            a = math.atan2(v, u)
             r = math.hypot(u, v)
-            angle = math.atan2(v, u)
-            bend = .38*math.sin(3*angle+6*r-time) + .24*math.sin(5*angle-9*r+time)
-            spiral = 3*angle + 13*r + bend + time
-            mist = (.5+.5*math.cos(spiral))**3
-            thread = (.5+.5*math.cos(2*spiral + 2*math.sin(angle+time)))**6
-            eddy = (.5+.5*math.sin(7*angle+23*r+2*time))**3
-            # Black, quiet eye. Thin graphite eddies break into the surrounding stone.
-            fade = min(1, max(0, (r-.19)/.7))
-            fade = fade*fade*(3-2*fade)
-            rim = max(0, min(1, (1.19-r)*3.8))
-            value = fade*(17+10*r + rim*(27*mist+15*thread+10*eddy))
-            tint = fade*rim*(3+6*mist)
-            row.append((int(value*.91), int(value*.95), int(value+tint), 255))
+            # Stationary, chipped rock edge; only the wisps move over it.
+            chip = ((x//2*7919 ^ y//2*3571) % 97)/97 - .5
+            radius = r + .047*math.sin(5*a+.8) + .045*math.cos(9*a) + .028*math.sin(17*a) + .13*chip
+            flow = 3*a + 10*r + t + .6*math.sin(4*a-7*r+t) + .48*chip
+            wisp = (.5+.5*math.cos(flow))**3
+            curl = (.5+.5*math.sin(7*a+21*r+2*t+.8*math.cos(flow)))**4
+            # Reveal the actual block beneath the vortex well before the tile boundary.
+            mask = min(1, max(0, (1.01-radius+.08*wisp)/.39))
+            mask *= min(1, max(0, (1.01-max(abs(u), abs(v)))/.14))
+            opacity = mask*mask*(3-2*mask)
+            fade = min(1, max(0, (radius-.17)*2.1))
+            value = max(0, int(fade*(9+22*wisp+12*curl+9*chip)/4)*4)
+            row.append((value, value, value+int(fade*(3+5*wisp)), round(255*opacity)))
         rows.append(row)
     return rows
 
@@ -43,10 +45,12 @@ def write(path, data):
 
 
 def model(uv):
-    faces = {side: {"texture": "#void", "uv": uv if side == "up" else [7, 7, 9, 9], "cullface": side}
-             for side in ("north", "south", "west", "east", "up", "down")}
-    return {"parent": "minecraft:block/block", "textures": {"void": BASE, "particle": BASE},
-            "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": faces}]}
+    # Independent translucent layer so the four corners reveal real blackstone,
+    # including any texture pack installed on the client.
+    return {"parent": "minecraft:block/block", "render_type": "minecraft:translucent",
+            "ambientocclusion": False, "textures": {"void": BASE, "particle": BASE},
+            "elements": [{"from": [0, 16.04, 0], "to": [16, 16.04, 16],
+                          "faces": {"up": {"texture": "#void", "uv": uv}}}]}
 
 
 def fringe(index):
@@ -67,7 +71,7 @@ def fringe(index):
                 d = 1
             fade = min(1, max(0, d))
             alpha = 1-fade*fade*(3-2*fade)
-            row.append((24, 25, 29, int(252*alpha)))
+            row.append((10, 10, 14, int(48*alpha)))
         rows.append(row)
     return rows
 
@@ -88,7 +92,8 @@ def main():
         path = "textures/block/dungeon_portal"+suffix+".png"
         png(ASSETS / path, [row for i in range(FRAMES) for row in draw(i)])
         write(path+".mcmeta", {"animation": {"frametime": 3, "interpolate": True}})
-    write("models/item/dungeon_portal.json", {"parent": BASE})
+    write("models/item/dungeon_portal.json", {"parent": "minecraft:block/cube_all",
+          "render_type": "minecraft:translucent", "textures": {"all": BASE}})
     parts = []
     borders = [[] for _ in range(8)]
     for side in range(1, 10):
@@ -108,6 +113,7 @@ def main():
                         borders[i].append(tile)
                         if edges[i-1]:
                             borders[i+4].append(tile)
+    parts.insert(0, {"apply": {"model": "minecraft:block/blackstone"}})
     for corner, suffix in enumerate(("_edge", "_corner")):
         write(f"models/block/dungeon_portal{suffix}.json", lip_model(corner))
         for i in range(4):

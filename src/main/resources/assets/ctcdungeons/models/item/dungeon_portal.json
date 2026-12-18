@@ -1,3 +1,7 @@
 {
-  "parent": "ctcdungeons:block/dungeon_portal"
+  "parent": "minecraft:block/cube_all",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "all": "ctcdungeons:block/dungeon_portal"
+  }
 }
