@@ -109,6 +109,7 @@ public final class CtcDungeons {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         RustyBlocks.register(modBus);
+        com.cogstocosmos.dungeons.entity.IgnitionBrute.register(modBus);
         DungeonNetwork.register(modBus);
         com.cogstocosmos.dungeons.world.SiteStructure.register(modBus);
         TABS.register(modBus);

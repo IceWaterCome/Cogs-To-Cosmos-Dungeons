@@ -20,13 +20,16 @@ Site.
    At most 3 players enter the test complex together.
 2. A bar at the top shows the time left (20 minutes). A run is 12 rooms.
 3. The run goes down through three **zones**: the Cooling Works near the start, the Assembly Bays, and the Ignition Pits
-   around the boss. Each zone has its own rooms, mobs, ores, loot and tunnels; mobs get tougher on the way down.
+   around the boss. Each zone has its own rooms, ores, loot and tunnels. All the mobs are zombies, more of them per
+   room on the way down.
 4. A room spawns its mobs when the first player comes to it, in two waves: the second comes when the first is nearly
    dead, and brings the room's **elite** (bigger, tougher, with loot of its own).
 5. A **combat room seals** its doors once a player is inside, and opens when all its mobs are dead. If nobody is left
    inside, or after 5 minutes, it opens anyway; mobs left over glow after a minute.
 6. **Treasure chests** stay locked until the mobs of their room are dead.
-7. Find the boss room and kill the boss. At half health it calls for help once. It drops one share of loot for every
+7. Find the boss room and kill the boss, the **Ignition Brute**: it punches, charges in a straight line after a line
+   of flames shows where (and is stunned when it hits a wall), and slams the ground to slow everyone within 6 blocks.
+   At half health it calls for help once. It drops one share of loot for every
    player in the run, an exit appears, and everyone is sent home 30 seconds later.
 
 **More players, stronger mobs.** The number of mobs never changes. For every player past the first, mobs get +50%

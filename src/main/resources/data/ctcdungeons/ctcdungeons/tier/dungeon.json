@@ -32,19 +32,7 @@
       "mobs": [
         {
           "id": "minecraft:zombie",
-          "weight": 10
-        },
-        {
-          "id": "minecraft:skeleton",
-          "weight": 8
-        },
-        {
-          "id": "minecraft:spider",
-          "weight": 6
-        },
-        {
-          "id": "minecraft:cave_spider",
-          "weight": 3
+          "weight": 1
         }
       ],
       "ores": [
@@ -81,24 +69,8 @@
       "mobs_per_room": 10,
       "mobs": [
         {
-          "id": "minecraft:husk",
-          "weight": 10
-        },
-        {
-          "id": "minecraft:stray",
-          "weight": 8
-        },
-        {
-          "id": "minecraft:vindicator",
-          "weight": 4
-        },
-        {
-          "id": "minecraft:witch",
-          "weight": 2
-        },
-        {
           "id": "minecraft:zombie",
-          "weight": 4
+          "weight": 1
         }
       ],
       "ores": [
@@ -143,24 +115,8 @@
       "mobs_per_room": 12,
       "mobs": [
         {
-          "id": "minecraft:wither_skeleton",
-          "weight": 8
-        },
-        {
-          "id": "minecraft:stray",
-          "weight": 8
-        },
-        {
-          "id": "minecraft:husk",
-          "weight": 6
-        },
-        {
-          "id": "minecraft:vindicator",
-          "weight": 5
-        },
-        {
-          "id": "minecraft:piglin_brute",
-          "weight": 2
+          "id": "minecraft:zombie",
+          "weight": 1
         }
       ],
       "ores": [
@@ -200,33 +156,18 @@
   "mobs": [
     {
       "id": "minecraft:zombie",
-      "weight": 10
-    },
-    {
-      "id": "minecraft:skeleton",
-      "weight": 8
+      "weight": 1
     }
   ],
   "bosses": [
     {
-      "entity": "minecraft:ravager",
-      "health": 220,
+      "entity": "ctcdungeons:ignition_brute",
+      "health": 240,
       "damage_multiplier": 1.0,
-      "weight": 10,
+      "weight": 1,
       "minions": 4,
       "name": {
-        "translate": "entity.ctcdungeons.boss.silo_beast"
-      }
-    },
-    {
-      "entity": "minecraft:piglin_brute",
-      "health": 200,
-      "damage_multiplier": 1.5,
-      "scale": 1.5,
-      "weight": 8,
-      "minions": 4,
-      "name": {
-        "translate": "entity.ctcdungeons.boss.warden"
+        "translate": "entity.ctcdungeons.ignition_brute"
       }
     }
   ],

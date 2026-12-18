@@ -926,7 +926,17 @@ public final class DungeonManager extends SavedData {
         }
         entity.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360F, 0F);
         if (entity instanceof Mob mob) {
-            EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null);
+            // Keep the test complex zombie-only, including on hard difficulty (no chicken mounts or reinforcements).
+            boolean crew = run.layout.dungeon().equals(CtcDungeons.id("dungeon")) && mob.getType() == EntityType.ZOMBIE;
+            EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT,
+                    crew ? new net.minecraft.world.entity.monster.Zombie.ZombieGroupData(false, false) : null);
+            if (crew) {
+                AttributeInstance reinforcements = mob.getAttribute(Attributes.SPAWN_REINFORCEMENTS_CHANCE);
+                if (reinforcements != null) {
+                    reinforcements.removeModifiers();
+                    reinforcements.setBaseValue(0);
+                }
+            }
             mob.setPersistenceRequired();
             AttributeInstance maxHealth = mob.getAttribute(Attributes.MAX_HEALTH);
             if (maxHealth != null) {
