@@ -1,5 +1,6 @@
 """Generate the Meridian launch works. Run python tools/make_meridian.py."""
 import math
+import random
 import os
 
 import make_launch_site as site
@@ -141,6 +142,54 @@ def pad():
     set_block(52, 12, 55, "ctcdungeons:dungeon_gate", None, site.GATE_NBT)
     for x in (50, 54):
         set_block(x, 16, 55, light, {"hanging": True})
+
+
+def stair_damage():
+    # From top landing to toe. Digits give the number of missing courses.
+    # The centre three lanes stay level and the west cheek has collapsed.
+    profile = (
+        "....m...mm.1.",
+        "21.m.....m12.",
+        "4321....m..11",
+        "431m...m...m.",
+        "22m.....m..1.",
+        ".1.m....m.122",
+        "...m.....m11.",
+    )
+    debris = random.Random(360)
+    for row, line in enumerate(profile):
+        z, y = 60+row, 11-row
+        for x, token in enumerate(line, 46):
+            if token == "m":
+                site.stair(x, y, z, "north", name="minecraft:mossy_stone_brick_stairs")
+            elif token.isdigit():
+                floor = max(4, y-int(token))
+                fill(x, floor+1, z, x, y+2, z, air)
+                set_block(x, floor, z, debris.choice(("minecraft:cracked_deepslate_tiles",
+                                                      "minecraft:cracked_stone_bricks", "minecraft:tuff")))
+                if debris.random() < .55:
+                    set_block(x, floor+1, z, "minecraft:stone_brick_slab", {"type": "bottom"})
+    # Fallen parapet sections and fragments stop short of the freight siding.
+    for x, z, h in ((45, 61, 2), (45, 62, 2), (45, 63, 1), (44, 63, 1),
+                    (46, 65, 1), (47, 67, 0), (48, 68, 0), (59, 64, 1), (59, 65, 0),
+                    (58, 67, 0), (56, 68, 0)):
+        for dy in range(h):
+            set_block(x, 5+dy, z, debris.choice(("minecraft:cracked_stone_bricks", stone)))
+        set_block(x, 5+h, z, "minecraft:weathered_cut_copper" if h == 2 else "minecraft:tuff_slab")
+    fill(46, 5, 63, 46, 6, 63, "minecraft:exposed_cut_copper")
+    set_block(46, 7, 63, iron)
+    set_block(58, 5, 65, "minecraft:weathered_cut_copper")
+
+
+def check_stair_access():
+    for x in range(51, 54):
+        for i in range(7):
+            y, z = 5+i, 66-i
+            name, props, _ = b.blocks[x, y, z]
+            assert name.endswith("_stairs") and props["facing"] == "north"
+            assert b.free(x, y+1, z) and b.free(x, y+2, z)
+        for z in range(56, 60):
+            assert not b.free(x, 11, z) and b.free(x, 12, z) and b.free(x, 13, z)
 
 
 def rocket():
@@ -448,6 +497,82 @@ def wreckage():
                 set_block(x, y, z, bars if rng.random() < .3 else air)
 
 
+def tank_damage():
+    # Run after vegetation so additional damage does not reshuffle the rest of the site.
+    wear = random.Random(1974)
+    oxide = "minecraft:weathered_cut_copper"
+    soot = "minecraft:blackstone"
+    scrap = (iron, copper, oxide, soot, "minecraft:cracked_deepslate_tiles")
+
+    # The eastern vessel has lost its dome and the hot side of its shell.
+    # A ragged high lip survives to the northwest. The service pipe enters below it.
+    for x, z, r in circle(93, 29, 6):
+        lip = 14 - (x-93+z-29)//2 + wear.randint(-1, 1)
+        lip = min(18, max(9, lip))
+        if r <= 4:
+            lip = min(lip, 17)
+        fill(x, lip+1, z, x, 23, z, air)
+        if not b.free(x, lip, z):
+            set_block(x, lip, z, wear.choice(scrap))
+        if r < 5:
+            set_block(x, 4, z, wear.choice((stone, soot, "minecraft:basalt")))
+            if wear.random() < .46:
+                fill(x, 5, z, x, wear.randint(5, 7), z, wear.choice(scrap))
+    # A sheared roof truss resting against the inside wall.
+    for i in range(8):
+        fill(89+i, 12-i, 29, 89+i, 13-i, 29, iron)
+        if i in (1, 3, 4):
+            fill(89+i, 12-i, 30, 89+i, 12-i, 31, roof_plate)
+    fill(93, 9, 35, 93, 19, 35, air)
+    fill(99, 9, 29, 99, 18, 29, air)
+
+    # Split the south-facing shell across two hoops. Leave a torn flap and
+    # a broken ladder, with a dry trail of residue leading out of the breach.
+    for x, z, r in circle(85, 37, 5):
+        if r != 5 or z < 38:
+            continue
+        for y in range(6, 19):
+            d = ((x-88)/3.2)**2 + ((y-11)/5.7)**2 + wear.uniform(-.28, .28)
+            if d < 1:
+                set_block(x, y, z, air)
+            elif d < 1.45:
+                set_block(x, y, z, wear.choice((oxide, iron, copper, soot)))
+    fill(85, 9, 43, 85, 15, 43, air)
+    fill(85, 16, 42, 85, 18, 42, iron)
+    fill(86, 16, 42, 86, 17, 43, copper)
+    fill(86, 14, 43, 86, 15, 43, oxide)
+    fill(89, 14, 41, 89, 16, 41, chain)
+    set_block(89, 17, 41, iron)
+    for x, z, r in circle(88, 42, 5):
+        if r < 4 + wear.uniform(-1, 1) and b.free(x, 5, z):
+            set_block(x, 4, z, wear.choice((stone, soot, "minecraft:polished_basalt")))
+            if wear.random() < .22:
+                set_block(x, 5, z, wear.choice(("minecraft:tuff_slab", "minecraft:deepslate_tile_slab", oxide)))
+
+    # Clear creepers left hanging across the two ruptures.
+    for x in range(79, 101):
+        for z in range(23, 45):
+            for y in range(5, 24):
+                if b.get(x, y, z) == "minecraft:vine":
+                    set_block(x, y, z, air)
+
+    # A narrow stress fracture in the tall tank, preserving its roof and hoops.
+    for y in range(10, 22):
+        if y == 14:
+            continue
+        x = 81 if y < 16 else 82
+        z = 26 if x == 81 else 25
+        set_block(x, y, z, air if y in (11, 12, 16, 17, 18) else oxide)
+    # Two crushed corners in the small reserve tanks. Keep the other two intact.
+    for cx, cz, side in ((41, 18, -1), (62, 13, 1)):
+        for i in range(1, 3):
+            for dz in (-1, 0, 1):
+                cut = 9-i+wear.randint(-1, 0)
+                fill(cx+side*i, cut, cz+dz, cx+side*i, 8, cz+dz, air)
+                set_block(cx+side*i, cut-1, cz+dz, wear.choice(scrap))
+        set_block(cx+side*3, 5, cz+1, oxide)
+
+
 def surface_detail():
     # Vertical runoff on the launch vehicle, oxidised seams and soot below the engines.
     for (x, y, z), (name, _, _) in list(b.blocks.items()):
@@ -716,12 +841,15 @@ def generate():
     for (x, y, z), (name, _, _) in list(b.blocks.items()):
         if name == "minecraft:vine" and (42 <= x <= 62 and 30 <= z <= 50 or 82 <= x <= 90 and z == 67):
             set_block(x, y, z, air)
+    tank_damage()
+    stair_damage()
     site.girders()
     site.connect()
     site.decorate()
     remove_fragments()
     site.join()
     check_control_shell()
+    check_stair_access()
 
 
 if __name__ == "__main__":
