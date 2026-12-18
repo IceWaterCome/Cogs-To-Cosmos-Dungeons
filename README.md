@@ -80,7 +80,7 @@ Look-alikes of machine parts for the ruins around dungeon entrances: shaft, cogw
 pipe, tank, press, basin, steam engine, bearing, sail frame, torn sail and hand crank
 (`ctcdungeons:rusty_*`, `ctcdungeons:torn_sail`). They do nothing and they drop
 nothing when broken. They are in the creative tab for building more ruins. Models and textures are drawn by
-`python tools/make_rusty_assets.py` (needs Pillow). Entrance structures should use only these and other decorative
+`python tools/make_rusty_assets.py` (Python 3, standard library only). The script regenerates the 32 px machine, deck, dungeon and key textures using [foundry.py](tools/foundry.py). Weathered steel decks connect to adjacent decks on all six sides. Entrance structures should use only these and other decorative
 blocks, so a ruin is never a free source of machines or metal.
 
 ### Space arenas
@@ -175,7 +175,7 @@ The source layout follows this: `world/` (slot geometry, layouts, chunk generato
 4. Save it with a structure block in Save mode, copy the `.nbt` from `<world>/generated/<ns>/structures/` to `data/<ns>/structure/room/`, and add a `ctcdungeons/room/<name>.json` for it.
 5. Preview with `/place template <ns>:room/<name>`, and check the whole pool with `/ctcdungeons selftest <tier>`.
 
-The six rooms shipped now are plain placeholder boxes made by [tools/make_placeholder_assets.py](tools/make_placeholder_assets.py), which also draws the placeholder textures.
+The six rooms shipped now are plain placeholder boxes made by [tools/make_placeholder_assets.py](tools/make_placeholder_assets.py), which also calls the shared Foundry texture generator.
 
 ## Building
 

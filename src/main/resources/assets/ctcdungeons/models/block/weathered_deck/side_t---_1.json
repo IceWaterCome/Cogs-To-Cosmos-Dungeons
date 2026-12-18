@@ -1,0 +1,27 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "t": "ctcdungeons:block/weathered_deck/side_t---_1",
+    "particle": "ctcdungeons:block/weathered_deck/side_t---_1"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t",
+          "cullface": "north"
+        }
+      }
+    }
+  ]
+}

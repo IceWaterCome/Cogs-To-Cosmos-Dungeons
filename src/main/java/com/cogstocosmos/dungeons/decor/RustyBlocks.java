@@ -40,6 +40,7 @@ public final class RustyBlocks {
                     Block.box(2, 13, 2, 14, 16, 14))), metal().noOcclusion());
     public static final DeferredBlock<RustyPipeBlock> PIPE = register("rusty_pipe", RustyPipeBlock::new,
             metal().noOcclusion());
+    public static final DeferredBlock<RustyTankBlock> DECK = register("weathered_deck", RustyTankBlock::new, metal());
     public static final DeferredBlock<RustyTankBlock> TANK = register("rusty_tank", RustyTankBlock::new, metal());
     public static final DeferredBlock<RustyShapedBlock> PRESS = register("rusty_press",
             p -> new RustyShapedBlock(p, Shapes.or(Block.box(0, 10, 0, 16, 16, 16), Block.box(3, 2, 3, 13, 10, 13),

@@ -1232,9 +1232,9 @@ def wear_windmill():
 
 
 def join():
-    """Sets the connection flags of tanks and sails, which pick their connected textures."""
+    """Sets the connection flags of decks, tanks and sails, which pick their connected textures."""
     def kind(name):
-        return {"ctcdungeons:rusty_tank": "tank", "ctcdungeons:torn_sail": "sail",
+        return {"ctcdungeons:weathered_deck": "deck", "ctcdungeons:rusty_tank": "tank", "ctcdungeons:torn_sail": "sail",
                 "ctcdungeons:rusty_sail_frame": "frame"}.get(name)
 
     steps = {"north": (0, 0, -1), "south": (0, 0, 1), "west": (-1, 0, 0), "east": (1, 0, 0), "up": (0, 1, 0),
@@ -1247,8 +1247,8 @@ def join():
         for side, (dx, dy, dz) in steps.items():
             other = b.blocks.get((x + dx, y + dy, z + dz))
             other = kind(other[0]) if other else None
-            if own == "tank":
-                ok = other == "tank"
+            if own in ("deck", "tank"):
+                ok = other == own
             elif own == "sail":
                 ok = other in ("sail", "frame")
             else:

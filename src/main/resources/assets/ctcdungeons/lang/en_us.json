@@ -67,5 +67,6 @@
   "block.ctcdungeons.rusty_sail_frame": "Rotten Sail Frame",
   "block.ctcdungeons.torn_sail": "Torn Sail",
   "block.ctcdungeons.rusty_hand_crank": "Rusty Hand Crank",
-  "tooltip.ctcdungeons.rusty": "Decoration from a ruin: does nothing, drops nothing"
+  "tooltip.ctcdungeons.rusty": "Decoration from a ruin: does nothing, drops nothing",
+  "block.ctcdungeons.weathered_deck": "Weathered Steel Deck"
 }

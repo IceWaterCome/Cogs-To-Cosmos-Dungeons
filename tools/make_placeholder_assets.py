@@ -10,11 +10,10 @@ import gzip
 import os
 import random
 import struct
-import zlib
+from foundry import dungeon as make_textures
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources")
 STRUCTURES = os.path.join(ROOT, "data", "ctcdungeons", "structure", "room")
-TEXTURES = os.path.join(ROOT, "assets", "ctcdungeons", "textures")
 DATA_VERSION = 3955  # Minecraft 1.21.1
 
 # ---------------------------------------------------------------- NBT
@@ -170,93 +169,6 @@ def make_rooms():
     room.marker(3, 3, "treasure south")
     room.marker(32, 3, "treasure south")
     room.save("boss_1")
-
-
-# ---------------------------------------------------------------- textures
-
-
-def write_png(path, pixels):
-    """pixels: 16 rows of 16 (r, g, b, a) tuples."""
-    raw = b"".join(b"\x00" + b"".join(struct.pack("BBBB", *pixel) for pixel in row) for row in pixels)
-
-    def chunk(kind, data):
-        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
-
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "wb") as out:
-        out.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 16, 16, 8, 6, 0, 0, 0))
-                  + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
-
-
-def shade(color, amount):
-    return tuple(max(0, min(255, int(c + amount))) for c in color[:3]) + (255,)
-
-
-def bricks(base, mortar, seed):
-    rng = random.Random(seed)
-    rows = []
-    for y in range(16):
-        row = []
-        for x in range(16):
-            offset = 4 if (y // 4) % 2 else 0
-            if y % 4 == 3 or (x + offset) % 8 == 7:
-                row.append(shade(mortar, rng.randint(-4, 4)))
-            else:
-                row.append(shade(base, rng.randint(-8, 8)))
-        rows.append(row)
-    return rows
-
-
-def framed(frame, inner, glow, seed):
-    rng = random.Random(seed)
-    rows = []
-    for y in range(16):
-        row = []
-        for x in range(16):
-            border = min(x, y, 15 - x, 15 - y)
-            if border < 2:
-                row.append(shade(frame, rng.randint(-6, 6)))
-            else:
-                distance = abs(x - 7.5) + abs(y - 7.5)
-                row.append(shade(inner, glow - distance * glow / 8 + rng.randint(-5, 5)))
-        rows.append(row)
-    return rows
-
-
-def key(metal):
-    clear = (0, 0, 0, 0)
-    shape = [
-        "................",
-        "...........###..",
-        "..........#...#.",
-        "..........#...#.",
-        "..........#...#.",
-        "...........###..",
-        "..........##....",
-        ".........##.....",
-        "........##......",
-        ".......##.......",
-        "......##........",
-        ".....###........",
-        "....##.#........",
-        "...##...........",
-        "..#.#...........",
-        "................",
-    ]
-    return [[shade(metal, (8 - y) * 4) if cell == "#" else clear for cell in line] for y, line in enumerate(shape)]
-
-
-def make_textures():
-    block = os.path.join(TEXTURES, "block")
-    item = os.path.join(TEXTURES, "item")
-    write_png(os.path.join(block, "dungeon_stone.png"), bricks((58, 62, 78), (34, 36, 48), 1))
-    write_png(os.path.join(block, "dungeon_lamp.png"), framed((58, 62, 78), (235, 200, 120), 40, 2))
-    write_png(os.path.join(block, "dungeon_exit.png"), framed((58, 62, 78), (70, 200, 140), 50, 3))
-    write_png(os.path.join(block, "dungeon_altar.png"), framed((70, 50, 100), (150, 90, 210), 60, 4))
-    write_png(os.path.join(block, "dungeon_gate.png"), framed((40, 44, 58), (90, 170, 235), 60, 5))
-    write_png(os.path.join(item, "dungeon_key_1.png"), key((150, 155, 150)))
-    write_png(os.path.join(item, "dungeon_key_2.png"), key((225, 185, 80)))
-    write_png(os.path.join(item, "dungeon_key_3.png"), key((235, 120, 70)))
 
 
 if __name__ == "__main__":

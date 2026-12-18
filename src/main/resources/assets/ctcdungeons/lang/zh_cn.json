@@ -67,5 +67,6 @@
   "block.ctcdungeons.rusty_sail_frame": "腐朽帆框",
   "block.ctcdungeons.torn_sail": "破损的帆",
   "block.ctcdungeons.rusty_hand_crank": "锈蚀手摇曲柄",
-  "tooltip.ctcdungeons.rusty": "废墟里的装饰：没有功能，破坏后不掉落"
+  "tooltip.ctcdungeons.rusty": "废墟里的装饰：没有功能，破坏后不掉落",
+  "block.ctcdungeons.weathered_deck": "风化钢甲板"
 }

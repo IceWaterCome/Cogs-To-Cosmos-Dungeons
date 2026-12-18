@@ -43,7 +43,7 @@ def grounds():
             paving = site.brick()
             if edge < rng.randrange(2, 9) or math.sin(x*.32)+math.cos(z*.27) > 1.64:
                 paving = rng.choice(["minecraft:moss_block", "minecraft:grass_block", "minecraft:coarse_dirt"])
-            elif x % 9 == 0 or z % 9 == 0:
+            elif math.sin(.34*x-.21*z)+math.cos(.39*z) < -1.18:
                 paving = "minecraft:polished_andesite"
             if abs(x-52) <= 6 and z >= 58:
                 paving = steel if abs(x-52) == 6 else stone
@@ -60,6 +60,54 @@ def grounds():
             site.lantern_post(x, 5, z, 3)
 
 
+DECK = "ctcdungeons:weathered_deck"
+
+
+def renew_apron():
+    # Work from the final footprint so the tower feet and the threshold join the deck.
+    for x, z, r in circle(52, 40, 21):
+        if b.get(x, 11, z) != steel:
+            continue
+        u, v = x-52, z-40
+        scorch = math.sin(.74*u+.32*v)+math.cos(.83*v-.4*u)
+        surface = DECK
+        if r <= 9+scorch and b.free(x, 12, z):
+            surface = "minecraft:cracked_deepslate_tiles" if scorch > .3 else "minecraft:blackstone"
+        # Recessed service channels have iron covers flush with the walking surface.
+        if (u in (-12, 12) and -8 <= v <= 9 or v == -12 and -8 <= u <= 7) and b.free(x, 12, z):
+            set_block(x, 10, z, stone)
+            set_block(x, 11, z, "minecraft:iron_trapdoor", {"half": "top", "facing": "north" if v == -12 else "east"})
+            continue
+        if r == 8 and scorch < .1:
+            surface = "minecraft:yellow_terracotta" if (x+z)%4 < 2 else stone
+        if r == 17 and abs(u) >= 6 and scorch < -.4:
+            surface = "minecraft:yellow_terracotta"
+        if b.free(x, 12, z) and any((x-a)**2+(z-c)**2 < radius+scorch
+                                    for a, c, radius in [(42, 51, 5), (59, 27, 7), (65, 47, 4), (37, 35, 3)]):
+            set_block(x, 10, z, "minecraft:tuff_bricks")
+            surface = "minecraft:deepslate_tile_slab" if scorch < .6 else "minecraft:cracked_deepslate_bricks"
+        set_block(x, 11, z, surface)
+    # Bridge diagonal railing steps on the inside, preserving openings for stairs and machinery.
+    for x, z, r in circle(52, 40, 18):
+        if r != 17 or not b.free(x, 12, z):
+            continue
+        dx, dz = (1 if x > 52 else -1), (1 if z > 40 else -1)
+        if b.get(x+dx, 12, z) == b.get(x, 12, z+dz) == bars:
+            set_block(x, 12, z, bars)
+    # Oil-dark hardstand and uneven gravel shoulders around the pad.
+    for x, z, r in circle(52, 40, 28):
+        if r < 18 or abs(x-52) <= 6 and z > 55 or not b.free(x, 5, z):
+            continue
+        patch = math.cos(x*.52+z*.2)+math.sin(z*.63)+math.sin((x-z)*.35)
+        if r < 22+patch:
+            paving = "minecraft:andesite" if patch > .8 else "minecraft:tuff"
+            if patch < -.8:
+                paving = "minecraft:cracked_deepslate_tiles"
+            set_block(x, 4, z, paving)
+        elif patch > 1.4:
+            set_block(x, 4, z, "minecraft:moss_block" if patch > 2 else "minecraft:gravel")
+
+
 def pad():
     for x, z, r in circle(52, 40, 19):
         if r <= 7:
@@ -70,13 +118,11 @@ def pad():
             continue
         fill(x, 5, z, x, 10, z, iron if rib else site.brick())
         set_block(x, 9, z, copper)
-        top = brass if r in (10, 17) else steel
-        if r in (8, 18):
-            top = "minecraft:yellow_terracotta" if ((x+z)//2)%2 else stone
-        set_block(x, 11, z, top)
-        if r == 18 and abs(x-52) > 5 and abs(z-40) > 3 and not rib:
+        set_block(x, 11, z, steel)
+        if r == 18 and (abs(x-52) > 5 or z < 40) and abs(z-40) > 3:
             set_block(x, 12, z, bars)
-    fill(46, 5, 58, 58, 11, 59, steel)
+    fill(46, 5, 58, 58, 10, 59, iron)
+    fill(46, 11, 58, 58, 11, 59, steel)
     for i in range(7):
         for x in range(46, 59):
             fill(x, 5, 66-i, x, 5+i, 66-i, stone)
@@ -461,7 +507,8 @@ def surface_detail():
             fill(x, 5, z, x, 6, z, "minecraft:tuff_bricks")
             set_block(x, 7, z, "minecraft:polished_tuff_slab")
             if z not in (68, 83):
-                fill(x, 5, z+1, x, 5, z+4, "minecraft:stone_brick_wall")
+                fill(x, 5, z+1, x, 5, z+4, "minecraft:stone_brick_wall",
+                     {"north": "low", "south": "low", "up": False})
 
 
 def remove_fragments():
@@ -657,6 +704,7 @@ def generate():
     wreckage()
     service_tower()
     approach()
+    renew_apron()
     for x, z in [(9, 33), (29, 57), (75, 67), (60, 77), (36, 19)]:
         site.rubble(x, z, 3)
     site.cobwebs(6, 6, 23, 25, 13, 57, 22)
@@ -672,6 +720,7 @@ def generate():
     site.connect()
     site.decorate()
     remove_fragments()
+    site.join()
     check_control_shell()
 
 

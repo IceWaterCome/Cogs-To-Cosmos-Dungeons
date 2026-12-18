@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "side": "ctcdungeons:block/weathered_deck/side_tblr_0",
+    "top": "ctcdungeons:block/weathered_deck/top_tblr_0",
+    "bottom": "ctcdungeons:block/weathered_deck/top_tblr_0"
+  }
+}

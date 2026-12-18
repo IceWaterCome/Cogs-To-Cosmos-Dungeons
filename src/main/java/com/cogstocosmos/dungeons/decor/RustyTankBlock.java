@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 
-/** A tank plate; neighbouring tank plates join into one tank with seams only around its outside. */
+/** Connected tank or deck plating. Only blocks of the same registered type share a seam. */
 public class RustyTankBlock extends Block {
     public static final MapCodec<RustyTankBlock> CODEC = simpleCodec(RustyTankBlock::new);
 
@@ -26,8 +26,8 @@ public class RustyTankBlock extends Block {
         return CODEC;
     }
 
-    private static boolean joins(BlockState other) {
-        return other.getBlock() instanceof RustyTankBlock;
+    private boolean joins(BlockState other) {
+        return other.is(this);
     }
 
     @Override
@@ -37,13 +37,13 @@ public class RustyTankBlock extends Block {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return Connections.all(defaultBlockState(), context.getLevel(), context.getClickedPos(), RustyTankBlock::joins);
+        return Connections.all(defaultBlockState(), context.getLevel(), context.getClickedPos(), this::joins);
     }
 
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level,
             BlockPos pos, BlockPos neighbourPos) {
-        return Connections.one(state, direction, neighbour, RustyTankBlock::joins);
+        return Connections.one(state, direction, neighbour, this::joins);
     }
 
     @Override
