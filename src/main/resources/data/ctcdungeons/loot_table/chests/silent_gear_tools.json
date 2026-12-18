@@ -1,0 +1,2032 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "silentgear"
+    }
+  ],
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:sword",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:sword_blade",
+                  "item": {
+                    "id": "silentgear:sword_blade",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood/oak",
+                          "item": {
+                            "id": "minecraft:oak_planks",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:sword",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:sword_blade",
+                  "item": {
+                    "id": "silentgear:sword_blade",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:stone",
+                          "item": {
+                            "id": "minecraft:cobblestone",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:sword",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:sword_blade",
+                  "item": {
+                    "id": "silentgear:sword_blade",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:flint",
+                          "item": {
+                            "id": "minecraft:flint",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:sword",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:sword_blade",
+                  "item": {
+                    "id": "silentgear:sword_blade",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:copper",
+                          "item": {
+                            "id": "minecraft:copper_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:sword",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:sword_blade",
+                  "item": {
+                    "id": "silentgear:sword_blade",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:iron",
+                          "item": {
+                            "id": "minecraft:iron_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:sword",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:sword_blade",
+                  "item": {
+                    "id": "silentgear:sword_blade",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:gold",
+                          "item": {
+                            "id": "minecraft:gold_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:sword",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:sword_blade",
+                  "item": {
+                    "id": "silentgear:sword_blade",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:diamond",
+                          "item": {
+                            "id": "minecraft:diamond",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:pickaxe",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:pickaxe_head",
+                  "item": {
+                    "id": "silentgear:pickaxe_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood/oak",
+                          "item": {
+                            "id": "minecraft:oak_planks",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:pickaxe",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:pickaxe_head",
+                  "item": {
+                    "id": "silentgear:pickaxe_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:stone",
+                          "item": {
+                            "id": "minecraft:cobblestone",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:pickaxe",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:pickaxe_head",
+                  "item": {
+                    "id": "silentgear:pickaxe_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:flint",
+                          "item": {
+                            "id": "minecraft:flint",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:pickaxe",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:pickaxe_head",
+                  "item": {
+                    "id": "silentgear:pickaxe_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:copper",
+                          "item": {
+                            "id": "minecraft:copper_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:pickaxe",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:pickaxe_head",
+                  "item": {
+                    "id": "silentgear:pickaxe_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:iron",
+                          "item": {
+                            "id": "minecraft:iron_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:pickaxe",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:pickaxe_head",
+                  "item": {
+                    "id": "silentgear:pickaxe_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:gold",
+                          "item": {
+                            "id": "minecraft:gold_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:pickaxe",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:pickaxe_head",
+                  "item": {
+                    "id": "silentgear:pickaxe_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:diamond",
+                          "item": {
+                            "id": "minecraft:diamond",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:shovel",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:shovel_head",
+                  "item": {
+                    "id": "silentgear:shovel_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood/oak",
+                          "item": {
+                            "id": "minecraft:oak_planks",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:shovel",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:shovel_head",
+                  "item": {
+                    "id": "silentgear:shovel_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:stone",
+                          "item": {
+                            "id": "minecraft:cobblestone",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:shovel",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:shovel_head",
+                  "item": {
+                    "id": "silentgear:shovel_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:flint",
+                          "item": {
+                            "id": "minecraft:flint",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:shovel",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:shovel_head",
+                  "item": {
+                    "id": "silentgear:shovel_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:copper",
+                          "item": {
+                            "id": "minecraft:copper_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:shovel",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:shovel_head",
+                  "item": {
+                    "id": "silentgear:shovel_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:iron",
+                          "item": {
+                            "id": "minecraft:iron_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:shovel",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:shovel_head",
+                  "item": {
+                    "id": "silentgear:shovel_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:gold",
+                          "item": {
+                            "id": "minecraft:gold_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:shovel",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:shovel_head",
+                  "item": {
+                    "id": "silentgear:shovel_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:diamond",
+                          "item": {
+                            "id": "minecraft:diamond",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:hammer",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:hammer_head",
+                  "item": {
+                    "id": "silentgear:hammer_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood/oak",
+                          "item": {
+                            "id": "minecraft:oak_planks",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:hammer",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:hammer_head",
+                  "item": {
+                    "id": "silentgear:hammer_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:stone",
+                          "item": {
+                            "id": "minecraft:cobblestone",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:hammer",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:hammer_head",
+                  "item": {
+                    "id": "silentgear:hammer_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:flint",
+                          "item": {
+                            "id": "minecraft:flint",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:hammer",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:hammer_head",
+                  "item": {
+                    "id": "silentgear:hammer_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:copper",
+                          "item": {
+                            "id": "minecraft:copper_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:hammer",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:hammer_head",
+                  "item": {
+                    "id": "silentgear:hammer_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:iron",
+                          "item": {
+                            "id": "minecraft:iron_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:hammer",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:hammer_head",
+                  "item": {
+                    "id": "silentgear:hammer_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:gold",
+                          "item": {
+                            "id": "minecraft:gold_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:hammer",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:hammer_head",
+                  "item": {
+                    "id": "silentgear:hammer_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:diamond",
+                          "item": {
+                            "id": "minecraft:diamond",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:mattock",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:mattock_head",
+                  "item": {
+                    "id": "silentgear:mattock_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood/oak",
+                          "item": {
+                            "id": "minecraft:oak_planks",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:mattock",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:mattock_head",
+                  "item": {
+                    "id": "silentgear:mattock_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:stone",
+                          "item": {
+                            "id": "minecraft:cobblestone",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:mattock",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:mattock_head",
+                  "item": {
+                    "id": "silentgear:mattock_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:flint",
+                          "item": {
+                            "id": "minecraft:flint",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:mattock",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:mattock_head",
+                  "item": {
+                    "id": "silentgear:mattock_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:copper",
+                          "item": {
+                            "id": "minecraft:copper_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:mattock",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:mattock_head",
+                  "item": {
+                    "id": "silentgear:mattock_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:iron",
+                          "item": {
+                            "id": "minecraft:iron_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:mattock",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:mattock_head",
+                  "item": {
+                    "id": "silentgear:mattock_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:gold",
+                          "item": {
+                            "id": "minecraft:gold_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:mattock",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:mattock_head",
+                  "item": {
+                    "id": "silentgear:mattock_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:diamond",
+                          "item": {
+                            "id": "minecraft:diamond",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:axe",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:axe_head",
+                  "item": {
+                    "id": "silentgear:axe_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood/oak",
+                          "item": {
+                            "id": "minecraft:oak_planks",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:axe",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:axe_head",
+                  "item": {
+                    "id": "silentgear:axe_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:stone",
+                          "item": {
+                            "id": "minecraft:cobblestone",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:axe",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:axe_head",
+                  "item": {
+                    "id": "silentgear:axe_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:flint",
+                          "item": {
+                            "id": "minecraft:flint",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:axe",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:axe_head",
+                  "item": {
+                    "id": "silentgear:axe_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:copper",
+                          "item": {
+                            "id": "minecraft:copper_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:axe",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:axe_head",
+                  "item": {
+                    "id": "silentgear:axe_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:iron",
+                          "item": {
+                            "id": "minecraft:iron_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:axe",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:axe_head",
+                  "item": {
+                    "id": "silentgear:axe_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:gold",
+                          "item": {
+                            "id": "minecraft:gold_ingot",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "silentgear:axe",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "silentgear:set_parts",
+              "parts": [
+                {
+                  "part": "silentgear:axe_head",
+                  "item": {
+                    "id": "silentgear:axe_head",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:diamond",
+                          "item": {
+                            "id": "minecraft:diamond",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "part": "silentgear:rod",
+                  "item": {
+                    "id": "silentgear:rod",
+                    "count": 1,
+                    "components": {
+                      "silentgear:material_list": [
+                        {
+                          "material": "silentgear:wood",
+                          "item": {
+                            "id": "minecraft:stick",
+                            "count": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

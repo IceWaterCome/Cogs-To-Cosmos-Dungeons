@@ -56,9 +56,7 @@
           "id": "minecraft:redstone_ore",
           "weight": 3
         }
-      ],
-      "common_loot": "ctcdungeons:chests/dungeon_mine_common",
-      "treasure_loot": "ctcdungeons:chests/dungeon_mine_treasure"
+      ]
     },
     {
       "name": "assembly",
@@ -102,9 +100,7 @@
           "id": "minecraft:diamond_ore",
           "weight": 1
         }
-      ],
-      "common_loot": "ctcdungeons:chests/dungeon_foundry_common",
-      "treasure_loot": "ctcdungeons:chests/dungeon_foundry_treasure"
+      ]
     },
     {
       "name": "ignition",
@@ -148,9 +144,7 @@
           "id": "ad_astra:deepslate_calorite_ore",
           "weight": 2
         }
-      ],
-      "common_loot": "ctcdungeons:chests/dungeon_lab_common",
-      "treasure_loot": "ctcdungeons:chests/dungeon_lab_treasure"
+      ]
     }
   ],
   "mobs": [
@@ -181,9 +175,9 @@
       "weight": 10
     }
   ],
-  "common_loot": "ctcdungeons:chests/dungeon_mine_common",
-  "treasure_loot": "ctcdungeons:chests/dungeon_mine_treasure",
-  "boss_loot": "ctcdungeons:boss/dungeon",
+  "common_loot": "ctcdungeons:chests/test_complex",
+  "treasure_loot": "ctcdungeons:chests/test_complex",
+  "boss_loot": "ctcdungeons:boss/test_complex",
   "combat_weight": 6,
   "ore_weight": 2,
   "treasure_weight": 2,
