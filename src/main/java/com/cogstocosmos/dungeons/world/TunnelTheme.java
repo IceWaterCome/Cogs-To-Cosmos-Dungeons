@@ -11,8 +11,8 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * Looks of the tunnels between rooms, one per dungeon zone. Only the shell changes: the passage is always 4 x 4.
  *
- * <p>Themed shells can be broken, unlike dungeon stone, but behind them is only the void between the cells: the
- * rooms themselves keep their unbreakable walls. Blocks of mods that are missing fall back to dungeon stone.
+ * <p>Themed shells can be broken, unlike dungeon stone, but the generator wraps them in a layer of dungeon stone, as
+ * it does the rooms: nobody digs out of a tunnel. Blocks of mods that are missing fall back to dungeon stone.
  */
 public enum TunnelTheme {
     STONE,

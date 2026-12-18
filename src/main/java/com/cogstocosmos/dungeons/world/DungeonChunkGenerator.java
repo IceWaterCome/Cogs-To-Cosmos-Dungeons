@@ -226,8 +226,8 @@ public class DungeonChunkGenerator extends ChunkGenerator {
     }
 
     /**
-     * Builds the part of a tunnel inside the chunk: a shell in the zone's look around a 4 x 4 passage, and the doorway
-     * through the room wall.
+     * Builds the part of a tunnel inside the chunk: a shell in the zone's look around a 4 x 4 passage, a layer of
+     * dungeon stone around that shell, and the doorway through the room wall.
      *
      * @param alongX whether the tunnel runs along X (else along Z)
      * @param from   first block along the tunnel axis
@@ -240,6 +240,21 @@ public class DungeonChunkGenerator extends ChunkGenerator {
         BlockState air = Blocks.AIR.defaultBlockState();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int top = Slots.FLOOR_Y + Slots.TUNNEL_HEIGHT - 1;
+        // A layer of dungeon stone around the shell, like the skin of the rooms: breaking the shell leads nowhere
+        BlockState stone = CtcDungeons.DUNGEON_STONE.get().defaultBlockState();
+        for (int along = from; along <= to; along++) {
+            for (int across = side - 1; across <= side + Slots.TUNNEL_WIDTH; across++) {
+                boolean edge = across < side || across >= side + Slots.TUNNEL_WIDTH;
+                for (int y = Slots.FLOOR_Y - 1; y <= top + 1; y++) {
+                    if (edge || y < Slots.FLOOR_Y || y > top) {
+                        pos.set(alongX ? along : across, y, alongX ? across : along);
+                        if (chunkBox.isInside(pos)) {
+                            level.setBlock(pos, stone, Block.UPDATE_CLIENTS);
+                        }
+                    }
+                }
+            }
+        }
         for (int along = Math.min(from, door); along <= Math.max(to, door); along++) {
             boolean isDoor = along < from || along > to;
             for (int across = side; across < side + Slots.TUNNEL_WIDTH; across++) {
@@ -250,13 +265,6 @@ public class DungeonChunkGenerator extends ChunkGenerator {
                         continue;
                     }
                     boolean inside = insideAcross && y > Slots.FLOOR_Y && y < top;
-                    if (y == Slots.FLOOR_Y && !isDoor) {
-                        // Under the floor: dungeon stone, so a broken floor does not open onto the void
-                        BlockPos below = pos.below();
-                        if (chunkBox.isInside(below)) {
-                            level.setBlock(below, CtcDungeons.DUNGEON_STONE.get().defaultBlockState(), Block.UPDATE_CLIENTS);
-                        }
-                    }
                     if (inside) {
                         level.setBlock(pos, isDoor ? air : theme.inside(along, across - side, y - Slots.FLOOR_Y),
                                 Block.UPDATE_CLIENTS);

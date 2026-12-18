@@ -52,7 +52,7 @@ Ways out:
 
 Runs cannot start on Peaceful difficulty: the mobs and the boss would vanish.
 
-Every room is wrapped in dungeon stone, which cannot be broken, not even by a Wither; so are closed doors and locked treasure chests. Ores, open chests and the decoration inside a room can be broken. Explosions and mobs break no blocks at all in dungeon dimensions.
+Every room and every tunnel is wrapped in dungeon stone, which cannot be broken, not even by a Wither; so are closed doors and locked treasure chests. Ores, open chests, the decoration inside a room and the visible lining of a tunnel can be broken; behind them is the dungeon stone. Explosions and mobs break no blocks at all in dungeon dimensions.
 
 ### Dungeon gates
 
