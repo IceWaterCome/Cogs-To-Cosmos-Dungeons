@@ -1,4 +1,9 @@
 {
+  "dungeon.ctcdungeons.sublevel": "Meridian Test Complex",
+  "dungeon.ctcdungeons.sublevel.description": "Light still shines through the cooling pools below the rocket. Follow the copper lines past the assembly bays to the ignition pit. Keep a way out before the guards wake.",
+  "dungeon.ctcdungeons.zone.cooling": "Cooling Works",
+  "dungeon.ctcdungeons.zone.assembly": "Assembly Bays",
+  "dungeon.ctcdungeons.zone.ignition": "Ignition Pits",
   "itemGroup.ctcdungeons": "Cogs to Cosmos Dungeons",
   "block.ctcdungeons.dungeon_stone": "Dungeon Stone",
   "block.ctcdungeons.dungeon_lamp": "Dungeon Lamp",

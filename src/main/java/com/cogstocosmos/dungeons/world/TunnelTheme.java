@@ -21,7 +21,8 @@ public enum TunnelTheme {
     /** Foundry duct: dark tiles, brass ribs, iron floor plates, warm lights. */
     FOUNDRY,
     /** Research corridor: white panels, grey floor, iron ribs and cold lights. */
-    LAB;
+    LAB,
+    COOLING, ASSEMBLY, IGNITION;
 
     /** Blocks between two ribs along the tunnel. */
     public static final int RIB_SPACING = 6;
@@ -77,6 +78,23 @@ public enum TunnelTheme {
                 }
                 yield random.nextInt(6) == 0 ? block("minecraft:cracked_deepslate_tiles") : block("minecraft:deepslate_tiles");
             }
+            case COOLING, ASSEMBLY, IGNITION -> {
+                if (floor) {
+                    yield middle ? block("minecraft:polished_andesite") : block("minecraft:deepslate_tiles");
+                }
+                if (rib && ceiling && middle) {
+                    yield this == COOLING ? block("minecraft:sea_lantern") : lamp();
+                }
+                if (rib || height == 1 || ceiling) {
+                    yield block("createdeco:industrial_iron_sheet_metal");
+                }
+                if (height == 3) {
+                    yield block(this == COOLING ? "minecraft:weathered_cut_copper"
+                            : this == ASSEMBLY ? "createdeco:copper_sheet_metal" : "minecraft:red_terracotta");
+                }
+                yield block(this == COOLING ? "minecraft:tuff_bricks"
+                        : this == ASSEMBLY ? "minecraft:bricks" : "minecraft:deepslate_bricks");
+            }
             case LAB -> {
                 if (rib && !floor) {
                     yield ceiling && middle ? block("minecraft:sea_lantern") : block("createdeco:industrial_iron_sheet_metal");
@@ -107,7 +125,7 @@ public enum TunnelTheme {
             case STONE -> "minecraft:iron_bars";
             case MINE -> "createdeco:andesite_bars";
             case FOUNDRY -> "createdeco:brass_bars";
-            case LAB -> "createdeco:industrial_iron_bars";
+            case LAB, COOLING, ASSEMBLY, IGNITION -> "createdeco:industrial_iron_bars";
         })).orElse(Blocks.AIR);
         return (block == Blocks.AIR ? Blocks.IRON_BARS : block).defaultBlockState();
     }

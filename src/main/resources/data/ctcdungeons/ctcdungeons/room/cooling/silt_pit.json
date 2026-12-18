@@ -1,0 +1,8 @@
+{
+  "type": "ore",
+  "template": "ctcdungeons:room/cooling/silt_pit",
+  "weight": 10,
+  "zones": [
+    "cooling"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/ignition/blast_baffles",
+  "weight": 10,
+  "zones": [
+    "ignition"
+  ]
+}

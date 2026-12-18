@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/assembly/line_shaft",
+  "weight": 10,
+  "zones": [
+    "assembly"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/ignition/igniter_well",
+  "weight": 10,
+  "zones": [
+    "ignition"
+  ]
+}

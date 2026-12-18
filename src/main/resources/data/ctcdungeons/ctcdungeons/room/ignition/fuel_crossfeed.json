@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/ignition/fuel_crossfeed",
+  "weight": 10,
+  "zones": [
+    "ignition"
+  ]
+}

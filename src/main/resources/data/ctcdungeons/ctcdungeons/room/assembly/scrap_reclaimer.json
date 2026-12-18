@@ -1,0 +1,8 @@
+{
+  "type": "ore",
+  "template": "ctcdungeons:room/assembly/scrap_reclaimer",
+  "weight": 10,
+  "zones": [
+    "assembly"
+  ]
+}

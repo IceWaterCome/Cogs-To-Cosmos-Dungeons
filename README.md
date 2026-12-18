@@ -13,13 +13,13 @@ asteroids on the Moon, on Mars or in Earth orbit, with that place's gravity, air
 ## Playing
 
 There are no keys: a run starts at a **dungeon gate** or the **dungeon portal** over it (see below). The pack's own
-dungeon, the **Meridian Underworks** (`ctcdungeons:dungeon`), opens at the portal under the rocket of the Lost Launch
+dungeon, the **Meridian Test Complex** (`ctcdungeons:dungeon`), opens at the portal under the rocket of the Lost Launch
 Site.
 
 1. Use the portal. The entry screen shows the dungeon, its objectives and rewards; players standing near are invited.
-   At most 3 players enter the Underworks together.
+   At most 3 players enter the test complex together.
 2. A bar at the top shows the time left (20 minutes). A run is 12 rooms.
-3. The run goes down through three **zones**: the Old Mine near the start, the Brass Foundry, and the Launch Institute
+3. The run goes down through three **zones**: the Cooling Works near the start, the Assembly Bays, and the Ignition Pits
    around the boss. Each zone has its own rooms, mobs, ores, loot and tunnels; mobs get tougher on the way down.
 4. A room spawns its mobs when the first player comes to it, in two waves: the second comes when the first is nearly
    dead, and brings the room's **elite** (bigger, tougher, with loot of its own).
@@ -83,7 +83,7 @@ example "clear the Lunar Asteroid Field".
 
 The Lost Launch Site (`ctcdungeons:lost_launch_site`) uses the Meridian template, 105 x 72 x 91 (X, Y, Z).
 Approach from the south along the marked runway and climb the steps to the pad. The black portal to the Meridian
-Underworks (`ctcdungeons:dungeon`, free, 30 seconds between two starts) lies on the floor of the flame pit, right under the rocket; a ladder on the pit's south-east wall leads down.
+test complex (`ctcdungeons:dungeon`, free, 30 seconds between two starts) lies on the floor of the flame pit, right under the rocket; a ladder on the pit's south-east wall leads down.
 The 3 x 3 portal uses one animated vortex. Build a level square of dungeon portal blocks (1 x 1 through
 9 x 9) over a dungeon gate one or two blocks below its center. For even sides use the southeast center block.
 Leave a flat surround for the quarter-block mist border. Run `python tools/make_portal_assets.py` to regenerate
@@ -181,7 +181,7 @@ Fields of a room dungeon, all optional:
 | --- | --- |
 | `max_players` | Most players in one run |
 | `party_scaling` | Added to the multipliers for every player past the first: `health`, `damage` (mobs and elites), `boss_health`, `boss_damage` |
-| `zones` | Depth zones, from the start outwards. The rooms nearest the start get the first, the farthest and the boss room the last. Each: `name`, `mobs_per_room`, `mobs`, `ores`, `common_loot`, `treasure_loot` (each falls back to the dungeon's own), `tunnel` (`stone`, `mine`, `foundry`, `lab`: the look of tunnels and closed doors), `label` (shown when the party enters the zone) |
+| `zones` | Depth zones, from the start outwards. The rooms nearest the start get the first, the farthest and the boss room the last. Each: `name`, `mobs_per_room`, `mobs`, `ores`, `common_loot`, `treasure_loot` (each falls back to the dungeon's own), `tunnel` (`stone`, `mine`, `foundry`, `lab`, `cooling`, `assembly`, `ignition`: the look of tunnels and closed doors), `label` (shown when the party enters the zone) |
 | `elite` | The elite every combat room adds to its last wave, in place of one mob: `health_multiplier` (3), `damage_multiplier` (1.5), `scale` (1.2), `loot` (a loot table) |
 
 The files under [src/main/resources/data/ctcdungeons](src/main/resources/data/ctcdungeons) are the defaults. Ore and mob ids of mods that are not installed are skipped.
@@ -199,16 +199,19 @@ The files under [src/main/resources/data/ctcdungeons](src/main/resources/data/ct
 
 The source layout follows this: `world/` (slot geometry, layouts, chunk generator, arena builder and generator), `run/` (run state, manager, events, commands), `data/` (tier, arena and room definitions), `compat/` (Ad Astra hooks).
 
+The original Meridian Underworks remains available with `/ctcdungeons start underworks`.
+The launch site starts the test complex with the same time limit, loot tables and progression.
+
 ## Building rooms
 
-The rooms of the Meridian Underworks are drawn by Python, with no dependencies:
+The test complex uses 20 templates in `tools/rooms_sublevel.py`. Run that script to rebuild just those rooms. To rebuild both dungeons with Python and no external dependencies:
 
 ```bash
 python tools/make_dungeon_rooms.py
 ```
 
 [tools/dungeon_room.py](tools/dungeon_room.py) is the builder (blocks, markers, checks), and
-`tools/rooms_mine.py`, `rooms_foundry.py` and `rooms_lab.py` hold the rooms of each zone. The script checks every
+`tools/rooms_mine.py`, `rooms_foundry.py` and `rooms_lab.py` hold the legacy Underworks rooms. The script checks every
 room (doorways free, mobs can stand on their markers, the markers a room type needs) and writes the templates and the
 room definitions. Rooms use decoration only: vanilla blocks, Create Deco and the rusty blocks, never a Create machine.
 

@@ -1,0 +1,8 @@
+{
+  "type": "start",
+  "template": "ctcdungeons:room/cooling/flame_trench",
+  "weight": 10,
+  "zones": [
+    "cooling"
+  ]
+}

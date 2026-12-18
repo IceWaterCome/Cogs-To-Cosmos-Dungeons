@@ -1,4 +1,9 @@
 {
+  "dungeon.ctcdungeons.sublevel": "子午线地下试验场",
+  "dungeon.ctcdungeons.sublevel.description": "火箭喷管下方，冷却池里的水还在发亮。顺着铜管穿过装配跨间，找到点火井。别让沉睡的守卫堵住退路。",
+  "dungeon.ctcdungeons.zone.cooling": "冷却泵站",
+  "dungeon.ctcdungeons.zone.assembly": "总装车间",
+  "dungeon.ctcdungeons.zone.ignition": "点火试验井",
   "itemGroup.ctcdungeons": "齿轮到宇宙：副本",
   "block.ctcdungeons.dungeon_stone": "副本石",
   "block.ctcdungeons.dungeon_lamp": "副本灯",

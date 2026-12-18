@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/cooling/pump_cathedral",
+  "weight": 10,
+  "zones": [
+    "cooling"
+  ]
+}

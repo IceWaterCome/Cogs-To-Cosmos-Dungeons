@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/cooling/broken_aqueduct",
+  "weight": 10,
+  "zones": [
+    "cooling"
+  ]
+}

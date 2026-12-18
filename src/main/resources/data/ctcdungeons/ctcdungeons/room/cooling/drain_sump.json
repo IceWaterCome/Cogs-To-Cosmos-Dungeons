@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/cooling/drain_sump",
+  "weight": 10,
+  "zones": [
+    "cooling"
+  ]
+}

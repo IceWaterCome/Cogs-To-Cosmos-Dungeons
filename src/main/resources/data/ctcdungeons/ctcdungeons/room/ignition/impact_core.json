@@ -1,0 +1,8 @@
+{
+  "type": "ore",
+  "template": "ctcdungeons:room/ignition/impact_core",
+  "weight": 10,
+  "zones": [
+    "ignition"
+  ]
+}

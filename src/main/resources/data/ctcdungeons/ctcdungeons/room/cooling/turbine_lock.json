@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/cooling/turbine_lock",
+  "weight": 10,
+  "zones": [
+    "cooling"
+  ]
+}

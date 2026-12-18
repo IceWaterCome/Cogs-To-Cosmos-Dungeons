@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/assembly/transfer_cranes",
+  "weight": 10,
+  "zones": [
+    "assembly"
+  ]
+}

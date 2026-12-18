@@ -1,0 +1,8 @@
+{
+  "type": "treasure",
+  "template": "ctcdungeons:room/ignition/black_box",
+  "weight": 10,
+  "zones": [
+    "ignition"
+  ]
+}

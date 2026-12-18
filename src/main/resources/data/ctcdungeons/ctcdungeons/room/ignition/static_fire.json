@@ -1,0 +1,8 @@
+{
+  "type": "boss",
+  "template": "ctcdungeons:room/ignition/static_fire",
+  "weight": 10,
+  "zones": [
+    "ignition"
+  ]
+}

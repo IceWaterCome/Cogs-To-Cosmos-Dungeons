@@ -6,7 +6,7 @@
   "health_multiplier": 1.0,
   "damage_multiplier": 1.0,
   "name": {
-    "translate": "dungeon.ctcdungeons.dungeon"
+    "translate": "dungeon.ctcdungeons.sublevel"
   },
   "max_players": 3,
   "party_scaling": {
@@ -23,11 +23,11 @@
   },
   "zones": [
     {
-      "name": "mine",
+      "name": "cooling",
       "label": {
-        "translate": "dungeon.ctcdungeons.zone.mine"
+        "translate": "dungeon.ctcdungeons.zone.cooling"
       },
-      "tunnel": "mine",
+      "tunnel": "cooling",
       "mobs_per_room": 8,
       "mobs": [
         {
@@ -73,11 +73,11 @@
       "treasure_loot": "ctcdungeons:chests/dungeon_mine_treasure"
     },
     {
-      "name": "foundry",
+      "name": "assembly",
       "label": {
-        "translate": "dungeon.ctcdungeons.zone.foundry"
+        "translate": "dungeon.ctcdungeons.zone.assembly"
       },
-      "tunnel": "foundry",
+      "tunnel": "assembly",
       "mobs_per_room": 10,
       "mobs": [
         {
@@ -135,11 +135,11 @@
       "treasure_loot": "ctcdungeons:chests/dungeon_foundry_treasure"
     },
     {
-      "name": "lab",
+      "name": "ignition",
       "label": {
-        "translate": "dungeon.ctcdungeons.zone.lab"
+        "translate": "dungeon.ctcdungeons.zone.ignition"
       },
-      "tunnel": "lab",
+      "tunnel": "ignition",
       "mobs_per_room": 12,
       "mobs": [
         {
@@ -249,7 +249,7 @@
   "advancement": "ctcdungeons:dungeons/dungeon",
   "briefing": {
     "description": {
-      "translate": "dungeon.ctcdungeons.dungeon.description"
+      "translate": "dungeon.ctcdungeons.sublevel.description"
     },
     "objectives": [
       {
