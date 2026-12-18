@@ -139,7 +139,6 @@ def pad():
             set_block(x, y, 56, "create:large_cogwheel", {"axis": "z"})
     fill(49, 17, 55, 55, 17, 55, brass)
     fill(50, 18, 55, 54, 18, 55, roof_plate)
-    set_block(52, 12, 55, "ctcdungeons:dungeon_gate", None, site.GATE_NBT)
     for x in (50, 54):
         set_block(x, 16, 55, light, {"hanging": True})
 
@@ -179,6 +178,33 @@ def stair_damage():
     fill(46, 5, 63, 46, 6, 63, "minecraft:exposed_cut_copper")
     set_block(46, 7, 63, iron)
     set_block(58, 5, 65, "minecraft:weathered_cut_copper")
+
+
+def portal():
+    """The way into the orbit arena: a 3 x 3 black portal on the floor of the flame pit, right under the rocket,
+    over a hidden dungeon gate that holds the settings. A ladder on the south-east wall leads down from the pad."""
+    for x, z, r in circle(52, 40, 7):
+        if b.get(x, 4, z) == "minecraft:magma_block":
+            set_block(x, 4, z, "minecraft:blackstone")
+    fill(51, 4, 39, 53, 4, 41, "ctcdungeons:dungeon_portal")
+    fill(51, 5, 39, 53, 7, 41, air)
+    set_block(52, 3, 40, "ctcdungeons:dungeon_gate", None, site.GATE_NBT)
+    for y in range(5, 12):
+        set_block(57, y, 45, "minecraft:ladder", {"facing": "north"})
+    for x, z in ((50, 38), (54, 38), (50, 42), (54, 42)):
+        set_block(x, 5, z, light)
+
+
+def check_portal():
+    for x in range(51, 54):
+        for z in range(39, 42):
+            assert b.get(x, 4, z) == "ctcdungeons:dungeon_portal"
+            assert b.free(x, 5, z) and b.free(x, 6, z)
+    assert b.get(52, 3, 40) == "ctcdungeons:dungeon_gate"
+    assert sum(1 for name, _, _ in b.blocks.values() if name == "ctcdungeons:dungeon_gate") == 1
+    for y in range(5, 12):
+        assert b.get(57, y, 45) == "minecraft:ladder" and not b.free(57, y, 46)
+    assert b.free(57, 12, 45) and b.free(57, 13, 45)
 
 
 def check_stair_access():
@@ -843,6 +869,7 @@ def generate():
             set_block(x, y, z, air)
     tank_damage()
     stair_damage()
+    portal()
     site.girders()
     site.connect()
     site.decorate()
@@ -850,6 +877,7 @@ def generate():
     site.join()
     check_control_shell()
     check_stair_access()
+    check_portal()
 
 
 if __name__ == "__main__":

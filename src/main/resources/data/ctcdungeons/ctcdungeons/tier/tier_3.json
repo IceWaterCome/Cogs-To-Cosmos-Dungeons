@@ -89,5 +89,37 @@
   "combat_weight": 6,
   "ore_weight": 2,
   "treasure_weight": 2,
-  "advancement": "ctcdungeons:dungeons/tier_3"
+  "advancement": "ctcdungeons:dungeons/tier_3",
+  "briefing": {
+    "description": {
+      "translate": "dungeon.ctcdungeons.tier_3.description"
+    },
+    "objectives": [
+      {
+        "translate": "screen.ctcdungeons.objective.loot"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "minecraft:diamond",
+        "count": 3
+      },
+      {
+        "id": "minecraft:netherite_scrap",
+        "count": 1
+      },
+      {
+        "id": "minecraft:enchanted_golden_apple",
+        "count": 1
+      },
+      {
+        "id": "minecraft:emerald",
+        "count": 6
+      },
+      {
+        "id": "ctcdungeons:dungeon_key_3",
+        "count": 1
+      }
+    ]
+  }
 }

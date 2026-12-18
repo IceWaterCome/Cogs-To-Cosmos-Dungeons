@@ -70,5 +70,37 @@
   "combat_weight": 6,
   "ore_weight": 2,
   "treasure_weight": 2,
-  "advancement": "ctcdungeons:dungeons/tier_2"
+  "advancement": "ctcdungeons:dungeons/tier_2",
+  "briefing": {
+    "description": {
+      "translate": "dungeon.ctcdungeons.tier_2.description"
+    },
+    "objectives": [
+      {
+        "translate": "screen.ctcdungeons.objective.loot"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "minecraft:diamond",
+        "count": 2
+      },
+      {
+        "id": "minecraft:emerald",
+        "count": 4
+      },
+      {
+        "id": "minecraft:golden_apple",
+        "count": 1
+      },
+      {
+        "id": "minecraft:experience_bottle",
+        "count": 4
+      },
+      {
+        "id": "ctcdungeons:dungeon_key_2",
+        "count": 1
+      }
+    ]
+  }
 }

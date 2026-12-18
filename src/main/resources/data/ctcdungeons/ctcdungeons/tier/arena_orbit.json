@@ -70,5 +70,41 @@
   "name": {
     "translate": "dungeon.ctcdungeons.arena_orbit"
   },
-  "advancement": "ctcdungeons:dungeons/arena_orbit"
+  "advancement": "ctcdungeons:dungeons/arena_orbit",
+  "briefing": {
+    "description": {
+      "translate": "dungeon.ctcdungeons.arena_orbit.description"
+    },
+    "objectives": [
+      {
+        "translate": "screen.ctcdungeons.objective.loot"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "minecraft:diamond",
+        "count": 2
+      },
+      {
+        "id": "minecraft:emerald",
+        "count": 4
+      },
+      {
+        "id": "minecraft:golden_apple",
+        "count": 1
+      },
+      {
+        "id": "minecraft:experience_bottle",
+        "count": 4
+      },
+      {
+        "id": "minecraft:ender_pearl",
+        "count": 2
+      },
+      {
+        "id": "minecraft:firework_rocket",
+        "count": 3
+      }
+    ]
+  }
 }

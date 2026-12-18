@@ -100,6 +100,7 @@ public final class DungeonEvents {
     private static void onServerAboutToStart(ServerAboutToStartEvent event) {
         DungeonLayouts.clear();
         RoomTemplates.clear();
+        PartyInvites.clear();
         StorageCleanup.run(event.getServer());
     }
 
@@ -115,6 +116,7 @@ public final class DungeonEvents {
 
     private static void onServerTick(ServerTickEvent.Post event) {
         DungeonManager.get(event.getServer()).tick(event.getServer());
+        PartyInvites.tick(event.getServer());
     }
 
     private static void onLivingDeath(LivingDeathEvent event) {

@@ -2,6 +2,8 @@ package com.cogstocosmos.dungeons;
 
 import com.cogstocosmos.dungeons.block.DungeonGateBlock;
 import com.cogstocosmos.dungeons.block.DungeonGateBlockEntity;
+import com.cogstocosmos.dungeons.block.DungeonPortalBlock;
+import com.cogstocosmos.dungeons.net.DungeonNetwork;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import com.cogstocosmos.dungeons.block.DungeonAltarBlock;
 import com.cogstocosmos.dungeons.block.DungeonExitBlock;
@@ -82,6 +84,12 @@ public final class CtcDungeons {
             BLOCK_ENTITIES.register("dungeon_gate",
                     () -> BlockEntityType.Builder.of(DungeonGateBlockEntity::new, DUNGEON_GATE.get()).build(null));
 
+    /** The black 3 x 3 surface over a hidden gate; using it uses the gate. */
+    public static final DeferredBlock<DungeonPortalBlock> DUNGEON_PORTAL = BLOCKS.registerBlock("dungeon_portal",
+            DungeonPortalBlock::new, unbreakable().mapColor(MapColor.COLOR_BLACK).lightLevel(state -> 6)
+                    .sound(SoundType.AMETHYST));
+
+    public static final DeferredItem<BlockItem> DUNGEON_PORTAL_ITEM = ITEMS.registerSimpleBlockItem(DUNGEON_PORTAL);
     public static final DeferredItem<BlockItem> DUNGEON_STONE_ITEM = ITEMS.registerSimpleBlockItem(DUNGEON_STONE);
     public static final DeferredItem<BlockItem> DUNGEON_LAMP_ITEM = ITEMS.registerSimpleBlockItem(DUNGEON_LAMP);
     public static final DeferredItem<BlockItem> DUNGEON_EXIT_ITEM = ITEMS.registerSimpleBlockItem(DUNGEON_EXIT);
@@ -99,6 +107,7 @@ public final class CtcDungeons {
                     .displayItems((parameters, output) -> {
                         output.accept(DUNGEON_ALTAR_ITEM.get());
                         output.accept(DUNGEON_GATE_ITEM.get());
+                        output.accept(DUNGEON_PORTAL_ITEM.get());
                         output.accept(DUNGEON_KEY_1.get());
                         output.accept(DUNGEON_KEY_2.get());
                         output.accept(DUNGEON_KEY_3.get());
@@ -117,6 +126,7 @@ public final class CtcDungeons {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         RustyBlocks.register(modBus);
+        DungeonNetwork.register(modBus);
         TABS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         CHUNK_GENERATORS.register(modBus);

@@ -58,5 +58,37 @@
   "combat_weight": 6,
   "ore_weight": 2,
   "treasure_weight": 2,
-  "advancement": "ctcdungeons:dungeons/tier_1"
+  "advancement": "ctcdungeons:dungeons/tier_1",
+  "briefing": {
+    "description": {
+      "translate": "dungeon.ctcdungeons.tier_1.description"
+    },
+    "objectives": [
+      {
+        "translate": "screen.ctcdungeons.objective.loot"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "minecraft:diamond",
+        "count": 1
+      },
+      {
+        "id": "minecraft:gold_ingot",
+        "count": 4
+      },
+      {
+        "id": "minecraft:iron_ingot",
+        "count": 6
+      },
+      {
+        "id": "minecraft:golden_apple",
+        "count": 1
+      },
+      {
+        "id": "ctcdungeons:dungeon_key_1",
+        "count": 1
+      }
+    ]
+  }
 }

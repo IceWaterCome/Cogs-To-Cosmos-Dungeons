@@ -36,12 +36,14 @@ import net.minecraft.util.RandomSource;
  * @param arena            open-space layout; when absent, the tier builds rooms and tunnels
  * @param name             name shown to players (text or {@code {"translate": ...}}); default "Dungeon Tier N"
  * @param advancement      advancement every member gets when the boss dies, for quests to check
+ * @param briefing         what the entry screen shows: description, extra objectives, rewards
  */
 public record TierDef(int tier, int rooms, int timeSeconds, int mobsPerRoom, float healthMultiplier,
                       float damageMultiplier, List<WeightedId> mobs, List<BossDef> bosses, List<WeightedId> ores,
                       ResourceLocation commonLoot, ResourceLocation treasureLoot, ResourceLocation bossLoot,
                       int combatWeight, int oreWeight, int treasureWeight, ResourceLocation dimension,
-                      Optional<ArenaDef> arena, Optional<Component> name, Optional<ResourceLocation> advancement) {
+                      Optional<ArenaDef> arena, Optional<Component> name, Optional<ResourceLocation> advancement,
+                      Optional<BriefingDef> briefing) {
 
     /** The name shown in titles, the timer bar and messages. */
     public Component displayName() {
@@ -56,7 +58,7 @@ public record TierDef(int tier, int rooms, int timeSeconds, int mobsPerRoom, flo
     }
 
     private record Place(ResourceLocation dimension, Optional<ArenaDef> arena, Optional<Component> name,
-                         Optional<ResourceLocation> advancement) {
+                         Optional<ResourceLocation> advancement, Optional<BriefingDef> briefing) {
     }
 
     private static final MapCodec<Base> BASE_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -82,7 +84,8 @@ public record TierDef(int tier, int rooms, int timeSeconds, int mobsPerRoom, flo
                     .forGetter(Place::dimension),
             ArenaDef.CODEC.optionalFieldOf("arena").forGetter(Place::arena),
             ComponentSerialization.CODEC.optionalFieldOf("name").forGetter(Place::name),
-            ResourceLocation.CODEC.optionalFieldOf("advancement").forGetter(Place::advancement)
+            ResourceLocation.CODEC.optionalFieldOf("advancement").forGetter(Place::advancement),
+            BriefingDef.CODEC.optionalFieldOf("briefing").forGetter(Place::briefing)
     ).apply(i, Place::new));
 
     public static final Codec<TierDef> CODEC = Codec.mapPair(BASE_CODEC, PLACE_CODEC).xmap(
@@ -92,12 +95,13 @@ public record TierDef(int tier, int rooms, int timeSeconds, int mobsPerRoom, flo
                         b.damageMultiplier(), b.mobs(), b.bosses(), b.ores(), b.commonLoot(), b.treasureLoot(),
                         b.bossLoot(), b.combatWeight(), b.oreWeight(), b.treasureWeight(),
                         pair.getSecond().dimension(), pair.getSecond().arena(), pair.getSecond().name(),
-                        pair.getSecond().advancement());
+                        pair.getSecond().advancement(), pair.getSecond().briefing());
             },
             tier -> Pair.of(new Base(tier.tier(), tier.rooms(), tier.timeSeconds(), tier.mobsPerRoom(),
                     tier.healthMultiplier(), tier.damageMultiplier(), tier.mobs(), tier.bosses(), tier.ores(),
                     tier.commonLoot(), tier.treasureLoot(), tier.bossLoot(), tier.combatWeight(), tier.oreWeight(),
-                    tier.treasureWeight()), new Place(tier.dimension(), tier.arena(), tier.name(), tier.advancement()))).codec();
+                    tier.treasureWeight()), new Place(tier.dimension(), tier.arena(), tier.name(), tier.advancement(),
+                    tier.briefing()))).codec();
 
     /** An id with a relative chance. */
     public record WeightedId(ResourceLocation id, int weight) {

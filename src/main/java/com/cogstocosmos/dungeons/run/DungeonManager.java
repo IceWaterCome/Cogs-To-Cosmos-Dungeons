@@ -188,17 +188,26 @@ public final class DungeonManager extends SavedData {
      * @return null on success, else the reason shown to the player
      */
     public Component startFromBlock(ServerPlayer activator, BlockPos altar, ResourceLocation dungeon, ItemStack paid) {
+        return startFromBlock(activator, altar, dungeon, paid, null);
+    }
+
+    /**
+     * Starts a run for the player who used an altar or a dungeon gate.
+     *
+     * @param others the players who come along (they agreed on the entry screen), or null for everyone around
+     */
+    public Component startFromBlock(ServerPlayer activator, BlockPos altar, ResourceLocation dungeon, ItemStack paid,
+                                    List<ServerPlayer> others) {
         MinecraftServer server = activator.server;
-        Integer last = lastStart.get(activator.getUUID());
-        int wait = last == null ? 0
-                : Config.START_COOLDOWN_SECONDS.get() - (server.getTickCount() - last) / 20;
-        if (wait > 0 && !activator.hasInfiniteMaterials()) {
-            return Component.translatable("message.ctcdungeons.cooldown", wait);
+        Component cooldown = startCooldown(activator);
+        if (cooldown != null) {
+            return cooldown;
         }
         int radius = Config.ALTAR_RADIUS.get();
         List<ServerPlayer> party = new ArrayList<>();
         party.add(activator);
-        List<ServerPlayer> nearby = activator.serverLevel().getEntitiesOfClass(ServerPlayer.class,
+        List<ServerPlayer> nearby = others != null ? new ArrayList<>(others)
+                : activator.serverLevel().getEntitiesOfClass(ServerPlayer.class,
                 new AABB(altar).inflate(radius), player -> player != activator && player.isAlive()
                         && !player.isSpectator() && runOf(player.getUUID()) == null);
         Vec3 center = Vec3.atCenterOf(altar);
@@ -217,6 +226,15 @@ public final class DungeonManager extends SavedData {
             }
         }
         return error;
+    }
+
+    /** Why this player cannot start another run yet (the time between two starts), or null. */
+    public Component startCooldown(ServerPlayer player) {
+        Integer last = lastStart.get(player.getUUID());
+        int wait = last == null ? 0
+                : Config.START_COOLDOWN_SECONDS.get() - (player.server.getTickCount() - last) / 20;
+        return wait > 0 && !player.hasInfiniteMaterials()
+                ? Component.translatable("message.ctcdungeons.cooldown", wait) : null;
     }
 
     /**

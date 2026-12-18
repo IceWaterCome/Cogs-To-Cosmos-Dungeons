@@ -1,9 +1,8 @@
 package com.cogstocosmos.dungeons.block;
 
-import com.cogstocosmos.dungeons.run.DungeonManager;
+import com.cogstocosmos.dungeons.run.PartyInvites;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -16,11 +15,10 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.common.util.FakePlayer;
 
 /**
- * Starts one particular dungeon (a named dungeon, not a key tier) for the player who uses it and the players around
- * it. Meant to be placed in the world by the pack: in a structure, at a quest location. What it opens, what it costs
+ * Starts one particular dungeon (a named dungeon, not a key tier). Using it opens the entry screen, which asks the
+ * players around whether they come along (see {@link PartyInvites}). Meant to be placed in the world by the pack: in a structure, at a quest location. What it opens, what it costs
  * and how often it can be used is set per block (see {@link DungeonGateBlockEntity}).
  */
 public class DungeonGateBlock extends BaseEntityBlock {
@@ -48,8 +46,8 @@ public class DungeonGateBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
-        if (hand == InteractionHand.MAIN_HAND) {
-            use(level, pos, player, stack);
+        if (hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer serverPlayer) {
+            PartyInvites.open(serverPlayer, pos);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -57,45 +55,9 @@ public class DungeonGateBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                BlockHitResult hit) {
-        use(level, pos, player, ItemStack.EMPTY);
+        if (player instanceof ServerPlayer serverPlayer) {
+            PartyInvites.open(serverPlayer, pos);
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    private static void use(Level level, BlockPos pos, Player player, ItemStack held) {
-        // Not for machines (deployers and other fake players): they cannot enter a run
-        if (!(player instanceof ServerPlayer serverPlayer) || player instanceof FakePlayer
-                || !(level.getBlockEntity(pos) instanceof DungeonGateBlockEntity gate)) {
-            return;
-        }
-        if (gate.dungeon() == null) {
-            serverPlayer.displayClientMessage(Component.translatable("message.ctcdungeons.gate_unset"), true);
-            return;
-        }
-        if (!gate.usableBy(player.getUUID())) {
-            serverPlayer.displayClientMessage(Component.translatable("message.ctcdungeons.gate_used"), true);
-            return;
-        }
-        int wait = gate.cooldownLeft(level.getGameTime());
-        if (wait > 0) {
-            serverPlayer.displayClientMessage(Component.translatable("message.ctcdungeons.gate_cooldown", wait), true);
-            return;
-        }
-        ItemStack cost = gate.cost();
-        boolean pays = !cost.isEmpty() && !player.hasInfiniteMaterials();
-        if (pays && (!ItemStack.isSameItemSameComponents(held, cost) || held.getCount() < cost.getCount())) {
-            serverPlayer.displayClientMessage(Component.translatable("message.ctcdungeons.gate_cost",
-                    cost.getCount(), cost.getHoverName()), true);
-            return;
-        }
-        Component error = DungeonManager.get(serverPlayer.server).startFromBlock(serverPlayer, pos, gate.dungeon(),
-                pays ? cost.copy() : ItemStack.EMPTY);
-        if (error != null) {
-            serverPlayer.displayClientMessage(error, true);
-            return;
-        }
-        if (pays) {
-            held.shrink(cost.getCount());
-        }
-        gate.markUsed(player.getUUID(), level.getGameTime());
     }
 }

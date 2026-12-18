@@ -35,13 +35,20 @@ Walls, floors and lamps of a dungeon cannot be broken, not even by a Wither. Ore
 ### Dungeon gates
 
 A **Dungeon Gate** opens one particular dungeon. The pack places it: by hand, in a structure template (its settings
-are saved with the template), at a quest location. Using it works like the altar (the players around come along),
-but instead of a key it asks for whatever the gate is set to:
+are saved with the template), at a quest location. A **Dungeon Portal** is the black 3 x 3 surface laid over a
+hidden gate; using any part of it uses the gate below (up to two blocks down and across).
+
+Using a gate or portal opens the **entry screen**: the dungeon's name and description, its objectives (rooms or
+zones, the boss, the time limit, plus any from the dungeon's `briefing`), the rewards to expect, the entry cost and
+who would come along. When the player starts, every player within `altarRadius + 2` blocks of the gate (as many as
+fit into a party) gets the same screen as an invitation and has 20 seconds to come along or stay behind. The run
+starts once everyone answered or the time ran out, with the players who said yes and are still within 16 blocks.
+Instead of a key the gate asks for whatever it is set to:
 
 | Setting | Values | Default |
 | --- | --- | --- |
 | dungeon | a dungeon id, e.g. `ctcdungeons:arena_moon` | none (the gate does nothing) |
-| cost | an item and a count, held in the hand when using the gate; given back if the start is cancelled | free |
+| cost | an item and a count, taken from the inventory of the player who starts; given back if the start is cancelled | free |
 | uses | `unlimited`, `per_player` (once for each player), `once` (once in the world) | `unlimited` |
 | cooldown | seconds between two starts | 0 |
 
@@ -57,7 +64,8 @@ example "clear the Lunar Asteroid Field".
 ### Lost Launch Site
 
 The Lost Launch Site (`ctcdungeons:lost_launch_site`) uses the Meridian template, 105 x 72 x 91 (X, Y, Z).
-Approach from the south along the marked runway. The orbit gate sits under the brass arch above the steps.
+Approach from the south along the marked runway and climb the steps to the pad. The black portal to the orbit arena
+lies on the floor of the flame pit, right under the rocket; a ladder on the pit's south-east wall leads down.
 Twin service towers flank a four-booster rocket. A radar dish crowns the damaged rail hangar.
 Follow the freight siding past the steam pipes to the control tower with the red gear pennant.
 Climb the service ladders for salvage. The gate and loot use the same settings as the original launch site.
@@ -69,7 +77,7 @@ It spawns in plains, sunflower plains, meadows, savannas and deserts
 there. The template is generated: `python tools/make_meridian.py` writes
 `data/ctcdungeons/structure/launch_site/meridian.nbt`. In a flat test area run
 `/place template ctcdungeons:launch_site/meridian ~-52 ~-5 ~-84` while standing on the ground facing north.
-The original template remains available as `ctcdungeons:launch_site/main`.
+Meridian replaced the first launch site; `tools/make_launch_site.py` only holds the builders it shares.
 
 Nothing in it is worth mining for machines: the structure is Create Deco sheet metal, supports, windows and ladders
 (they load as air without Create Deco), and every machine part is a rusty decoration block (below). The rails are vanilla.
@@ -128,7 +136,7 @@ Balance and content are datapack files, so a pack can change them with a datapac
 
 | Path | Content |
 | --- | --- |
-| `data/<ns>/ctcdungeons/tier/*.json` | One file per dungeon; the file id names it (`ctcdungeons:tier_1`). `tier` is its difficulty number (a key of that number opens the first dungeon, by id, with it), plus `name` (text or `{"translate": ...}`), `advancement`, and: room count, time limit, mob pool and multipliers, boss pool (optional `scale`), ore pool, loot tables, room mix, `dimension` (default `ctcdungeons:dungeon`), and `arena` for an arena tier (see below) |
+| `data/<ns>/ctcdungeons/tier/*.json` | One file per dungeon; the file id names it (`ctcdungeons:tier_1`). `tier` is its difficulty number (a key of that number opens the first dungeon, by id, with it), plus `name` (text or `{"translate": ...}`), `advancement`, and: room count, time limit, mob pool and multipliers, boss pool (optional `scale`), ore pool, loot tables, room mix, `dimension` (default `ctcdungeons:dungeon`), `arena` for an arena tier (see below), and `briefing` for the entry screen: `description` (text), `objectives` (extra lines) and `rewards` (`[{"id": ..., "count": ...}]`, shown only; the loot tables decide what drops) |
 | `data/<ns>/ctcdungeons/room/*.json` | The room pool: `type` (`start`, `combat`, `ore`, `treasure`, `boss`), `template`, `weight`, `min_tier` |
 | `data/<ns>/structure/room/*.nbt` | Room templates |
 | `data/<ns>/loot_table/chests/*.json`, `loot_table/boss/*.json` | Loot |
