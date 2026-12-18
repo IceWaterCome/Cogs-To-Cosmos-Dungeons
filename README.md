@@ -78,7 +78,11 @@ Create Deco supplies the sheet metal, windows, supports and ladders.
 
 It spawns in plains, sunflower plains, meadows, savannas and deserts
 (`#ctcdungeons:has_structure/lost_launch_site`), one per 40 x 40 chunk cell at most (`spacing` 40, `separation`
-16), and levels the ground under it. `/locate structure ctcdungeons:lost_launch_site` finds one; a quest can point
+16). It is a `ctcdungeons:site` structure (see `worldgen/structure/lost_launch_site.json`): the ground height is
+sampled over the whole footprint and the site goes a little below the middle of it, places that are too steep
+(`max_spread`) or flooded get no site, the ground is filled in under the template where it falls away, and the
+terrain within 10 blocks is banked up or cut back into a slope to meet the site's edge.
+`/locate structure ctcdungeons:lost_launch_site` finds one; a quest can point
 there. The template is generated: `python tools/make_meridian.py` writes
 `data/ctcdungeons/structure/launch_site/meridian.nbt`. In a flat test area run
 `/place template ctcdungeons:launch_site/meridian ~-52 ~-5 ~-84` while standing on the ground facing north.

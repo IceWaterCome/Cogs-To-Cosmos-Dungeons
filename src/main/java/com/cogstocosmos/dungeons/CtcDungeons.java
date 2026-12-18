@@ -127,6 +127,7 @@ public final class CtcDungeons {
         ITEMS.register(modBus);
         RustyBlocks.register(modBus);
         DungeonNetwork.register(modBus);
+        com.cogstocosmos.dungeons.world.SiteStructure.register(modBus);
         TABS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         CHUNK_GENERATORS.register(modBus);
