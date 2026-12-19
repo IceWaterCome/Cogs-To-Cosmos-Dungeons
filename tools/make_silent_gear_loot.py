@@ -6,8 +6,8 @@ carries. Head materials go from wood up to diamond, nothing above. Tools and wea
 - loot_table/chests/silent_gear_tools.json: one tool (sword, pickaxe, shovel, hammer, mattock or axe); lower
   materials are more common.
 - loot_table/boss/silent_gear.json: one piece of gear: a tool, a piece of armour or a weapon (sword, katana,
-  machete, dagger or spear), a third each, with better materials on average than the chests. Half of the weapons and half of the
-  armour are enchanted (`enchant_with_levels`).
+  machete, dagger or spear), a third each, with better materials on average than the chests. Half of it is enchanted
+  (`enchant_with_levels`), tools, armour and weapons alike.
 
 No affixes are added here: with Apotheosis installed, its own `affix_conversion` loot modifier already gives any
 affixable loot item a chance of affixes.
@@ -46,7 +46,7 @@ ARMOR = {"helmet": "helmet_plates", "chestplate": "chestplate_plates", "leggings
 # A rod made from sticks, as when it is crafted (wood's rod substitute is the stick).
 ROD = {"material": "silentgear:wood", "item": {"id": "minecraft:stick", "count": 1}}
 
-ENCHANT_CHANCE = 0.5  # weapons and armour from bosses
+ENCHANT_CHANCE = 0.5  # boss gear
 
 
 def part(part_id, material):
@@ -105,7 +105,7 @@ def main():
         "neoforge:conditions": mods_loaded("silentgear"),
         "type": "minecraft:entity",
         "pools": [{"rolls": 1, "entries": [
-            *gear_entries(TOOLS, BOSS_WEIGHTS, True, item_weight=len(ARMOR)),
+            *gear_entries(TOOLS, BOSS_WEIGHTS, True, enchant, item_weight=len(ARMOR)),
             *gear_entries(ARMOR, BOSS_WEIGHTS, False, enchant, item_weight=len(TOOLS)),
             *gear_entries(WEAPONS, BOSS_WEIGHTS, True, enchant, item_weight=len(TOOLS) * len(ARMOR) // len(WEAPONS)),
         ]}],
