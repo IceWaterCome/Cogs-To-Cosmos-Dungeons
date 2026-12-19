@@ -118,8 +118,8 @@ Nothing in it is worth mining for machines: the structure is Create Deco sheet m
 
 ### Dungeon teleporter
 
-`ctcdungeons:dungeon_teleporter` (amethyst shard over copper ingots around an ender pearl) takes a player back to a
-dungeon entrance. Sneak and use it on a dungeon portal or gate to record it: the item stores the gate's position and
+`ctcdungeons:dungeon_teleporter` takes a player back to a dungeon entrance. It has no recipe: hand it out as a reward
+(loot, quests, commands). Sneak and use it on a dungeon portal or gate to record it: the item stores the gate's position and
 dimension and the dungeon's name (one item of a stack is recorded, the rest stay blank). Use a recorded teleporter
 anywhere to stand on that portal, in any dimension; the teleporter is used up. It does nothing inside a run, and it is
 kept when the recorded gate is gone. `python tools/make_teleporter_texture.py` draws its texture.
