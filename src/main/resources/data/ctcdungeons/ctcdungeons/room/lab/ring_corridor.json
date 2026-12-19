@@ -1,8 +1,0 @@
-{
-  "type": "combat",
-  "template": "ctcdungeons:room/lab/ring_corridor",
-  "weight": 10,
-  "zones": [
-    "lab"
-  ]
-}

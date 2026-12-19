@@ -1,8 +1,0 @@
-{
-  "type": "treasure",
-  "template": "ctcdungeons:room/mine/powder_store",
-  "weight": 10,
-  "zones": [
-    "mine"
-  ]
-}

@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>Set with {@code /ctcdungeons gate <pos> ...}, or as block entity data ({@code /data merge block}, or saved
  * inside a structure template, so a gate placed by world generation comes with its settings):
  * <pre>
- * {dungeon: "ctcdungeons:arena_moon", cost: {id: "minecraft:diamond", count: 2}, uses: "per_player", cooldown: 60}
+ * {dungeon: "ctcdungeons:dungeon", cost: {id: "minecraft:diamond", count: 2}, uses: "per_player", cooldown: 60}
  * </pre>
  */
 public class DungeonGateBlockEntity extends BlockEntity {

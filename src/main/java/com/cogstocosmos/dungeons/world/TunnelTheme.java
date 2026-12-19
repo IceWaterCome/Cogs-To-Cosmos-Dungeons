@@ -16,12 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public enum TunnelTheme {
     STONE,
-    /** Old mine gallery: rough deepslate and tuff, spruce frames with lanterns, a dirt and gravel floor. */
-    MINE,
-    /** Foundry duct: dark tiles, brass ribs, iron floor plates, warm lights. */
-    FOUNDRY,
-    /** Research corridor: white panels, grey floor, iron ribs and cold lights. */
-    LAB,
+    /** The test complex zones: iron ribs and floor plates, walls in the zone's own brick and stripe. */
     COOLING, ASSEMBLY, IGNITION;
 
     /** Blocks between two ribs along the tunnel. */
@@ -51,33 +46,6 @@ public enum TunnelTheme {
         boolean middle = across == 2 || across == 3;
         return switch (this) {
             case STONE -> ceiling && across == 2 && rib ? lamp() : stone();
-            case MINE -> {
-                if (rib && !floor) {
-                    yield ceiling ? block("minecraft:stripped_spruce_log") : block("minecraft:spruce_log");
-                }
-                if (floor) {
-                    yield random.nextInt(5) == 0 ? block("minecraft:gravel") : random.nextInt(4) == 0
-                            ? block("minecraft:rooted_dirt") : block("minecraft:coarse_dirt");
-                }
-                yield switch (random.nextInt(7)) {
-                    case 0 -> block("minecraft:tuff");
-                    case 1 -> block("minecraft:deepslate");
-                    case 2 -> block("minecraft:cobblestone");
-                    default -> block("minecraft:cobbled_deepslate");
-                };
-            }
-            case FOUNDRY -> {
-                if (rib && !floor) {
-                    yield ceiling && middle ? block("minecraft:ochre_froglight") : block("createdeco:brass_sheet_metal");
-                }
-                if (floor) {
-                    yield middle ? block("createdeco:industrial_iron_sheet_metal") : block("minecraft:polished_blackstone");
-                }
-                if (height == 1) {
-                    yield block("minecraft:polished_blackstone_bricks");
-                }
-                yield random.nextInt(6) == 0 ? block("minecraft:cracked_deepslate_tiles") : block("minecraft:deepslate_tiles");
-            }
             case COOLING, ASSEMBLY, IGNITION -> {
                 if (floor) {
                     yield middle ? block("minecraft:polished_andesite") : block("minecraft:deepslate_tiles");
@@ -95,27 +63,11 @@ public enum TunnelTheme {
                 yield block(this == COOLING ? "minecraft:tuff_bricks"
                         : this == ASSEMBLY ? "minecraft:bricks" : "minecraft:deepslate_bricks");
             }
-            case LAB -> {
-                if (rib && !floor) {
-                    yield ceiling && middle ? block("minecraft:sea_lantern") : block("createdeco:industrial_iron_sheet_metal");
-                }
-                if (floor) {
-                    yield middle ? block("minecraft:light_gray_concrete") : block("minecraft:gray_concrete");
-                }
-                if (height == 1) {
-                    yield block("minecraft:red_terracotta");
-                }
-                yield block("minecraft:smooth_quartz");
-            }
         };
     }
 
     /** What goes inside the passage, on top of the floor or under the ceiling; air for most blocks. */
     public BlockState inside(int along, int across, int height) {
-        boolean rib = Math.floorMod(along, RIB_SPACING) == 0;
-        if (this == MINE && rib && height == Slots.TUNNEL_HEIGHT - 2 && (across == 1 || across == 4)) {
-            return block("minecraft:lantern").trySetValue(net.minecraft.world.level.block.LanternBlock.HANGING, true);
-        }
         return Blocks.AIR.defaultBlockState();
     }
 
@@ -123,9 +75,7 @@ public enum TunnelTheme {
     public BlockState door() {
         Block block = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(switch (this) {
             case STONE -> "minecraft:iron_bars";
-            case MINE -> "createdeco:andesite_bars";
-            case FOUNDRY -> "createdeco:brass_bars";
-            case LAB, COOLING, ASSEMBLY, IGNITION -> "createdeco:industrial_iron_bars";
+            case COOLING, ASSEMBLY, IGNITION -> "createdeco:industrial_iron_bars";
         })).orElse(Blocks.AIR);
         return (block == Blocks.AIR ? Blocks.IRON_BARS : block).defaultBlockState();
     }

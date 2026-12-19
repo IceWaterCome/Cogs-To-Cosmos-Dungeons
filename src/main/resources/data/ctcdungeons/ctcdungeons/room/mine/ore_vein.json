@@ -1,8 +1,0 @@
-{
-  "type": "ore",
-  "template": "ctcdungeons:room/mine/ore_vein",
-  "weight": 10,
-  "zones": [
-    "mine"
-  ]
-}

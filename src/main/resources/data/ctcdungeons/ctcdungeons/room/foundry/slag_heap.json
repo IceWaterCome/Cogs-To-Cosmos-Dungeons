@@ -1,8 +1,0 @@
-{
-  "type": "ore",
-  "template": "ctcdungeons:room/foundry/slag_heap",
-  "weight": 10,
-  "zones": [
-    "foundry"
-  ]
-}

@@ -1,8 +1,0 @@
-{
-  "type": "start",
-  "template": "ctcdungeons:room/mine/start",
-  "weight": 10,
-  "zones": [
-    "mine"
-  ]
-}

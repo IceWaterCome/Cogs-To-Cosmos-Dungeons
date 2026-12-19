@@ -1,8 +1,0 @@
-{
-  "type": "treasure",
-  "template": "ctcdungeons:room/mine/foreman_office",
-  "weight": 10,
-  "zones": [
-    "mine"
-  ]
-}

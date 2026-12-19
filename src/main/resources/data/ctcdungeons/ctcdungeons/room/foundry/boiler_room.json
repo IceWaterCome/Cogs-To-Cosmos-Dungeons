@@ -1,8 +1,0 @@
-{
-  "type": "combat",
-  "template": "ctcdungeons:room/foundry/boiler_room",
-  "weight": 10,
-  "zones": [
-    "foundry"
-  ]
-}

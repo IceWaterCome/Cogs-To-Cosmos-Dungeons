@@ -1,8 +1,0 @@
-{
-  "type": "combat",
-  "template": "ctcdungeons:room/foundry/pipe_gallery",
-  "weight": 10,
-  "zones": [
-    "foundry"
-  ]
-}

@@ -1,8 +1,0 @@
-{
-  "type": "treasure",
-  "template": "ctcdungeons:room/lab/archive",
-  "weight": 10,
-  "zones": [
-    "lab"
-  ]
-}

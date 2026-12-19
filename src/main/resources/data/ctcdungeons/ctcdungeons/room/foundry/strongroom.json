@@ -1,8 +1,0 @@
-{
-  "type": "treasure",
-  "template": "ctcdungeons:room/foundry/strongroom",
-  "weight": 10,
-  "zones": [
-    "foundry"
-  ]
-}

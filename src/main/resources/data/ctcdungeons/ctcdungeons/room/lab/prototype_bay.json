@@ -1,8 +1,0 @@
-{
-  "type": "treasure",
-  "template": "ctcdungeons:room/lab/prototype_bay",
-  "weight": 10,
-  "zones": [
-    "lab"
-  ]
-}

@@ -1,8 +1,0 @@
-{
-  "type": "combat",
-  "template": "ctcdungeons:room/lab/test_cells",
-  "weight": 10,
-  "zones": [
-    "lab"
-  ]
-}

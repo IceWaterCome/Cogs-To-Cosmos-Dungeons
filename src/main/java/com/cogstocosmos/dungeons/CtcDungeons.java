@@ -87,12 +87,17 @@ public final class CtcDungeons {
     public static final DeferredItem<BlockItem> DUNGEON_EXIT_ITEM = ITEMS.registerSimpleBlockItem(DUNGEON_EXIT);
     public static final DeferredItem<BlockItem> DUNGEON_GATE_ITEM = ITEMS.registerSimpleBlockItem(DUNGEON_GATE);
 
+    /** One-use jump to a recorded dungeon entrance. */
+    public static final DeferredItem<com.cogstocosmos.dungeons.item.DungeonTeleporterItem> DUNGEON_TELEPORTER =
+            ITEMS.registerItem("dungeon_teleporter", com.cogstocosmos.dungeons.item.DungeonTeleporterItem::new);
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + MOD_ID))
                     .icon(() -> new ItemStack(DUNGEON_GATE_ITEM.get()))
                     .displayItems((parameters, output) -> {
                         output.accept(DUNGEON_GATE_ITEM.get());
+                        output.accept(DUNGEON_TELEPORTER.get());
                         output.accept(DUNGEON_PORTAL_ITEM.get());
                         output.accept(DUNGEON_STONE_ITEM.get());
                         output.accept(DUNGEON_LAMP_ITEM.get());
@@ -108,6 +113,7 @@ public final class CtcDungeons {
     public CtcDungeons(IEventBus modBus, ModContainer container) {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
+        com.cogstocosmos.dungeons.item.DungeonTeleporterItem.register(modBus);
         RustyBlocks.register(modBus);
         com.cogstocosmos.dungeons.entity.IgnitionBrute.register(modBus);
         DungeonNetwork.register(modBus);
