@@ -118,11 +118,13 @@ Nothing in it is worth mining for machines: the structure is Create Deco sheet m
 
 ### Dungeon teleporter
 
-`ctcdungeons:dungeon_teleporter` takes a player back to a dungeon entrance. It has no recipe: hand it out as a reward
-(loot, quests, commands). Sneak and use it on a dungeon portal or gate to record it: the item stores the gate's position and
-dimension and the dungeon's name (one item of a stack is recorded, the rest stay blank). Use a recorded teleporter
-anywhere to stand on that portal, in any dimension; the teleporter is used up. It does nothing inside a run, and it is
-kept when the recorded gate is gone. `python tools/make_teleporter_texture.py` draws its texture.
+`ctcdungeons:dungeon_teleporter` is a one-use ticket into a dungeon, meant to be sold or handed out (it has no recipe).
+Using it starts a new run of its dungeon for the player alone, right where they stand, with the usual start cooldown;
+leaving the run brings them back to that spot. It is used up when the run starts and given back if the start is
+cancelled. It does nothing inside a run. The dungeon is the `ctcdungeons:teleport_target` component; a plain item opens
+`ctcdungeons:dungeon`, the Meridian Test Complex. For another dungeon:
+`/give @s ctcdungeons:dungeon_teleporter[ctcdungeons:teleport_target={dungeon:"<id>"}]`.
+`python tools/make_teleporter_texture.py` draws its texture.
 
 ### Rusty decoration blocks
 
