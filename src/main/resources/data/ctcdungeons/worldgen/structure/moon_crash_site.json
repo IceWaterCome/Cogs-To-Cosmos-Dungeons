@@ -3,11 +3,32 @@
   "biomes": "#ctcdungeons:has_structure/moon_crash_site",
   "step": "surface_structures",
   "spawn_overrides": {},
-  "terrain_adaptation": "beard_box",
+  "terrain_adaptation": "none",
   "template": "ctcdungeons:crash_site/halcyon",
   "ground": 6,
   "max_spread": 14,
-  "cover": {"Name": "ad_astra:moon_sand"},
-  "fill": {"Name": "ad_astra:moon_sand"},
-  "deep": {"Name": "ad_astra:moon_stone"}
+  "cover": {
+    "Name": "ad_astra:moon_sand"
+  },
+  "fill": {
+    "Name": "ad_astra:moon_sand"
+  },
+  "deep": {
+    "Name": "ad_astra:moon_stone"
+  },
+  "blend": 9,
+  "scatter": [
+    {
+      "Name": "ad_astra:moon_cobblestone"
+    },
+    {
+      "Name": "ad_astra:moon_cobblestone"
+    },
+    {
+      "Name": "ad_astra:moon_stone"
+    },
+    {
+      "Name": "minecraft:smooth_basalt"
+    }
+  ]
 }

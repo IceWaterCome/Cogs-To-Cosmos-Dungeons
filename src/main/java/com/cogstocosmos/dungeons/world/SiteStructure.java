@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import javax.annotation.Nullable;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.QuartPos;
@@ -55,6 +56,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * @param cover     top block of banked-up ground (sand, red sand and gravel are kept where they already are)
  * @param fill      block under the cover and the first blocks filled in under the template
  * @param deep      block filled in deeper under the template
+ * @param blend     0 for the flat, banked site above; otherwise the width of the band over which the terrain is eased
+ *                  back from the site's ground height to its own (see {@link SiteBlend}): the ground stays only under
+ *                  buildings and loose ground decoration follows the terrain
+ * @param scatter   with blend, loose rocks strewn over the band, thinning out away from the site
  */
 public class SiteStructure extends Structure {
     public static final MapCodec<SiteStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -64,7 +69,9 @@ public class SiteStructure extends Structure {
             Codec.intRange(1, 128).optionalFieldOf("max_spread", 16).forGetter(s -> s.maxSpread),
             BlockState.CODEC.optionalFieldOf("cover", Blocks.GRASS_BLOCK.defaultBlockState()).forGetter(s -> s.cover),
             BlockState.CODEC.optionalFieldOf("fill", Blocks.DIRT.defaultBlockState()).forGetter(s -> s.fill),
-            BlockState.CODEC.optionalFieldOf("deep", Blocks.STONE.defaultBlockState()).forGetter(s -> s.deep)
+            BlockState.CODEC.optionalFieldOf("deep", Blocks.STONE.defaultBlockState()).forGetter(s -> s.deep),
+            Codec.intRange(0, 32).optionalFieldOf("blend", 0).forGetter(s -> s.blend),
+            BlockState.CODEC.listOf().optionalFieldOf("scatter", List.of()).forGetter(s -> s.scatter)
     ).apply(i, SiteStructure::new));
 
     private static final DeferredRegister<StructureType<?>> TYPES =
@@ -103,9 +110,11 @@ public class SiteStructure extends Structure {
     private final BlockState cover;
     private final BlockState fill;
     private final BlockState deep;
+    private final int blend;
+    private final List<BlockState> scatter;
 
     public SiteStructure(StructureSettings settings, ResourceLocation template, int ground, int maxSpread,
-                         BlockState cover, BlockState fill, BlockState deep) {
+                         BlockState cover, BlockState fill, BlockState deep, int blend, List<BlockState> scatter) {
         super(settings);
         this.template = template;
         this.ground = ground;
@@ -113,11 +122,14 @@ public class SiteStructure extends Structure {
         this.cover = cover;
         this.fill = fill;
         this.deep = deep;
+        this.blend = blend;
+        this.scatter = scatter;
     }
 
     public static void register(IEventBus modBus) {
         TYPES.register(modBus);
         PIECES.register(modBus);
+        SiteBlend.register(modBus);
     }
 
     @Override
@@ -206,7 +218,8 @@ public class SiteStructure extends Structure {
         // The game checks the biome once more at the stub's position: give it the middle of the site at ground level
         BlockPos middle = new BlockPos(box.getCenter().getX(), groundY, box.getCenter().getZ());
         return Optional.of(new GenerationStub(middle,
-                builder -> builder.addPiece(new Piece(context.structureTemplateManager(), template, origin, rotation))));
+                builder -> builder.addPiece(new Piece(context.structureTemplateManager(), template, origin, rotation,
+                        blend > 0 ? ground : -1))));
     }
 
     /**
@@ -217,6 +230,11 @@ public class SiteStructure extends Structure {
     public void afterPlace(WorldGenLevel level, StructureManager structures, ChunkGenerator generator,
                            RandomSource random, BoundingBox chunkBox, ChunkPos chunkPos, PiecesContainer pieces) {
         BoundingBox box = pieces.calculateBoundingBox();
+        if (blend > 0 && pieces.pieces().getFirst() instanceof Piece piece && piece.shape != null) {
+            SiteBlend.apply(level, chunkBox, box, piece.shape, piece.origin(), piece.placement(),
+                    piece.origin().getY() + ground - 1, blend, scatter, fill, deep);
+            return;
+        }
         int bottom = box.minY();
         int groundY = bottom + ground;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -322,25 +340,61 @@ public class SiteStructure extends Structure {
         }
     }
 
-    private static StructurePlaceSettings settings(Rotation rotation) {
-        return new StructurePlaceSettings().setRotation(rotation).setMirror(Mirror.NONE)
+    private static StructurePlaceSettings settings(Rotation rotation, @Nullable SiteBlend.Shape shape) {
+        StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(rotation).setMirror(Mirror.NONE)
                 .addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
+        if (shape != null) {
+            settings.addProcessor(new SiteBlend.FootprintOnly(shape));
+        }
+        return settings;
+    }
+
+    private static StructurePlaceSettings settings(Rotation rotation) {
+        return settings(rotation, null);
     }
 
     /** The template, turned. */
     public static class Piece extends TemplateStructurePiece {
-        public Piece(StructureTemplateManager manager, ResourceLocation template, BlockPos origin, Rotation rotation) {
-            super(PIECE.get(), 0, manager, template, template.toString(), settings(rotation), origin);
+        /** Template y of the ground layer when the site is blended into the terrain, else -1. */
+        private final int blendGround;
+        @Nullable
+        private final SiteBlend.Shape shape;
+
+        public Piece(StructureTemplateManager manager, ResourceLocation template, BlockPos origin, Rotation rotation,
+                     int blendGround) {
+            super(PIECE.get(), 0, manager, template, template.toString(),
+                    settings(rotation, shapeOf(manager, template, blendGround)), origin);
+            this.blendGround = blendGround;
+            this.shape = shapeOf(manager, template, blendGround);
         }
 
         public Piece(StructureTemplateManager manager, CompoundTag tag) {
-            super(PIECE.get(), tag, manager, location -> settings(Rotation.valueOf(tag.getString("Rot"))));
+            super(PIECE.get(), tag, manager, location -> settings(Rotation.valueOf(tag.getString("Rot")),
+                    shapeOf(manager, location, tag.contains("BlendGround") ? tag.getInt("BlendGround") : -1)));
+            this.blendGround = tag.contains("BlendGround") ? tag.getInt("BlendGround") : -1;
+            this.shape = shapeOf(manager, ResourceLocation.parse(tag.getString("Template")), blendGround);
+        }
+
+        @Nullable
+        private static SiteBlend.Shape shapeOf(StructureTemplateManager manager, ResourceLocation template, int ground) {
+            return ground < 0 ? null : SiteBlend.shape(manager, template, ground);
+        }
+
+        BlockPos origin() {
+            return templatePosition;
+        }
+
+        StructurePlaceSettings placement() {
+            return placeSettings;
         }
 
         @Override
         protected void addAdditionalSaveData(StructurePieceSerializationContext context, CompoundTag tag) {
             super.addAdditionalSaveData(context, tag);
             tag.putString("Rot", placeSettings.getRotation().name());
+            if (blendGround >= 0) {
+                tag.putInt("BlendGround", blendGround);
+            }
         }
 
         @Override

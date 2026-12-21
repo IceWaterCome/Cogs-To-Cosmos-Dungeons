@@ -3,7 +3,7 @@
   "biomes": "#ctcdungeons:has_structure/nuclear_plant",
   "step": "surface_structures",
   "spawn_overrides": {},
-  "terrain_adaptation": "beard_box",
+  "terrain_adaptation": "none",
   "template": "ctcdungeons:nuclear_plant/selene",
   "ground": 4,
   "max_spread": 12,
@@ -15,5 +15,20 @@
   },
   "deep": {
     "Name": "ad_astra:moon_stone"
-  }
+  },
+  "blend": 9,
+  "scatter": [
+    {
+      "Name": "ad_astra:moon_cobblestone"
+    },
+    {
+      "Name": "ad_astra:moon_cobblestone"
+    },
+    {
+      "Name": "ad_astra:moon_stone"
+    },
+    {
+      "Name": "minecraft:smooth_basalt"
+    }
+  ]
 }

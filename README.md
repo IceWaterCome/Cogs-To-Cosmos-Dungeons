@@ -109,6 +109,12 @@ get no site; the ground is filled in under the template where it falls away, and
 terrain within 10 blocks is banked up or cut back into a slope to meet the site's edge. The blocks used for that are
 the site's `cover` (top of banked ground, default grass), `fill` (under it, default dirt) and `deep` (default stone);
 sand, red sand and gravel already on top are kept.
+A site can instead be blended into the terrain (`blend`, the width of the blend band; 0, the default, keeps the
+banked site above). Then only columns with buildings in them (the footprint) are placed as they are, on their own ground
+layer; the template's loose ground decoration elsewhere (sand, rock, a dug trench) is moved up or down to sit on the
+real terrain, terrain poking up inside the footprint is cleared, and the terrain is eased from the site's ground height
+back to its own over a band whose width wanders by up to 5 blocks, with the materials already on its surface. Rocks
+from `scatter` are strewn over the band, thinning out away from the site. Blended sites use `terrain_adaptation` none.
 `/locate structure ctcdungeons:lost_launch_site` finds one; a quest can point
 there. The template is generated: `python tools/make_meridian.py` writes
 `data/ctcdungeons/structure/launch_site/meridian.nbt`. In a flat test area run
@@ -128,8 +134,8 @@ do not generate in the pack, so its boss is where the four inscriber presses com
   middle, flanked by tilted slabs of crust. A lit path cut through the rim leads to an airlock and a tunnel into a
   chamber inside the meteorite, where a 3 x 3 portal over a hidden gate opens the dungeon (free, unlimited, 30 seconds
   between two starts). It spawns in `ad_astra:lunar_wastelands`
-  (`#ctcdungeons:has_structure/meteor_crater`), one per 28 x 28 chunk cell at most (`separation` 10), where the
-  ground is level enough. `/locate structure ctcdungeons:meteor_crater` finds one.
+  (`#ctcdungeons:has_structure/meteor_crater`), one per 56 x 56 chunk cell at most (`separation` 20), not within 8
+  chunks of a nuclear plant cell, where the ground is level enough. `/locate structure ctcdungeons:meteor_crater` finds one.
 - **Dungeon.** 14 rooms, 25 minutes, up to 3 players, mobs at x1.5 health and x1.25 damage. It runs in the
   `ctcdungeons:moon` dimension it shares with the other Moon dungeons: low gravity, no air, so players need space suits.
   Three zones: Impact Fracture (moon rock, a wrecked survey camp), Certus Geodes (basalt and calcite around certus
@@ -159,8 +165,9 @@ has no Nether, so its reward is the only blaze source: a blaze spawner for blaze
   `python tools/make_nuclear_plant.py`): a cracked containment dome between two cooling towers (one collapsed), a
   turbine hall, an office block, a broken fence and a road to the dome door. A 3 x 3 portal on the dome floor, over a
   hidden gate, opens the dungeon (free, unlimited, 30 seconds between two starts). It spawns in
-  `ad_astra:lunar_wastelands` (`#ctcdungeons:has_structure/nuclear_plant`), one per 28 x 28 chunk cell at most
-  (`separation` 10). The terrain is banked with moon sand and stone (the site's `cover`, `fill` and `deep`).
+  `ad_astra:lunar_wastelands` (`#ctcdungeons:has_structure/nuclear_plant`), one per 64 x 64 chunk cell at most
+  (`separation` 24). It is blended into the terrain (`blend` 9), with moon cobblestone, stone and basalt scattered
+  around it.
   `/locate structure ctcdungeons:nuclear_plant` finds one. The site holds no spawners.
 - **Dungeon.** 14 rooms, 25 minutes, up to 4 players, mobs at x1.5 health and x1.25 damage, in the shared
   `ctcdungeons:moon` dimension (low gravity, no air, -173 °C: space suits needed). Three zones: Turbine Hall (zombies,
@@ -189,8 +196,9 @@ the ship: its reward is the ship blueprint that the ctcships shipyard needs (and
   broke in two against a crater rim, engines at the west end, nose buried at the east. A 3 x 3 portal on the ground in
   the break between the two halves, over a hidden gate, opens the dungeon (free, unlimited, 30 seconds between two
   starts). Salvage barrels lie in the open hull ends and among spilled containers. It spawns in
-  `ad_astra:lunar_wastelands` (`#ctcdungeons:has_structure/moon_crash_site`), one per 20 x 20 chunk cell at most
-  (`separation` 8); the terrain is banked with moon sand and stone. `/locate structure ctcdungeons:moon_crash_site`
+  `ad_astra:lunar_wastelands` (`#ctcdungeons:has_structure/moon_crash_site`), one per 56 x 56 chunk cell at most
+  (`separation` 20), not within 8 chunks of a nuclear plant cell. It is blended into the terrain (`blend` 9): the
+  hull sits on its own ground while the skid trench, berms and ejecta follow the terrain. `/locate structure ctcdungeons:moon_crash_site`
   finds one.
 - **Dungeon.** 14 rooms, 25 minutes, up to 4 players, mobs at x1.5 health and x1.5 damage, in the shared
   `ctcdungeons:moon` dimension (low gravity, no air, -173 °C: space suits needed; a space suit holds 10 minutes of
