@@ -49,7 +49,7 @@ FLUIX = "ae2:fluix_block"
 OCHRE = "minecraft:ochre_froglight"
 PEARL = "minecraft:pearlescent_froglight"
 SEA = "minecraft:sea_lantern"
-SHROOM = "minecraft:shroomlight"
+STRIPE = "minecraft:orange_terracotta"
 CHAIN = "minecraft:chain"
 BARS = "minecraft:iron_bars"
 DIRECTIONS = {"north": (0, 0, -1), "east": (1, 0, 0), "south": (0, 0, 1), "west": (-1, 0, 0),
@@ -84,17 +84,14 @@ class Crater(Style):
         if zone == "crater_fracture":
             self.solid = MOON
             self.rock = {MOON: 8, MOON_COBBLE: 4, MOON_DEEP: 2, BASALT: 1}
-            self.ground = {MOON_SAND: 5, MOON: 4, MOON_COBBLE: 3, "minecraft:gravel": 1}
             self.light = OCHRE
         elif zone == "crater_geode":
             self.solid = QUARTZ
             self.rock = {BASALT: 6, CALCITE: 3, TUFF: 1}
-            self.ground = {QUARTZ_SMOOTH: 4, CALCITE: 3, QUARTZ: 2, BASALT: 1}
             self.light = VIBRANT
         else:
             self.solid = SKY
             self.rock = {SKY: 8, SKY_SMOOTH: 2, BLACKSTONE: 1}
-            self.ground = {SKY_SMOOTH: 4, SKY: 4, SKY_SMALL: 2, BLACKSTONE: 1}
             self.light = VIBRANT
 
     def wall(self, room, x, y, z):
@@ -108,7 +105,13 @@ class Crater(Style):
         return room.pick(self.rock), None
 
     def floor(self, room, x, z):
-        return room.pick(self.ground), None
+        # Regolith, pale mineral shelves and impact glass form contiguous patches.
+        n = smooth(room.w, x, z, 5)
+        if self.zone == "crater_fracture":
+            return (MOON_SAND if n < .52 else MOON if n < .82 else MOON_COBBLE), None
+        if self.zone == "crater_geode":
+            return (BASALT if n < .38 else CALCITE if n < .65 else QUARTZ_SMOOTH), None
+        return (SKY if n < .36 else SKY_SMOOTH), None
 
     def ceiling(self, room, x, z):
         if self.zone == "crater_fracture":
@@ -147,9 +150,30 @@ def cave(r, depth, rough=2, seed=1):
                 reach = depth + rough * (n - 0.5) * 2
                 # Thicker at the ceiling: the walls lean in
                 if y >= r.h - 4:
-                    reach += 1.5
+                    reach += (y - r.h + 5) * 1.4
                 if edge < reach:
-                    r.put(x, y, z, r.pick(st.rock))
+                    band = (y + int(3 * smooth(seed, x, z, 8))) % 8
+                    if st.zone == "crater_fracture":
+                        material = MOON_DEEP if band < 2 else MOON_COBBLE if band == 2 else MOON
+                    elif st.zone == "crater_geode":
+                        material = (VIBRANT if n > .63 else QUARTZ) if band == 2 else CALCITE if band < 5 else BASALT
+                    else:
+                        material = FLUIX if band == 1 else SKY_SMOOTH if band < 4 else SKY
+                    r.put(x, y, z, material)
+            # Suspended segmented rings, interrupted at the four approach axes.
+            dx, dz = x - cx, z - cz
+            distance = math.hypot(dx, dz)
+            radius = min(cx, cz) - 6
+            if r.kind == "boss":
+                radius = 13
+            if st.zone != "crater_fracture" and abs(distance - radius) < 1.35 and min(abs(dx), abs(dz)) > 1:
+                core = st.zone == "crater_core"
+                y = r.h - (10 if r.kind == "boss" else 6) + (distance > radius)
+                casing = SKY_BRICK if core else CALCITE
+                if abs(abs(dx) - abs(dz)) <= 1:
+                    r.fill(x, y, z, x, r.h - 2, z, casing)
+                rim = (FLUIX if core else QUARTZ_GLASS) if distance < radius else casing
+                r.put(x, y, z, SEA if min(abs(dx), abs(dz)) == 2 else rim)
             # Stalactites
             drop = smooth(seed + 7, x, z, 3.0)
             if drop > 0.72:
@@ -229,18 +253,27 @@ def lamp_post(r, x, z, height=3):
     r.put(x, height + 1, z, SEA)
 
 
-def tent(r, x0, z0, w, d):
-    """A collapsed survey shelter: steel floor, two walls of plating, a sagging roof."""
-    r.fill(x0, 0, z0, x0 + w - 1, 0, z0 + d - 1, STEEL, guard=False)
-    for x in range(x0, x0 + w):
-        r.put(x, 1, z0, IRON_PLATE)
-        r.put(x, 2, z0, IRON_PLATE)
-        sag = 3 if x in (x0, x0 + w - 1) else 2 + (x % 3 == 0)
-        for z in range(z0, z0 + d):
-            if r.rng.random() < 0.85:
-                r.put(x, sag + 1, z, "ad_astra:iron_plating_slab", {"type": "bottom", "waterlogged": False})
-    for z in range(z0, z0 + d):
-        r.put(x0, 1, z, IRON_PLATE)
+def habitat(r, x0, z0, w, d):
+    """Open-ended pressure hull with a torn roof and recessed observation strip."""
+    for i in range(w):
+        x = x0 + i
+        edge = min(i, w - 1 - i)
+        for j in range(d):
+            z = z0 + j
+            frame = j in (0, d - 1)
+            r.set(x, 0, z, STEEL if edge <= 1 else IRON_PLATE)
+            if edge == 0:
+                for y in range(1, 4):
+                    panel = QUARTZ_GLASS if y == 2 else IRON_PLATE
+                    r.put(x, y, z, (STRIPE if y == 1 else STEEL_BLOCK) if frame else panel)
+            if j == 0:
+                r.fill(x, 1, z, x, 3, z, STEEL if edge < 2 else IRON_PLATE)
+            if edge and not (i > w // 2 and 1 <= j <= 2):
+                roof = SEA if edge == 2 and frame else STEEL if frame else IRON_PLATE
+                r.put(x, 4 if edge == 1 else 5, z, roof)
+                if edge == 1:
+                    r.put(x, 3, z, STEEL)
+                    r.put(x, 5, z, STEEL)
 
 
 def crates(r, x0, z0, w, d, tall):
@@ -285,9 +318,9 @@ def fracture():
     # Start: the survey team's camp where the impact shaft broke through
     r = Room("impact_scar", Crater(z), 36, 18, 36, "start")
     cave(r, 2, seed=11)
-    fissure(r, [(6, 8), (12, 14), (14, 22), (22, 27), (30, 29)], glow=SHROOM)
-    tent(r, 6, 22, 7, 6)
-    tent(r, 23, 6, 6, 7)
+    fissure(r, [(6, 8), (12, 14), (14, 22), (22, 27), (30, 29)], glow=SEA)
+    habitat(r, 6, 22, 7, 6)
+    habitat(r, 23, 6, 6, 7)
     crates(r, 24, 24, 3, 2, 2)
     for x, zz in ((10, 10), (26, 26), (10, 26), (26, 10)):
         lamp_post(r, x, zz)
@@ -313,8 +346,8 @@ def fracture():
 
     r = Room("survey_ruin", Crater(z), 38, 18, 38, "combat")
     cave(r, 2, seed=13)
-    tent(r, 6, 6, 8, 6)
-    tent(r, 24, 26, 8, 6)
+    habitat(r, 6, 6, 8, 6)
+    habitat(r, 24, 26, 8, 6)
     crates(r, 26, 7, 3, 3, 3)
     crates(r, 7, 28, 2, 3, 2)
     for x in range(12, 27):
@@ -330,7 +363,7 @@ def fracture():
     cave(r, 3, rough=4, seed=14)
     for x, zz, rad in ((8, 9, 3), (25, 12, 3), (10, 28, 2), (24, 30, 3), (17, 20, 2)):
         boulder(r, x, zz, rad, rad + 2, r.style.rock)
-    fissure(r, [(4, 20), (12, 19), (17, 16), (29, 20)], glow=SHROOM)
+    fissure(r, [(4, 20), (12, 19), (17, 16), (29, 20)], glow=SEA)
     for x, zz in ((17, 6), (17, 33)):
         for y in range(12, 20):
             r.put(x, y, zz, CHAIN)
@@ -360,8 +393,8 @@ def fracture():
 
     r = Room("wreck_cache", Crater(z), 30, 17, 28, "treasure")
     cave(r, 2, seed=17)
-    tent(r, 5, 4, 8, 5)
-    tent(r, 17, 4, 8, 5)
+    habitat(r, 5, 4, 8, 5)
+    habitat(r, 17, 4, 8, 5)
     for x in (8, 21):
         r.chest(x, 1, 6, "south", True)
     crates(r, 5, 20, 4, 3, 2)
@@ -523,10 +556,10 @@ def core():
     for x, zz, d in disc(23, 23, 20):
         if d <= 4:
             r.set(x, 0, zz, FLUIX if d == 4 else SKY_SMALL)
-        elif d in (10, 16):
+        elif abs(d - 10) < .55 or abs(d - 16) < .55:
             r.set(x, 0, zz, FLUIX)
         elif d <= 17:
-            r.set(x, 0, zz, SKY_SMOOTH if (x + zz) % 2 else SKY)
+            r.set(x, 0, zz, SKY_SMOOTH if d < 10 else SKY)
     # Ring of tall crystals and monoliths near the walls
     for a in range(12):
         angle = a * math.pi / 6 + math.pi / 12
@@ -543,7 +576,7 @@ def core():
                 u, v, w = (x - 23) / 6.2, (zz - 23) / 6.2, (y - 25) / 4.4
                 d = u * u + v * v + w * w
                 if d <= 1:
-                    r.set(x, y, zz, FLUIX if d < 0.2 else SKY if noise(x, y, zz) < 0.7 else SKY_SMOOTH)
+                    r.set(x, y, zz, SEA if x == 23 and y < 24 else FLUIX if abs(x - 23 + (y - 25) // 3) <= 1 else SKY)
     for x, zz in ((23, 17), (23, 29), (17, 23), (29, 23)):
         hanging(r, x, zz, 9, QUARTZ, CLUSTER)
     for x, zz in ((23, 21), (25, 23), (21, 23), (23, 25)):

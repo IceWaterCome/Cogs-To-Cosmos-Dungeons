@@ -5,7 +5,7 @@ Run from the repository root:  python tools/make_crash_site.py
 Writes data/ctcdungeons/structure/crash_site/halcyon.nbt (128 x 40 x 64, x along the ship).
 
 The ship came in from the west. Its skid ploughed a trench across the regolith (west end of the template) and threw a
-wing into it; the hull lies along x with its engines at the west, broke open amidships and buried its nose in a
+nozzle into it; the hull lies along x with its engines at the west, broke open amidships and buried its nose in a
 crater rim at the east end. The black portal of the dungeon (ctcdungeons:crash_site) is on the ground in the break
 between the two halves, over a hidden gate. Barrels with salvage lie in the open halves and among spilled containers
 on the south side.
@@ -139,14 +139,19 @@ def crater():
 
 def keel(x):
     """Bottom of the hull at x. The tail rests on its engines; the fore half is tilted nose down."""
-    if x < BREAK0:
-        return GROUND + 1 - (x - TAIL) // 18
+    if x <= BREAK0:
+        return GROUND + 2 - (x - TAIL) // 8
     return GROUND - 1 - (x - BREAK1) // 7
+
+
+def center(x):
+    """The bow slewed across the skid line and buried itself to the north."""
+    return CZ if x <= BREAK0 else CZ + 5 - (x - BREAK1) // 3
 
 
 def roll(x):
     """The fore half rolled a little to the south."""
-    return 0 if x < BREAK0 else 1
+    return -0.7 if x <= BREAK0 else 1.6
 
 
 def hull_section(x, taper):
@@ -155,15 +160,27 @@ def hull_section(x, taper):
     half = max(2, round(HALF * taper))
     tall = max(4, round(TALL * taper))
     torn = BREAK0 - 3 <= x <= BREAK0 or BREAK1 <= x <= BREAK1 + 3
-    for z in range(CZ - half - 1, CZ + half + 2):
+    for z in range(center(x) - half - 4, center(x) + half + 5):
         for y in range(base, base + tall + 1):
-            u = (z - CZ - roll(x) * (y - base) / tall * 2) / (half + .5)
+            u = (z - center(x) - roll(x) * (y - base) / tall * 2) / (half + .5)
             v = (y - base - tall / 2) / (tall / 2 + .5)
             r = max(abs(u), abs(v), (abs(u) + abs(v)) / 1.54)
             collar = (x - TAIL) % 11 in (3, 4)
             if r > (1.12 if collar else 1):
                 continue
+            # Diagonal shear at the fracture, plus two punctures away from the break.
+            gap = BREAK0 - x if x <= BREAK0 else x - BREAK1
+            wave = math.sin(z * .91 + y * .54) + math.cos(y * 1.6 - x * .33)
             if r > .84:
+                tear = (v + 1) * 4 + (u if x <= BREAK0 else -u) * 4 + wave
+                hole = min(math.hypot((x - 37) / 5, (z - 26) / 7),
+                           math.hypot((x - 45) / 7, (z - 37) / 6),
+                           math.hypot((x - 99) / 8, (z - 27) / 7))
+                if gap < tear or (v > .02 and hole < 1 + wave * .15):
+                    continue
+                if gap < tear + 2 or (v > -.1 and hole < 1.3):
+                    put(x, y, z, SOOT if wave > 0 else SHEET)
+                    continue
                 if torn and rng.random() < .42:
                     continue
                 if torn or x > NOSE - 5:
@@ -199,56 +216,63 @@ def hull():
     # Bulkheads close the two halves at the break only partly: the decks inside stand open
     for x in (BREAK0, BREAK1):
         base = keel(x)
-        for z in range(CZ - HALF + 1, CZ + HALF):
+        for z in range(center(x) - HALF + 1, center(x) + HALF):
             for y in range(base + 1, base + TALL // 3):
                 if rng.random() < .5:
                     put(x, y, z, pick({SHEET: 2, LIGHT: 1}))
-    # Ribs showing through the torn ends
-    for x in (BREAK0 - 1, BREAK1 + 1):
-        base = keel(x)
-        for i in range(-HALF, HALF + 1, 3):
-            for y in range(base, base + TALL - abs(i)):
-                if get(x, y, CZ + i) in (None, AIR) and rng.random() < .7:
-                    put(x, y, CZ + i, SUPPORT)
+    # Snapped frames protruding above the surviving deck, with bent tips.
+    for x, direction in ((57, 1), (63, 1), (82, -1), (88, -1)):
+        for side in (-1, 1):
+            base = keel(x) + 5
+            length = 5 + (x + side * 2) % 8
+            for h in range(length):
+                bend = h // 3
+                z = center(x) + side * (7 + bend)
+                xx = x + direction * bend
+                fill(xx, base + h, z, xx - direction, base + h, z - side, SHEET)
+                put(xx, base + h, z, ORANGE if h == length - 2 else ZINC)
+
+    # Exposed longitudinal conduits inside the missing cladding.
+    for x0, x1 in ((38, 61), (84, 105)):
+        for x in range(x0, x1):
+            for side in (-1, 1):
+                y = keel(x) + 9
+                z = center(x) + side * 5
+                fill(x, y, z, x, y + 1, z, TANK if x % 5 else SHEET)
+                if x % 5 == 0:
+                    fill(x, y - 4, z, x, y, z, SUPPORT)
 
 
 def engines():
     """Three engine bells on the tail, pointing west, black with soot."""
     for dz, dy, radius in ((-5, 5, 3), (5, 5, 3), (0, 10, 4)):
-        cz, cy = CZ + dz, keel(TAIL) + dy
-        for x in range(TAIL - 7, TAIL + 1):
-            rad = radius + (TAIL - x) // 3
+        # The port nozzle broke loose and rolled into the ejecta.
+        loose = dz < 0
+        cz, cy = (CZ - 15, GROUND + 3) if loose else (CZ + dz, keel(TAIL) + dy)
+        end = 20 if loose else TAIL
+        for x in range(end - 7, end + 1):
+            rad = radius + (end - x) // 3
             for z in range(cz - rad - 1, cz + rad + 2):
                 for y in range(cy - rad - 1, cy + rad + 2):
                     d = round(math.hypot(z - cz, y - cy))
                     if d == rad:
                         put(x, y, z, SOOT if (x + y) % 3 else SHEET)
-                    elif d < rad and x == TAIL:
+                    elif d < rad and x == end:
                         put(x, y, z, BASALT)
-        put(TAIL + 1, cy, cz, TANK)
+        put(end + 1, cy, cz, TANK)
 
 
-def wings():
-    """A folded photovoltaic grid, its matching panel sheared off in the skid."""
-    for broken in (False, True):
-        for i in range(21):
-            z = CZ + 8 + i if broken else CZ - 8 - i
-            y = GROUND + max(0, 3 - i // 2) if broken else 14 + i * 2 // 3
-            for j in range(19):
-                x = (6 if broken else 41) + j
-                if broken and i + j > 28 + (j % 3):
-                    continue
-                frame = i % 5 == 0 or j % 6 == 0
-                mat = ZINC if frame else "minecraft:blue_terracotta"
-                if i % 5 == 1 and not frame:
-                    mat = "minecraft:blue_concrete"
-                put(x, y, z, mat)
-                if j in (0, 9, 18):
-                    put(x, y - 1, z, SHEET)
-    fill(44, 13, CZ + 8, 56, 14, CZ + 13, SHEET)
+def wreckage():
+    """Twisted outrigger and torn structural mounts, with no solar panels."""
+    for x in range(44, 57):
+        for t in range(5 + (x * 7) % 4):
+            y = 14 - t - (x - 44) // 5
+            fill(x, y - 1, CZ + 6 + t, x, y, CZ + 6 + t, ZINC if x % 4 else SHEET)
+    for x in (43, 52, 58):
+        fill(x, 12, CZ - 8, x, 14, CZ - 5, SHEET)
     # Off-centre communications mast and staggered receivers.
     for x, height in ((87, 12), (91, 7)):
-        y = keel(x) + TALL - 1
+        y = keel(x) + TALL - 4
         fill(x - 1, y, CZ, x + 1, y + 2, CZ + 2, SHEET)
         fill(x, y + 3, CZ + 1, x, y + height, CZ + 1, BARS)
         for h in (4, 7):
@@ -283,6 +307,15 @@ def debris():
                     hollow = s == 1 and y == GROUND + 1 and 0 < t < 5
                     put(x, y, z, AIR if hollow else (SHEET if t in (0, 5) else f"minecraft:{color}_concrete"))
         barrel(x0 + (2 if along_x else 1), GROUND + 1, z0 + (1 if along_x else 2))
+    # Delaminated hull plates lying at different angles along the debris fan.
+    for x0, z0, length, sign in ((47, 44, 10, 1), (59, 18, 7, -1), (86, 17, 11, -1), (29, 46, 6, 1)):
+        for t in range(length):
+            for j in range(5 - t % 3):
+                z = z0 + sign * (j + t // 3)
+                y = GROUND + (length - t) // 3 + j // 3
+                put(x0 + t, y, z, ORANGE if j == 1 else WHITE if j else SHEET)
+                if not j:
+                    fill(x0 + t, GROUND, z, x0 + t, y - 1, z, SOOT)
     for _ in range(70):
         x, z = rng.randrange(2, SX - 2), rng.randrange(2, SZ - 2)
         if abs(z - CZ) <= HALF + 1 and TAIL - 8 <= x <= NOSE:
@@ -298,6 +331,8 @@ def interior():
     """Salvage in the two open ends of the hull, on the decks by the break."""
     for x, z in ((BREAK0 - 4, CZ - 4), (BREAK0 - 6, CZ + 3), (BREAK1 + 4, CZ + 2)):
         y = keel(x) + TALL // 3 + 1
+        z += center(x) - CZ
+        put(x, y - 1, z, DECK)
         barrel(x, y, z)
         put(x + 1, y, z, pick({"minecraft:spruce_planks": 1, TANK: 1}))
 
@@ -339,6 +374,21 @@ def portal():
             fill(x, y + 1, CZ - 1, x, y + 4, CZ + 1, AIR)
 
 
+def settle_fragments():
+    """Remove unsupported splinters after cutting the hull and clearing access paths."""
+    loose = {pos for pos, (name, _, _) in blocks.items() if pos[1] >= GROUND and name != AIR}
+    stack = [pos for pos in loose if pos[1] == GROUND and get(pos[0], GROUND - 1, pos[2]) not in (AIR, None)]
+    while stack:
+        x, y, z = stack.pop()
+        if (x, y, z) not in loose:
+            continue
+        loose.remove((x, y, z))
+        stack.extend(((x + 1, y, z), (x - 1, y, z), (x, y + 1, z), (x, y - 1, z),
+                      (x, y, z + 1), (x, y, z - 1)))
+    for pos in loose:
+        put(*pos, AIR)
+
+
 def check():
     assert sum(name == "minecraft:barrel" for name, _, _ in blocks.values()) == 7
     assert sum(1 for name, _, _ in blocks.values() if name == "ctcdungeons:dungeon_gate") == 1
@@ -375,11 +425,12 @@ def generate():
     crater()
     hull()
     engines()
-    wings()
+    wreckage()
     ejecta()
     debris()
     interior()
     portal()
+    settle_fragments()
     check()
 
 

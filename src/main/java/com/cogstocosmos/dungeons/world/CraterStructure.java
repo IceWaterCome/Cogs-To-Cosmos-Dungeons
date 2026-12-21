@@ -209,13 +209,14 @@ public class CraterStructure extends Structure {
         @Override
         public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator,
                                 RandomSource random, BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pivot) {
-            BlockState sand = block("ad_astra:moon_sand", Blocks.SAND);
+            BlockState sand = block("ad_astra:moon_sand", Blocks.ANDESITE);
             BlockState stone = block("ad_astra:moon_stone", Blocks.STONE);
             BlockState cobble = block("ad_astra:moon_cobblestone", Blocks.COBBLESTONE);
             BlockState scorch = Blocks.BLACKSTONE.defaultBlockState();
             BlockState basalt = Blocks.SMOOTH_BASALT.defaultBlockState();
             BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-            int reach = radius + RIM;
+            Direction entry = door();
+            BlockState plate = block("ad_astra:steel_plating", Blocks.IRON_BLOCK);
             for (int x = chunkBox.minX(); x <= chunkBox.maxX(); x++) {
                 for (int z = chunkBox.minZ(); z <= chunkBox.maxZ(); z++) {
                     int dx = x - centre.getX();
@@ -223,25 +224,50 @@ public class CraterStructure extends Structure {
                     double angle = Math.atan2(dz, dx);
                     double r = radius * (1 + .12 * wobble(angle));
                     double d = Math.sqrt(dx * dx + dz * dz) + (noise(x, 0, z) - .5) * 1.4;
-                    if (d > r + RIM) {
+                    if (d > r + RIM && d > radius + RIM + 1) {
                         continue;
                     }
                     int top = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
-                    if (d < r) {
+                    int forward = dx * entry.getStepX() + dz * entry.getStepZ();
+                    int side = Math.abs(dx * entry.getStepZ() + dz * entry.getStepX());
+                    // Cut a shallow breach through the lip. The first landing meets the airlock.
+                    boolean path = forward >= rock() && forward <= radius + RIM && side <= 2;
+                    if (!path && d > r + RIM) {
+                        continue;
+                    }
+                    if (d < r || path) {
                         // The bowl: carve down to the floor, or fill up to it where the ground was lower. Near the
                         // edge the floor climbs to meet the top of the rim
                         int floor = Math.max(floorAt(d / r), centre.getY() + rimLift(angle, x, z, 0)
                                 - (int) Math.round((r - d) * 1.1));
+                        int run = forward - rock() - 2;
+                        if (path) {
+                            floor = chamberFloor() + Math.max(0, run) * depth() / (radius - rock() - 2);
+                        }
+                        if (path && forward > radius) {
+                            double blend = (forward - radius) / (double) RIM;
+                            floor = centre.getY() + (int) Math.round((top - centre.getY()) * blend);
+                        }
                         for (int y = Math.max(top, floor + 1); y > floor; y--) {
                             set(level, chunkBox, pos.set(x, y, z), Blocks.AIR.defaultBlockState());
                         }
                         for (int y = top + 1; y < floor; y++) {
                             set(level, chunkBox, pos.set(x, y, z), stone);
                         }
-                        // Scorched rays from the impact, and loose regolith elsewhere
-                        double ray = Math.abs(Math.sin(angle * 7 + seed % 13));
-                        boolean burnt = d < r * .7 && ray > .86 + noise(x, 1, z) * .1;
-                        set(level, chunkBox, pos.set(x, floor, z), burnt ? (noise(x, 2, z) < .5 ? scorch : basalt) : sand);
+                        // Broad ejecta fans break into exposed ledges near the rim.
+                        double ray = Math.sin(angle * 9 + seed % 13 + d * .14 + 3 * wobble(angle));
+                        double grain = noise(x, 2, z);
+                        BlockState surface = sand;
+                        if (d < r * .34 || ray > .55 + d / r * .45) {
+                            surface = grain < .16 ? scorch : basalt;
+                        } else if (d > r * .76 && ray < -.18) {
+                            surface = grain < .22 ? cobble : stone;
+                        }
+                        if (path) {
+                            surface = forward > radius ? sand : side == 2 ? (run % 5 == 0 ? Blocks.SEA_LANTERN.defaultBlockState() : plate)
+                                    : run <= 1 ? plate : stone;
+                        }
+                        set(level, chunkBox, pos.set(x, floor, z), surface);
                         set(level, chunkBox, pos.set(x, floor - 1, z), noise(x, 3, z) < .3 ? cobble : stone);
                     } else {
                         // The rim: thrown-up ground, highest at the edge of the bowl
@@ -260,7 +286,7 @@ public class CraterStructure extends Structure {
                 }
             }
             meteorite(level, chunkBox, pos);
-            beacons(level, chunkBox, pos);
+            breach(level, chunkBox, pos, entry, plate, basalt);
         }
 
         /** The half-buried meteorite: a sky stone shell, hollow, a tunnel into it, the portal on the chamber floor. */
@@ -303,7 +329,7 @@ public class CraterStructure extends Structure {
                 }
             }
             // The tunnel runs on past the shell to the bowl floor
-            for (int i = m - 1; i <= m + 3; i++) {
+            for (int i = m - 1; i <= m + 2; i++) {
                 for (int s = -1; s <= 1; s++) {
                     int x = c.getX() + door.getStepX() * i + door.getStepZ() * s;
                     int z = c.getZ() + door.getStepZ() * i + door.getStepX() * s;
@@ -341,24 +367,59 @@ public class CraterStructure extends Structure {
             }
         }
 
-        /** Three survey beacons on the rim, so the crater can be seen from afar. */
-        private void beacons(WorldGenLevel level, BoundingBox chunkBox, BlockPos.MutableBlockPos pos) {
-            BlockState pillar = block("ad_astra:steel_pillar", Blocks.IRON_BLOCK);
-            BlockState lamp = Blocks.SEA_LANTERN.defaultBlockState();
-            for (int i = 0; i < 3; i++) {
-                double angle = i * Math.PI * 2 / 3 + noise(i, 9, 9) * 1.2;
-                double r = radius * (1 + .12 * wobble(angle)) + 1.5;
-                int x = centre.getX() + (int) Math.round(r * Math.cos(angle));
-                int z = centre.getZ() + (int) Math.round(r * Math.sin(angle));
-                if (!chunkBox.isInside(x, chunkBox.minY(), z)) {
-                    continue;
+        /** Tilted plates of fractured crust framing a recessed survey airlock. */
+        private void breach(WorldGenLevel level, BoundingBox box, BlockPos.MutableBlockPos pos,
+                            Direction entry, BlockState plate, BlockState basalt) {
+            BlockState sky = block("ae2:sky_stone_block", Blocks.BLACKSTONE);
+            BlockState light = Blocks.SEA_LANTERN.defaultBlockState();
+            BlockState stripe = Blocks.ORANGE_TERRACOTTA.defaultBlockState();
+            int m = rock();
+            for (int sign : new int[]{-1, 1}) {
+                for (int ridge = 0; ridge < 3; ridge++) {
+                    int height = m + (sign < 0 ? 9 : 5) - ridge * 4;
+                    for (int h = 0; h < height; h++) {
+                        int width = 1 + (height - h) / 6;
+                        for (int u = -width; u <= width; u++) {
+                            for (int v = -1; v <= 1; v++) {
+                                if (Math.abs(u) + Math.abs(v) > width || h + Math.abs(u) >= height) {
+                                    continue;
+                                }
+                                int along = 3 - ridge * 4 - h / 3 + u;
+                                int side = sign * (m - 2 + ridge * 2 + h / 5 + v);
+                                BlockState rock = v == -1 && u == 0 && h % 6 == 4 ? light
+                                        : v == 1 || h == height - 2 ? basalt : sky;
+                                local(level, box, pos, entry, along, side, h, rock);
+                            }
+                        }
+                    }
                 }
-                int top = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z);
-                for (int y = top; y < top + 5; y++) {
-                    set(level, chunkBox, pos.set(x, y, z), pillar);
-                }
-                set(level, chunkBox, pos.set(x, top + 5, z), lamp);
             }
+            for (int along = m - 1; along <= m + 1; along++) {
+                for (int side = -3; side <= 3; side++) {
+                    for (int h = 0; h <= 6; h++) {
+                        int edge = Math.abs(side);
+                        if (h == 6 && edge == 3) continue;
+                        BlockState state = plate;
+                        if (h > 0 && h <= 4 && edge < 2) {
+                            state = Blocks.AIR.defaultBlockState();
+                        } else if (along == m + 1) {
+                            if (edge == 2 && h >= 2 && h <= 4 || h == 5 && edge <= 1) {
+                                state = light;
+                            } else if (edge == 3 && h == 1 || h == 6 && edge <= 1) {
+                                state = stripe;
+                            }
+                        }
+                        local(level, box, pos, entry, along, side, h, state);
+                    }
+                }
+            }
+        }
+
+        private void local(WorldGenLevel level, BoundingBox box, BlockPos.MutableBlockPos pos,
+                           Direction entry, int along, int side, int height, BlockState state) {
+            int x = centre.getX() + entry.getStepX() * along + entry.getStepZ() * side;
+            int z = centre.getZ() + entry.getStepZ() * along + entry.getStepX() * side;
+            set(level, box, pos.set(x, chamberFloor() + height, z), state);
         }
 
         private static void set(WorldGenLevel level, BoundingBox chunkBox, BlockPos pos, BlockState state) {

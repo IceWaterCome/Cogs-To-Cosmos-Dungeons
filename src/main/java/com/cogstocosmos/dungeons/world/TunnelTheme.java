@@ -124,11 +124,11 @@ public enum TunnelTheme {
         boolean floor = height == 0;
         boolean ceiling = height == Slots.TUNNEL_HEIGHT - 1;
         if (rib && ceiling && middle) {
-            return block(this == CRATER_FRACTURE ? "minecraft:ochre_froglight" : "ae2:quartz_vibrant_glass");
+            return block(this == CRATER_FRACTURE ? "minecraft:sea_lantern" : "ae2:quartz_vibrant_glass");
         }
         return switch (this) {
-            case CRATER_FRACTURE -> floor ? block(random.nextInt(3) == 0 ? "ad_astra:moon_cobblestone" : "ad_astra:moon_sand")
-                    : rib ? block("ad_astra:steel_pillar")
+            case CRATER_FRACTURE -> floor ? block(middle ? "ad_astra:steel_plating" : "ad_astra:moon_stone")
+                    : rib ? block(height == 1 ? "minecraft:orange_terracotta" : "ad_astra:steel_pillar")
                     : block(random.nextInt(4) == 0 ? "ad_astra:moon_cobblestone" : "ad_astra:moon_stone");
             case CRATER_GEODE -> floor ? block(middle ? "ae2:smooth_quartz_block" : "minecraft:calcite")
                     : rib ? block("ae2:quartz_pillar")

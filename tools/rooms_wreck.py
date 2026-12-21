@@ -154,7 +154,17 @@ def ship_room(zone, name, kind, w, h, d, breach=None):
         r.put(x, 6, z, st.small_lamp, {"face": "wall", "facing": facing})
     breach_corner(r, r.rng.randrange(4) if breach is None else breach)
     buckle(r)
-    beams(r)
+    if name != "reactor_hall":
+        beams(r)
+    # Bundled overhead service runs and suspended junction boxes.
+    for side in (-1, 1):
+        x = cx + side * (w // 2 - 5)
+        y = h - 6
+        r.pipe([(x, y - 2, 3), (x, y, 3), (x, y, d - 4), (x, y - 2, d - 4)])
+        for z in range(5, d - 4, 8):
+            r.fill(x, y + 1, z, x, h - 2, z, CHAIN)
+            r.put(x, y - 1, z, "ctcdungeons:rusty_gearbox")
+            r.fill(x, y - 1, z + 1, x - side * 2, y - 1, z + 1, st.band)
     return r
 
 
@@ -289,17 +299,80 @@ def bell(r, x, z, radius, low):
                     r.put(x + i, y, z + k, "minecraft:shroomlight")
 
 
-def core(r, x, z, rad, height):
-    """The reactor: a ring of tanks around a glowing column."""
-    for i in range(-rad, rad + 1):
-        for k in range(-rad, rad + 1):
-            dd = round(math.hypot(i, k))
-            for y in range(1, height + 1):
-                if dd == rad:
-                    r.put(x + i, y, z + k, TANK if y % 4 else STEEL)
-                elif dd == 0:
-                    r.put(x + i, y, z + k, "minecraft:ochre_froglight" if y % 2 else "ad_astra:glowing_steel_pillar")
-    r.fill(x - rad, height + 1, z - rad, x + rad, height + 1, z + rad, SHEET)
+def service_gallery(r, z, height):
+    """A suspended maintenance deck with a stair at the west end and a hanging winch."""
+    end = r.w - 6
+    for x in range(6, end + 1):
+        r.fill(x, height, z, x, height, z + 2, DECK)
+        r.fill(x, height + 1, z, x, height + 3, z + 2, AIR)
+        if x > 8:
+            r.put(x, height + 1, z + 2, BARS)
+        if x % 7 == 0:
+            r.fill(x, height + 1, z, x, r.h - 2, z, CHAIN)
+            r.put(x, height - 1, z + 2, r.style.band)
+    for x in (6, 7, 8):
+        r.fill(x, 1, z + 3, x, height + 3, z + height + 4, AIR)
+        r.stairs(x, z + 2 + height, "north", 0, height, "minecraft:polished_andesite_stairs")
+    mid = r.w // 2 + 4
+    r.fill(mid - 1, height - 1, z + 2, mid + 1, height, z + 3, FACTORY)
+    r.fill(mid, height - 3, z + 3, mid, height - 2, z + 3, CHAIN)
+    r.put(mid, height - 4, z + 3, "ctcdungeons:rusty_pump")
+
+
+def core(r, x, z):
+    """Open magnetic cage, stepped coils, overhead coolant feeds and a walkable annulus."""
+    for i in range(-10, 11):
+        for k in range(-10, 11):
+            d = math.hypot(i, k)
+            u, v = x + i, z + k
+            if d <= 5:
+                r.fill(u, 1, v, u, 1, v, STEEL)
+            if d < 1.5:
+                for y in range(2, 19):
+                    r.put(u, y, v, "ad_astra:glowing_steel_pillar" if y % 4 == 0
+                          else "minecraft:ochre_froglight")
+            for level, radius in ((2, 5), (4, 4), (10, 4), (14, 5), (17, 3)):
+                if radius - 1.2 <= d <= radius:
+                    r.put(u, level, v, MARKED if (i + k) % 4 == 0 else STEEL)
+                    r.put(u, level + 1, v, r.style.band if (i + k) % 3 else FACTORY)
+            if 7 <= d < 10:
+                r.put(u, 6, v, DECK if d < 9 else SHEET)
+                if d >= 9 and min(abs(i), abs(k)) > 1:
+                    r.put(u, 7, v, BARS)
+                if d < 8 and min(abs(i), abs(k)) == 0:
+                    lamp(r, u, 7, v)
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            u, v = x + 3 * sx, z + 3 * sz
+            for y in range(1, 19):
+                offset = 1 if 6 <= y <= 9 or 12 <= y <= 14 else 0
+                r.fill(u, y, v, u + sx * offset, y, v + sz * offset,
+                       TANK if offset else FACTORY)
+            r.pipe([(u + sx, 3, v), (u + sx, 16, v), (x + 12 * sx, 16, v),
+                    (x + 12 * sx, 16, z + 12 * sz), (x + 12 * sx, 2, z + 12 * sz)])
+            r.tank(x + 12 * sx - 1, z + 12 * sz - 1, 2, 3)
+            r.fill(x + sx * 6, 1, z + sz * 6, x + sx * 6, 5, z + sz * 6, PILLAR)
+            r.fill(x + sx * 6, 7, z + sz * 6, x + sx * 6, 18, z + sz * 6, CHAIN)
+    # Check a complete circuit on the deck, including both stair landings.
+    route = {(u, v) for u in range(x - 9, x + 10) for v in range(z - 9, z + 10)
+             if r.get(u, 6, v) in (DECK, SHEET) and r.free(u, 7, v) and r.free(u, 8, v)}
+    for side in (-1, 1):
+        queue = [(x - 9, z)]
+        seen = set()
+        while queue:
+            u, v = queue.pop()
+            if (u, v) in seen or (u, v) not in route or (v - z) * side < 0:
+                continue
+            seen.add((u, v))
+            queue.extend(((u - 1, v), (u + 1, v), (u, v - 1), (u, v + 1)))
+        assert (x + 9, z) in seen, "broken maintenance ring"
+    for i in (-1, 0, 1):
+        for sign, facing in ((1, "west"), (-1, "east")):
+            r.stairs(x + sign * 15, z + i, facing, 0, 6, "minecraft:polished_andesite_stairs")
+            for step in range(8):
+                y = min(6, step + 1)
+                u = x + sign * (15 - step)
+                assert all(r.free(u, y + dy, z + i) for dy in (1, 2))
 
 
 def plants(r, x0, z0, length):
@@ -329,6 +402,7 @@ def hold():
     # One container came loose and lies across the floor, tipped on its side
     container(r, 14, 8, False, "white", height=3, length=6)
     crate_stack(r, 26, 15, 3, 3, 3)
+    service_gallery(r, 6, 7)
     yield r
 
     r = ship_room("hold", "container_stacks", "combat", 40, 18, 42)
@@ -457,7 +531,9 @@ def crew():
     yield r
 
     r = ship_room("crew", "promenade", "combat", 44, 18, 36)
-    catwalk(r, 6, 38, 6, 8)
+    service_gallery(r, 5, 8)
+    r.fill(30, 8, 8, 32, 8, 27, DECK)
+    r.fill(30, 9, 8, 32, 11, 27, AIR)
     catwalk(r, 6, 38, 28, 8)
     for x in range(8, 38, 6):
         for z in (14, 22):
@@ -487,7 +563,7 @@ def crew():
 
 def engine():
     r = ship_room("engine", "reactor_hall", "combat", 42, 20, 42)
-    core(r, 21, 21, 4, 12)
+    core(r, 21, 21)
     for x, z in ((8, 8), (34, 8), (8, 34), (34, 34)):
         r.pillar(x, z, PILLAR, {"axis": "y"})
     yield r

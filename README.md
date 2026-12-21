@@ -124,9 +124,10 @@ The Meteor Crater (`ctcdungeons:meteor_crater`) is the chapter 3 side dungeon fo
 do not generate in the pack, so its boss is where the four inscriber presses come from.
 
 - **Surface.** A `ctcdungeons:crater` structure (no template; `world/CraterStructure.java`): a bowl of moon sand about
-  30 blocks across its radius with scorched rays and a raised rim, three survey beacons on the rim, and a half-buried
-  sky stone meteorite in the middle. A tunnel leads into a chamber inside it, where a 3 x 3 portal over a hidden gate
-  opens the dungeon (free, unlimited, 30 seconds between two starts). It spawns in `ad_astra:lunar_wastelands`
+  30 blocks across its radius with basalt ejecta fans and a raised rim, and a half-buried sky stone meteorite in the
+  middle, flanked by tilted slabs of crust. A lit path cut through the rim leads to an airlock and a tunnel into a
+  chamber inside the meteorite, where a 3 x 3 portal over a hidden gate opens the dungeon (free, unlimited, 30 seconds
+  between two starts). It spawns in `ad_astra:lunar_wastelands`
   (`#ctcdungeons:has_structure/meteor_crater`), one per 28 x 28 chunk cell at most (`separation` 10), where the
   ground is level enough. `/locate structure ctcdungeons:meteor_crater` finds one.
 - **Dungeon.** 14 rooms, 25 minutes, up to 3 players, mobs at x1.5 health and x1.25 damage. It runs in the
