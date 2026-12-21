@@ -1,0 +1,8 @@
+{
+  "type": "treasure",
+  "template": "ctcdungeons:room/hold/customs_cage",
+  "weight": 10,
+  "zones": [
+    "hold"
+  ]
+}

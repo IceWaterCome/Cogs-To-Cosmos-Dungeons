@@ -1,0 +1,8 @@
+{
+  "type": "start",
+  "template": "ctcdungeons:room/hold/breach_entry",
+  "weight": 10,
+  "zones": [
+    "hold"
+  ]
+}

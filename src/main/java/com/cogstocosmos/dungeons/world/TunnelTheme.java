@@ -17,7 +17,13 @@ import net.minecraft.world.level.block.state.BlockState;
 public enum TunnelTheme {
     STONE,
     /** The test complex zones: iron ribs and floor plates, walls in the zone's own brick and stripe. */
-    COOLING, ASSEMBLY, IGNITION;
+    COOLING, ASSEMBLY, IGNITION,
+    /** The Selene Nuclear Plant zones: concrete service ducts with hazard stripes, hotter towards the reactor. */
+    TURBINE, FUEL, REACTOR,
+    /** The crash site zones: ship corridors of iron plating between ribs, lit in the zone's colour. */
+    HOLD, CREW, ENGINE,
+    /** The meteor crater zones: rough moon rock, then certus geode, then sky stone veined with fluix. */
+    CRATER_FRACTURE, CRATER_GEODE, CRATER_CORE;
 
     /** Blocks between two ribs along the tunnel. */
     public static final int RIB_SPACING = 6;
@@ -63,6 +69,73 @@ public enum TunnelTheme {
                 yield block(this == COOLING ? "minecraft:tuff_bricks"
                         : this == ASSEMBLY ? "minecraft:bricks" : "minecraft:deepslate_bricks");
             }
+            case TURBINE, FUEL, REACTOR -> {
+                if (floor) {
+                    yield middle ? block(this == REACTOR ? "minecraft:polished_basalt" : "createdeco:industrial_iron_sheet_metal")
+                            : block("minecraft:gray_concrete");
+                }
+                if (rib && ceiling && middle) {
+                    yield block(this == TURBINE ? "minecraft:sea_lantern"
+                            : this == FUEL ? "minecraft:verdant_froglight" : "minecraft:ochre_froglight");
+                }
+                if (rib) {
+                    yield block("createdeco:industrial_iron_sheet_metal");
+                }
+                if (height == 1) {
+                    // Hazard stripe at knee height
+                    yield block(Math.floorMod(along, 2) == 0 ? "minecraft:yellow_concrete" : "minecraft:black_concrete");
+                }
+                if (ceiling) {
+                    yield block("minecraft:light_gray_concrete");
+                }
+                yield block(this == TURBINE ? "minecraft:white_concrete"
+                        : this == FUEL ? "minecraft:light_gray_concrete" : "minecraft:polished_blackstone_bricks");
+            }
+            case HOLD, CREW, ENGINE -> {
+                if (floor) {
+                    yield middle ? block("createdeco:industrial_iron_sheet_metal") : block("ad_astra:iron_plateblock");
+                }
+                if (rib && ceiling && middle) {
+                    yield block(this == HOLD ? "minecraft:ochre_froglight"
+                            : this == CREW ? "ad_astra:glowing_iron_pillar" : "minecraft:shroomlight");
+                }
+                if (rib) {
+                    yield block("ad_astra:iron_pillar");
+                }
+                if (ceiling) {
+                    yield block("ad_astra:iron_plateblock");
+                }
+                if (height == 1 && this == HOLD) {
+                    yield block(Math.floorMod(along, 2) == 0 ? "minecraft:yellow_concrete" : "minecraft:black_concrete");
+                }
+                if (height == 2) {
+                    yield block(this == HOLD ? "minecraft:yellow_concrete"
+                            : this == CREW ? "minecraft:light_blue_concrete" : "minecraft:red_concrete");
+                }
+                yield block(this == CREW ? "minecraft:light_gray_concrete"
+                        : this == ENGINE ? "ad_astra:steel_plating" : "ad_astra:iron_plating");
+            }
+            case CRATER_FRACTURE, CRATER_GEODE, CRATER_CORE -> crater(along, across, height, rib, middle, random);
+        };
+    }
+
+    /** A crater tunnel: a bored rock passage with a lit rib every few blocks. */
+    private BlockState crater(int along, int across, int height, boolean rib, boolean middle, RandomSource random) {
+        boolean floor = height == 0;
+        boolean ceiling = height == Slots.TUNNEL_HEIGHT - 1;
+        if (rib && ceiling && middle) {
+            return block(this == CRATER_FRACTURE ? "minecraft:ochre_froglight" : "ae2:quartz_vibrant_glass");
+        }
+        return switch (this) {
+            case CRATER_FRACTURE -> floor ? block(random.nextInt(3) == 0 ? "ad_astra:moon_cobblestone" : "ad_astra:moon_sand")
+                    : rib ? block("ad_astra:steel_pillar")
+                    : block(random.nextInt(4) == 0 ? "ad_astra:moon_cobblestone" : "ad_astra:moon_stone");
+            case CRATER_GEODE -> floor ? block(middle ? "ae2:smooth_quartz_block" : "minecraft:calcite")
+                    : rib ? block("ae2:quartz_pillar")
+                    : block(random.nextInt(5) == 0 ? "minecraft:calcite" : "minecraft:smooth_basalt");
+            default -> floor ? block(middle ? "ae2:fluix_block" : "ae2:smooth_sky_stone_block")
+                    : rib ? block("ae2:sky_stone_brick")
+                    : block(random.nextInt(4) == 0 ? "ae2:smooth_sky_stone_block" : "ae2:sky_stone_block");
         };
     }
 
@@ -75,7 +148,8 @@ public enum TunnelTheme {
     public BlockState door() {
         Block block = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(switch (this) {
             case STONE -> "minecraft:iron_bars";
-            case COOLING, ASSEMBLY, IGNITION -> "createdeco:industrial_iron_bars";
+            case CRATER_FRACTURE, CRATER_GEODE, CRATER_CORE -> "minecraft:iron_bars";
+            case COOLING, ASSEMBLY, IGNITION, TURBINE, FUEL, REACTOR, HOLD, CREW, ENGINE -> "createdeco:industrial_iron_bars";
         })).orElse(Blocks.AIR);
         return (block == Blocks.AIR ? Blocks.IRON_BARS : block).defaultBlockState();
     }

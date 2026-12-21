@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/fuel/rod_crane",
+  "weight": 10,
+  "zones": [
+    "fuel"
+  ]
+}

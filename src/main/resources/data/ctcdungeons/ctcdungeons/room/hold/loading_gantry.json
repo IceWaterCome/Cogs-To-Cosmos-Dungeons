@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/hold/loading_gantry",
+  "weight": 10,
+  "zones": [
+    "hold"
+  ]
+}

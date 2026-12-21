@@ -1,0 +1,8 @@
+{
+  "type": "start",
+  "template": "ctcdungeons:room/crater_fracture/impact_scar",
+  "weight": 10,
+  "zones": [
+    "crater_fracture"
+  ]
+}

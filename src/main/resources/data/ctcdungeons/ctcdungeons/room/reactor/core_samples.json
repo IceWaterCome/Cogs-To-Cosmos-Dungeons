@@ -1,0 +1,8 @@
+{
+  "type": "treasure",
+  "template": "ctcdungeons:room/reactor/core_samples",
+  "weight": 10,
+  "zones": [
+    "reactor"
+  ]
+}

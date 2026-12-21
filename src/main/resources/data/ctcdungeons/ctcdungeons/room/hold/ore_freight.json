@@ -1,0 +1,8 @@
+{
+  "type": "ore",
+  "template": "ctcdungeons:room/hold/ore_freight",
+  "weight": 10,
+  "zones": [
+    "hold"
+  ]
+}

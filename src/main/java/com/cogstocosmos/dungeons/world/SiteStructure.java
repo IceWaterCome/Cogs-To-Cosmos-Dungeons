@@ -52,13 +52,19 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * @param template  the structure template
  * @param ground    template y of the ground layer (the layer that sits at terrain height)
  * @param maxSpread largest difference in ground height across the footprint; steeper places get no site
+ * @param cover     top block of banked-up ground (sand, red sand and gravel are kept where they already are)
+ * @param fill      block under the cover and the first blocks filled in under the template
+ * @param deep      block filled in deeper under the template
  */
 public class SiteStructure extends Structure {
     public static final MapCodec<SiteStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             settingsCodec(i),
             ResourceLocation.CODEC.fieldOf("template").forGetter(s -> s.template),
             Codec.intRange(0, 64).optionalFieldOf("ground", 0).forGetter(s -> s.ground),
-            Codec.intRange(1, 128).optionalFieldOf("max_spread", 16).forGetter(s -> s.maxSpread)
+            Codec.intRange(1, 128).optionalFieldOf("max_spread", 16).forGetter(s -> s.maxSpread),
+            BlockState.CODEC.optionalFieldOf("cover", Blocks.GRASS_BLOCK.defaultBlockState()).forGetter(s -> s.cover),
+            BlockState.CODEC.optionalFieldOf("fill", Blocks.DIRT.defaultBlockState()).forGetter(s -> s.fill),
+            BlockState.CODEC.optionalFieldOf("deep", Blocks.STONE.defaultBlockState()).forGetter(s -> s.deep)
     ).apply(i, SiteStructure::new));
 
     private static final DeferredRegister<StructureType<?>> TYPES =
@@ -94,12 +100,19 @@ public class SiteStructure extends Structure {
     private final ResourceLocation template;
     private final int ground;
     private final int maxSpread;
+    private final BlockState cover;
+    private final BlockState fill;
+    private final BlockState deep;
 
-    public SiteStructure(StructureSettings settings, ResourceLocation template, int ground, int maxSpread) {
+    public SiteStructure(StructureSettings settings, ResourceLocation template, int ground, int maxSpread,
+                         BlockState cover, BlockState fill, BlockState deep) {
         super(settings);
         this.template = template;
         this.ground = ground;
         this.maxSpread = maxSpread;
+        this.cover = cover;
+        this.fill = fill;
+        this.deep = deep;
     }
 
     public static void register(IEventBus modBus) {
@@ -248,19 +261,19 @@ public class SiteStructure extends Structure {
             if (!state.isAir() && state.getFluidState().isEmpty() && !state.canBeReplaced()) {
                 return;
             }
-            level.setBlock(pos, depth < 3 ? Blocks.DIRT.defaultBlockState() : Blocks.STONE.defaultBlockState(), 2);
+            level.setBlock(pos, depth < 3 ? fill : deep, 2);
         }
     }
 
     /** Lowers the column to {@code target} where a hill stands above the site, so it slopes down to the edge. */
-    private static void cut(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int target) {
+    private void cut(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int target) {
         int top = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
         if (top <= target || top - target > MAX_FILL) {
             return;
         }
         pos.set(x, target, z);
         BlockState below = level.getBlockState(pos);
-        BlockState surface = Blocks.GRASS_BLOCK.defaultBlockState();
+        BlockState surface = cover;
         for (int y = top; y > target; y--) {
             pos.set(x, y, z);
             BlockState here = level.getBlockState(pos);
@@ -275,13 +288,14 @@ public class SiteStructure extends Structure {
             }
         }
         pos.set(x, target, z);
-        if (below.is(Blocks.DIRT) || below.is(Blocks.STONE) || below.is(Blocks.SAND) || below.is(Blocks.RED_SAND)) {
+        if (below.is(fill.getBlock()) || below.is(deep.getBlock()) || below.is(Blocks.DIRT) || below.is(Blocks.STONE)
+                || below.is(Blocks.SAND) || below.is(Blocks.RED_SAND)) {
             level.setBlock(pos, surface, 2);
         }
     }
 
     /** Raises the column to {@code target} with the material already on top (grass over dirt, sand, ...). */
-    private static void bank(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int target) {
+    private void bank(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int target) {
         int top = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1;
         if (top >= target || target - top > MAX_FILL) {
             return;
@@ -292,11 +306,11 @@ public class SiteStructure extends Structure {
         }
         pos.set(x, top, z);
         BlockState surface = level.getBlockState(pos);
-        BlockState cover = surface.is(Blocks.SAND) || surface.is(Blocks.RED_SAND) || surface.is(Blocks.GRAVEL)
-                ? surface : Blocks.GRASS_BLOCK.defaultBlockState();
-        BlockState fill = cover.is(Blocks.GRASS_BLOCK) ? Blocks.DIRT.defaultBlockState() : cover;
-        if (surface.is(Blocks.GRASS_BLOCK)) {
-            level.setBlock(pos, Blocks.DIRT.defaultBlockState(), 2);
+        boolean kept = surface.is(Blocks.SAND) || surface.is(Blocks.RED_SAND) || surface.is(Blocks.GRAVEL);
+        BlockState onTop = kept ? surface : cover;
+        BlockState under = kept ? surface : fill;
+        if (surface.is(cover.getBlock()) && !kept) {
+            level.setBlock(pos, fill, 2);
         }
         for (int y = top + 1; y <= target; y++) {
             pos.set(x, y, z);
@@ -304,7 +318,7 @@ public class SiteStructure extends Structure {
             if (!here.isAir() && !here.canBeReplaced() && here.getFluidState().isEmpty()) {
                 return;  // a tree trunk, a rock: leave it
             }
-            level.setBlock(pos, y == target ? cover : fill, 2);
+            level.setBlock(pos, y == target ? onTop : under, 2);
         }
     }
 

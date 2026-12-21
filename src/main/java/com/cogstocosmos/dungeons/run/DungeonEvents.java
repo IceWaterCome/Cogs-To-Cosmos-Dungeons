@@ -15,6 +15,9 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RespawnAnchorBlock;
+import net.minecraft.world.level.block.SpawnerBlock;
+import net.minecraft.world.level.block.TrialSpawnerBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityMobGriefingEvent;
@@ -57,6 +60,7 @@ public final class DungeonEvents {
         bus.addListener(DungeonEvents::onExplosion);
         bus.addListener(DungeonEvents::onEntityJoin);
         bus.addListener(DungeonEvents::onBreak);
+        bus.addListener(DungeonEvents::onPlace);
     }
 
     /** Ad Astra's wandering trader of the Moon; it would come to dungeon planets too. */
@@ -175,11 +179,26 @@ public final class DungeonEvents {
     }
 
     private static void onBreak(BlockEvent.BreakEvent event) {
-        // Closed doors and locked vaults cannot be broken open
+        // Closed doors and locked vaults cannot be broken open. Nor can spawners: with Silk Touch (Apothic Spawners)
+        // a player would carry one home, and the blaze spawner is meant to be a boss reward only
         if (event.getLevel() instanceof ServerLevel level && DungeonManager.isDungeon(level)
-                && !event.getPlayer().isCreative() && DungeonManager.get(level.getServer()).isGuarded(level, event.getPos())) {
+                && !event.getPlayer().isCreative() && (isSpawner(event.getState())
+                || DungeonManager.get(level.getServer()).isGuarded(level, event.getPos()))) {
             event.setCanceled(true);
         }
+    }
+
+    private static void onPlace(BlockEvent.EntityPlaceEvent event) {
+        // A spawner set down in a run could never be taken back out (see onBreak), and the run's area is wiped later
+        if (event.getLevel() instanceof ServerLevel level && DungeonManager.isDungeon(level)
+                && isSpawner(event.getPlacedBlock())
+                && !(event.getEntity() instanceof ServerPlayer player && player.isCreative())) {
+            event.setCanceled(true);
+        }
+    }
+
+    private static boolean isSpawner(BlockState state) {
+        return state.getBlock() instanceof SpawnerBlock || state.getBlock() instanceof TrialSpawnerBlock;
     }
 
     private static void onChorusFruit(EntityTeleportEvent.ChorusFruit event) {

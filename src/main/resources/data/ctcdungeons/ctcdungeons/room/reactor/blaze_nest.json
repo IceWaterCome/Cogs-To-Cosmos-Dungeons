@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/reactor/blaze_nest",
+  "weight": 10,
+  "zones": [
+    "reactor"
+  ]
+}

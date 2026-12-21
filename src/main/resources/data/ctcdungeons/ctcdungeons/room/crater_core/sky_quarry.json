@@ -1,0 +1,8 @@
+{
+  "type": "ore",
+  "template": "ctcdungeons:room/crater_core/sky_quarry",
+  "weight": 10,
+  "zones": [
+    "crater_core"
+  ]
+}

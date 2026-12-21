@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/reactor/steam_generators",
+  "weight": 10,
+  "zones": [
+    "reactor"
+  ]
+}

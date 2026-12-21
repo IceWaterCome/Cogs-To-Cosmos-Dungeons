@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/crater_geode/hollow_geodes",
+  "weight": 10,
+  "zones": [
+    "crater_geode"
+  ]
+}

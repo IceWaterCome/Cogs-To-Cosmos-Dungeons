@@ -1,0 +1,8 @@
+{
+  "type": "treasure",
+  "template": "ctcdungeons:room/fuel/isotope_vault",
+  "weight": 10,
+  "zones": [
+    "fuel"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "type": "ctcdungeons:crater",
+  "biomes": "#ctcdungeons:has_structure/meteor_crater",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "dungeon": "ctcdungeons:meteor_crater",
+  "radius": 30
+}

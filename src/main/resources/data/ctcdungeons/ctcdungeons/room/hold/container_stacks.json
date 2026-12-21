@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/hold/container_stacks",
+  "weight": 10,
+  "zones": [
+    "hold"
+  ]
+}

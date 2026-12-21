@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/crew/med_bay",
+  "weight": 10,
+  "zones": [
+    "crew"
+  ]
+}

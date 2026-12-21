@@ -106,7 +106,9 @@ It spawns in open grassland: plains, sunflower plains, meadows and savannas
 sampled over the whole footprint and the site goes a little below the middle of it; places that are too steep
 (`max_spread`), touch water within 6 blocks, or where the footprint reaches outside those biomes
 get no site; the ground is filled in under the template where it falls away, and the
-terrain within 10 blocks is banked up or cut back into a slope to meet the site's edge.
+terrain within 10 blocks is banked up or cut back into a slope to meet the site's edge. The blocks used for that are
+the site's `cover` (top of banked ground, default grass), `fill` (under it, default dirt) and `deep` (default stone);
+sand, red sand and gravel already on top are kept.
 `/locate structure ctcdungeons:lost_launch_site` finds one; a quest can point
 there. The template is generated: `python tools/make_meridian.py` writes
 `data/ctcdungeons/structure/launch_site/meridian.nbt`. In a flat test area run
@@ -115,6 +117,99 @@ Meridian replaced the first launch site; `tools/make_launch_site.py` only holds 
 
 Nothing in it is worth mining for machines: the structure is Create Deco sheet metal, supports, windows and ladders
 (they load as air without Create Deco), and every machine part is a rusty decoration block (below). The rails are vanilla.
+
+### Meteor Crater (Moon)
+
+The Meteor Crater (`ctcdungeons:meteor_crater`) is the chapter 3 side dungeon for Applied Energistics 2. AE2 meteorites
+do not generate in the pack, so its boss is where the four inscriber presses come from.
+
+- **Surface.** A `ctcdungeons:crater` structure (no template; `world/CraterStructure.java`): a bowl of moon sand about
+  30 blocks across its radius with scorched rays and a raised rim, three survey beacons on the rim, and a half-buried
+  sky stone meteorite in the middle. A tunnel leads into a chamber inside it, where a 3 x 3 portal over a hidden gate
+  opens the dungeon (free, unlimited, 30 seconds between two starts). It spawns in `ad_astra:lunar_wastelands`
+  (`#ctcdungeons:has_structure/meteor_crater`), one per 28 x 28 chunk cell at most (`separation` 10), where the
+  ground is level enough. `/locate structure ctcdungeons:meteor_crater` finds one.
+- **Dungeon.** 14 rooms, 25 minutes, up to 3 players, mobs at x1.5 health and x1.25 damage. It runs in the
+  `ctcdungeons:moon` dimension it shares with the other Moon dungeons: low gravity, no air, so players need space suits.
+  Three zones: Impact Fracture (moon rock, a wrecked survey camp), Certus Geodes (basalt and calcite around certus
+  quartz) and Sky Stone Core (sky stone veined with fluix). Corrupted lunarians and star crawlers from Ad Astra, with
+  husks and skeletons. The rooms are made by `python tools/rooms_crater.py`; the tier, loot and worldgen files by
+  `python tools/make_crater_data.py`.
+- **Certus quartz.** The ore rooms are the pack's certus source: certus quartz blocks and damaged, chipped and flawed
+  budding quartz (more and better towards the core), sky stone and fluix blocks in the core. Chests carry certus,
+  charged certus, fluix, silicon and sky dust; locked treasure chests sometimes hold budding quartz.
+- **Boss: Certus Colossus** (`ctcdungeons:certus_colossus`, 480 health). A fist smash in front of it; a refraction
+  beam that traces its line for 1.5 seconds and then sweeps 50 degrees (jump over it); crystal eruptions under every
+  player, ringed with sparks 1.3 seconds before they burst. At half health, once, it raises four 3-block certus
+  pylons 9 blocks around it and takes no harm, healing slowly, until every block of every pylon is broken; then it
+  staggers for 4 seconds and takes 50% more damage. After the shield it attacks more often. The skin is baked by
+  `python tools/make_colossus_texture.py`.
+- **Rewards.** Every member gets the four presses (`briefing.rewards`) and the advancement
+  `ctcdungeons:dungeons/meteor_crater`. The boss also drops certus, charged certus, fluix, sky stone, diamonds, a
+  flawed budding quartz, enchanted books and a Silent Gear piece.
+- The Mysterious Cube is never placed: breaking one drops all four presses.
+
+### Selene Nuclear Plant (Moon)
+
+The Selene Nuclear Plant (`ctcdungeons:nuclear_plant`) is the chapter 3 main-line dungeon for the heat chain. The pack
+has no Nether, so its reward is the only blaze source: a blaze spawner for blaze burners, heated mixing and brass.
+
+- **Surface.** A `ctcdungeons:nuclear_plant` site (template `nuclear_plant/selene`, made by
+  `python tools/make_nuclear_plant.py`): a cracked containment dome between two cooling towers (one collapsed), a
+  turbine hall, an office block, a broken fence and a road to the dome door. A 3 x 3 portal on the dome floor, over a
+  hidden gate, opens the dungeon (free, unlimited, 30 seconds between two starts). It spawns in
+  `ad_astra:lunar_wastelands` (`#ctcdungeons:has_structure/nuclear_plant`), one per 28 x 28 chunk cell at most
+  (`separation` 10). The terrain is banked with moon sand and stone (the site's `cover`, `fill` and `deep`).
+  `/locate structure ctcdungeons:nuclear_plant` finds one. The site holds no spawners.
+- **Dungeon.** 14 rooms, 25 minutes, up to 4 players, mobs at x1.5 health and x1.25 damage, in the shared
+  `ctcdungeons:moon` dimension (low gravity, no air, -173 °C: space suits needed). Three zones: Turbine Hall (zombies,
+  husks, skeletons), Fuel Handling (adds magma cubes and the first blazes) and Reactor Core (mostly blazes). The rooms
+  are made by `python tools/rooms_reactor.py`, the loot tables by `python tools/make_nuclear_plant_loot.py`.
+- **Boss: Meltdown Core** (`ctcdungeons:meltdown_core`, 420 health, scale 2.5). A giant blaze that hovers over its
+  target and fires fireball volleys; every 10 seconds or so it charges a heat wave (a ring of flame closes in for 1.5
+  seconds) that burns and throws back everyone within 7 blocks. Below two thirds and below one third of its health it
+  goes into meltdown: shielded for 7 seconds, it spins a spiral of fireballs, then sinks to the floor to vent for 5.5
+  seconds and takes 75% more damage. Each meltdown makes it attack faster. At half health it calls 4 mobs of its zone.
+  Skin: `python tools/make_meltdown_texture.py`.
+- **Rewards.** Every member gets a blaze spawner on every clear (`briefing.rewards`, a `minecraft:spawner` with
+  blaze `block_entity_data`) and the advancement `ctcdungeons:dungeons/nuclear_plant`. The boss also drops diamonds,
+  desh, ostrum, blaze rods, enchanted books and a Silent Gear piece.
+- **No spawner duplication.** With Apothic Spawners, Silk Touch I picks up a spawner. In every dungeon dimension
+  spawners cannot be broken or placed by players outside creative, so nothing found or set down in a run leaves it.
+  The reward spawner can still be moved with Silk Touch in the normal world.
+
+### Moon Crash Site (Moon)
+
+The Moon Crash Site (`ctcdungeons:crash_site`, the Wreck of the Halcyon Drift) is the chapter 3 main-line dungeon for
+the ship: its reward is the ship blueprint that the ctcships shipyard needs (and keeps) to build a ship.
+
+- **Surface.** A `ctcdungeons:moon_crash_site` site (template `crash_site/halcyon`, 128 x 40 x 64, made by
+  `python tools/make_crash_site.py`): a freighter that ploughed a trench across the regolith, threw a wing into it and
+  broke in two against a crater rim, engines at the west end, nose buried at the east. A 3 x 3 portal on the ground in
+  the break between the two halves, over a hidden gate, opens the dungeon (free, unlimited, 30 seconds between two
+  starts). Salvage barrels lie in the open hull ends and among spilled containers. It spawns in
+  `ad_astra:lunar_wastelands` (`#ctcdungeons:has_structure/moon_crash_site`), one per 20 x 20 chunk cell at most
+  (`separation` 8); the terrain is banked with moon sand and stone. `/locate structure ctcdungeons:moon_crash_site`
+  finds one.
+- **Dungeon.** 14 rooms, 25 minutes, up to 4 players, mobs at x1.5 health and x1.5 damage, in the shared
+  `ctcdungeons:moon` dimension (low gravity, no air, -173 °C: space suits needed; a space suit holds 10 minutes of
+  oxygen, a netherite one 20, and nothing in the run refills it). Three zones: Cargo Holds (zombies, husks, skeletons,
+  star crawlers), Crew Decks (adds corrupted lunarians) and Drive Section (mostly skeletons, corrupted lunarians and
+  star crawlers, a few blazes). Every room is a deck of the ship with a breach where Moon rock pushed through the hull,
+  buckled floor plates and fallen beams. The rooms are made by `python tools/rooms_wreck.py`, the loot tables by
+  `python tools/make_crash_site_loot.py`; chests carry brass-age Create parts, Ad Astra steel and desh, food and
+  Silent Gear tools.
+- **Boss: Wreck Warden** (`ctcdungeons:wreck_warden`, 420 health, armour 10). The freighter's security mech, waiting
+  on the bridge. A claw swipe in front of it; an arm cannon whose red aiming line follows its target, turns yellow when
+  it locks and fires half a second later along the locked line (walls and the bridge's pillars stop it); a leap in an
+  arc to where its target stood, the landing spot ringed while it flies, with a shockwave around it on landing. Below
+  half health it overheats: it attacks more often, and after every cannon shot it has to vent for 3 seconds, standing
+  still and taking 75% more damage. At half health it calls 4 mobs of its zone. Its knockback is small on purpose: in
+  Moon gravity a thrown player flies a long way. Skin: `python tools/make_warden_texture.py`.
+- **Rewards.** Every member gets a Kestrel blueprint (`ctcships:ship_blueprint`, `briefing.rewards`) on every clear
+  and the advancement `ctcdungeons:dungeons/crash_site`. Without ctcships the item does not exist and no blueprint is
+  shown or given. The boss also drops diamonds, desh, steel, precision mechanisms, enchanted books and a Silent Gear
+  piece.
 
 ### Dungeon teleporter
 
@@ -169,7 +264,7 @@ Balance and content are datapack files, so a pack can change them with a datapac
 
 | Path | Content |
 | --- | --- |
-| `data/<ns>/ctcdungeons/tier/*.json` | One file per dungeon; the file id names it (`ctcdungeons:dungeon`). `tier` is its difficulty number (rooms with a higher `min_tier` stay out), plus `name` (text or `{"translate": ...}`), `advancement`, and: room count, time limit, mob pool and multipliers, boss pool (optional `scale`), ore pool, loot tables, room mix, `dimension` (default `ctcdungeons:dungeon`), `arena` for an arena tier (see below), and `briefing` for the entry screen: `description` (text), `objectives` (extra lines) and `rewards` (`[{"id": ..., "count": ...}]`: shown on the entry screen and given to every player in the run when the boss dies, on top of what the loot tables drop). Room dungeons also take `max_players`, `party_scaling`, `zones` and `elite` (see below); a boss may have a `name` and `minions` |
+| `data/<ns>/ctcdungeons/tier/*.json` | One file per dungeon; the file id names it (`ctcdungeons:dungeon`). `tier` is its difficulty number (rooms with a higher `min_tier` stay out), plus `name` (text or `{"translate": ...}`), `advancement`, and: room count, time limit, mob pool and multipliers, boss pool (optional `scale`), ore pool, loot tables, room mix, `dimension` (default `ctcdungeons:dungeon`), `arena` for an arena tier (see below), and `briefing` for the entry screen: `description` (text), `objectives` (extra lines) and `rewards` (`[{"id": ..., "count": ..., "components": {...}}]`, components optional, as in `/give`: shown on the entry screen and given to every player in the run when the boss dies, on top of what the loot tables drop). Room dungeons also take `max_players`, `party_scaling`, `zones` and `elite` (see below); a boss may have a `name` and `minions` |
 | `data/<ns>/ctcdungeons/room/**/*.json` | The room pool: `type` (`start`, `combat`, `ore`, `treasure`, `boss`), `template`, `weight`, `min_tier`, `zones` (names of the zones the room may appear in; none for any) |
 | `data/<ns>/structure/room/**/*.nbt` | Room templates |
 | `data/<ns>/loot_table/chests/*.json`, `loot_table/boss/*.json`, `loot_table/entities/dungeon_elite.json` | Loot. `chests/silent_gear_tools.json` (written by `tools/make_silent_gear_loot.py`) gives one ready-made Silent Gear tool: sword, pickaxe, shovel, hammer, mattock or axe, wooden rod, head from wood up to diamond. It loads only with Silent Gear installed; `chests/test_complex.json` lists it as one more entry of its pool (weight 10, a tool in about one chest in four). `boss/silent_gear.json` gives one piece of Silent Gear gear (a third each tools, armour, weapons, better materials on average; half of it enchanted), and `boss/test_complex.json` drops one such piece in every share. The tables add no affixes: with Apotheosis installed, its own `affix_conversion` loot modifier gives any affixable loot item a 35% chance of them, Silent Gear included |

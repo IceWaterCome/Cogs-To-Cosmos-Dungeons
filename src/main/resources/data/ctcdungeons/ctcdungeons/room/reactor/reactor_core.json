@@ -1,0 +1,8 @@
+{
+  "type": "boss",
+  "template": "ctcdungeons:room/reactor/reactor_core",
+  "weight": 10,
+  "zones": [
+    "reactor"
+  ]
+}

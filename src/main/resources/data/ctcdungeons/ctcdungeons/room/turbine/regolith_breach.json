@@ -1,0 +1,8 @@
+{
+  "type": "ore",
+  "template": "ctcdungeons:room/turbine/regolith_breach",
+  "weight": 10,
+  "zones": [
+    "turbine"
+  ]
+}

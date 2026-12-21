@@ -1,0 +1,8 @@
+{
+  "type": "treasure",
+  "template": "ctcdungeons:room/hold/bonded_store",
+  "weight": 10,
+  "zones": [
+    "hold"
+  ]
+}

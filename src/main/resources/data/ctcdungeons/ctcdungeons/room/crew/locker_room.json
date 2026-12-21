@@ -1,0 +1,8 @@
+{
+  "type": "ore",
+  "template": "ctcdungeons:room/crew/locker_room",
+  "weight": 10,
+  "zones": [
+    "crew"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/hold/cargo_bay",
+  "weight": 10,
+  "zones": [
+    "hold"
+  ]
+}

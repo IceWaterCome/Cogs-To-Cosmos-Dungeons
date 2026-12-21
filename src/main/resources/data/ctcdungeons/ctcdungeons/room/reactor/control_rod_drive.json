@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/reactor/control_rod_drive",
+  "weight": 10,
+  "zones": [
+    "reactor"
+  ]
+}

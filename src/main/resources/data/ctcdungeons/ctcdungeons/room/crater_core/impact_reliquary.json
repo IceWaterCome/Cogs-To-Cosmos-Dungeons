@@ -1,0 +1,8 @@
+{
+  "type": "treasure",
+  "template": "ctcdungeons:room/crater_core/impact_reliquary",
+  "weight": 10,
+  "zones": [
+    "crater_core"
+  ]
+}

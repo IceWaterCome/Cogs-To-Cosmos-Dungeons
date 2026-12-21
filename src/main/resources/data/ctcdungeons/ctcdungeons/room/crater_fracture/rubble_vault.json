@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/crater_fracture/rubble_vault",
+  "weight": 10,
+  "zones": [
+    "crater_fracture"
+  ]
+}

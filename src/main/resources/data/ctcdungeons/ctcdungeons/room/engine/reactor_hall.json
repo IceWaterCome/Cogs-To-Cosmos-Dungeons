@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/engine/reactor_hall",
+  "weight": 10,
+  "zones": [
+    "engine"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/turbine/turbine_hall",
+  "weight": 10,
+  "zones": [
+    "turbine"
+  ]
+}

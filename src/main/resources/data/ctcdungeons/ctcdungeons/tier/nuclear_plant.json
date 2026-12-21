@@ -1,0 +1,229 @@
+{
+  "tier": 2,
+  "rooms": 14,
+  "time_seconds": 1500,
+  "mobs_per_room": 10,
+  "health_multiplier": 1.5,
+  "damage_multiplier": 1.25,
+  "name": {
+    "translate": "dungeon.ctcdungeons.nuclear_plant"
+  },
+  "dimension": "ctcdungeons:moon",
+  "max_players": 4,
+  "party_scaling": {
+    "health": 0.5,
+    "damage": 0.15,
+    "boss_health": 0.75,
+    "boss_damage": 0.15
+  },
+  "elite": {
+    "health_multiplier": 3.0,
+    "damage_multiplier": 1.5,
+    "scale": 1.25,
+    "loot": "ctcdungeons:entities/dungeon_elite"
+  },
+  "zones": [
+    {
+      "name": "turbine",
+      "label": {
+        "translate": "dungeon.ctcdungeons.zone.turbine"
+      },
+      "tunnel": "turbine",
+      "mobs_per_room": 9,
+      "mobs": [
+        {
+          "id": "minecraft:zombie",
+          "weight": 3
+        },
+        {
+          "id": "minecraft:husk",
+          "weight": 2
+        },
+        {
+          "id": "minecraft:skeleton",
+          "weight": 2
+        }
+      ],
+      "ores": [
+        {
+          "id": "ad_astra:moon_iron_ore",
+          "weight": 10
+        },
+        {
+          "id": "ad_astra:moon_desh_ore",
+          "weight": 6
+        },
+        {
+          "id": "ad_astra:moon_cheese_ore",
+          "weight": 6
+        },
+        {
+          "id": "ad_astra:moon_ice_shard_ore",
+          "weight": 4
+        },
+        {
+          "id": "minecraft:redstone_ore",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "name": "fuel",
+      "label": {
+        "translate": "dungeon.ctcdungeons.zone.fuel"
+      },
+      "tunnel": "fuel",
+      "mobs_per_room": 11,
+      "mobs": [
+        {
+          "id": "minecraft:husk",
+          "weight": 3
+        },
+        {
+          "id": "minecraft:skeleton",
+          "weight": 3
+        },
+        {
+          "id": "minecraft:magma_cube",
+          "weight": 2
+        },
+        {
+          "id": "minecraft:blaze",
+          "weight": 1
+        }
+      ],
+      "ores": [
+        {
+          "id": "ad_astra:moon_desh_ore",
+          "weight": 10
+        },
+        {
+          "id": "ad_astra:moon_iron_ore",
+          "weight": 6
+        },
+        {
+          "id": "minecraft:redstone_ore",
+          "weight": 6
+        },
+        {
+          "id": "minecraft:gold_ore",
+          "weight": 5
+        },
+        {
+          "id": "ad_astra:deepslate_ostrum_ore",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "name": "reactor",
+      "label": {
+        "translate": "dungeon.ctcdungeons.zone.reactor"
+      },
+      "tunnel": "reactor",
+      "mobs_per_room": 12,
+      "mobs": [
+        {
+          "id": "minecraft:blaze",
+          "weight": 4
+        },
+        {
+          "id": "minecraft:magma_cube",
+          "weight": 2
+        },
+        {
+          "id": "minecraft:skeleton",
+          "weight": 1
+        },
+        {
+          "id": "minecraft:husk",
+          "weight": 1
+        }
+      ],
+      "ores": [
+        {
+          "id": "ad_astra:moon_desh_ore",
+          "weight": 8
+        },
+        {
+          "id": "minecraft:diamond_ore",
+          "weight": 5
+        },
+        {
+          "id": "ad_astra:deepslate_ostrum_ore",
+          "weight": 4
+        },
+        {
+          "id": "minecraft:gold_ore",
+          "weight": 4
+        },
+        {
+          "id": "ad_astra:deepslate_calorite_ore",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "mobs": [
+    {
+      "id": "minecraft:husk",
+      "weight": 1
+    }
+  ],
+  "bosses": [
+    {
+      "entity": "ctcdungeons:meltdown_core",
+      "health": 420,
+      "damage_multiplier": 1.0,
+      "weight": 1,
+      "minions": 4,
+      "name": {
+        "translate": "entity.ctcdungeons.meltdown_core"
+      },
+      "scale": 2.5
+    }
+  ],
+  "ores": [
+    {
+      "id": "ad_astra:moon_iron_ore",
+      "weight": 10
+    }
+  ],
+  "common_loot": "ctcdungeons:chests/nuclear_plant",
+  "treasure_loot": "ctcdungeons:chests/nuclear_plant_treasure",
+  "boss_loot": "ctcdungeons:boss/nuclear_plant",
+  "combat_weight": 6,
+  "ore_weight": 2,
+  "treasure_weight": 2,
+  "advancement": "ctcdungeons:dungeons/nuclear_plant",
+  "briefing": {
+    "description": {
+      "translate": "dungeon.ctcdungeons.nuclear_plant.description"
+    },
+    "objectives": [
+      {
+        "translate": "screen.ctcdungeons.objective.loot"
+      },
+      {
+        "translate": "screen.ctcdungeons.objective.suit"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "minecraft:spawner",
+        "count": 1,
+        "components": {
+          "minecraft:block_entity_data": {
+            "id": "minecraft:mob_spawner",
+            "SpawnData": {
+              "entity": {
+                "id": "minecraft:blaze"
+              }
+            }
+          },
+          "minecraft:item_name": "{\"translate\":\"item.ctcdungeons.blaze_spawner\"}"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/crew/bunk_deck",
+  "weight": 10,
+  "zones": [
+    "crew"
+  ]
+}

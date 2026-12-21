@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/crew/promenade",
+  "weight": 10,
+  "zones": [
+    "crew"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/turbine/control_room",
+  "weight": 10,
+  "zones": [
+    "turbine"
+  ]
+}

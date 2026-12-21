@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/hold/torn_hull",
+  "weight": 10,
+  "zones": [
+    "hold"
+  ]
+}

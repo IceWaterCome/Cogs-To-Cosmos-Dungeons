@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/crater_fracture/survey_ruin",
+  "weight": 10,
+  "zones": [
+    "crater_fracture"
+  ]
+}

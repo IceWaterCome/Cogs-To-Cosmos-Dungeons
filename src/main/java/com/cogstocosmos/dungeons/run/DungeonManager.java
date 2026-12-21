@@ -1055,11 +1055,10 @@ public final class DungeonManager extends SavedData {
         boolean anyGiven = false;
         boolean anyDropped = false;
         for (BriefingDef.Reward reward : briefing.rewards()) {
-            Item item = BuiltInRegistries.ITEM.getOptional(reward.id()).orElse(null);
-            if (item == null) {
+            ItemStack stack = reward.stack();
+            if (stack.isEmpty()) {
                 continue; // from a mod that is not installed: the entry screen did not show it either
             }
-            ItemStack stack = new ItemStack(item, reward.count());
             Component name = stack.getHoverName();
             player.getInventory().add(stack); // takes what fits and leaves the rest in the stack
             int left = stack.getCount();

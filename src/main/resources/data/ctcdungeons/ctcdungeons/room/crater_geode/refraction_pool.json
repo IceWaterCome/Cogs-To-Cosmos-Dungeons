@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/crater_geode/refraction_pool",
+  "weight": 10,
+  "zones": [
+    "crater_geode"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "tier": 3,
+  "rooms": 14,
+  "time_seconds": 1500,
+  "mobs_per_room": 10,
+  "health_multiplier": 1.5,
+  "damage_multiplier": 1.25,
+  "name": {
+    "translate": "dungeon.ctcdungeons.meteor_crater"
+  },
+  "dimension": "ctcdungeons:moon",
+  "max_players": 3,
+  "party_scaling": {
+    "health": 0.5,
+    "damage": 0.15,
+    "boss_health": 0.75,
+    "boss_damage": 0.15
+  },
+  "elite": {
+    "health_multiplier": 3.0,
+    "damage_multiplier": 1.5,
+    "scale": 1.25,
+    "loot": "ctcdungeons:entities/dungeon_elite"
+  },
+  "zones": [
+    {
+      "name": "crater_fracture",
+      "label": {
+        "translate": "dungeon.ctcdungeons.zone.crater_fracture"
+      },
+      "tunnel": "crater_fracture",
+      "mobs_per_room": 8,
+      "mobs": [
+        {
+          "id": "ad_astra:corrupted_lunarian",
+          "weight": 3
+        },
+        {
+          "id": "ad_astra:star_crawler",
+          "weight": 2
+        },
+        {
+          "id": "minecraft:husk",
+          "weight": 2
+        }
+      ],
+      "ores": [
+        {
+          "id": "ad_astra:moon_iron_ore",
+          "weight": 10
+        },
+        {
+          "id": "ad_astra:moon_desh_ore",
+          "weight": 6
+        },
+        {
+          "id": "ad_astra:moon_ice_shard_ore",
+          "weight": 3
+        },
+        {
+          "id": "ae2:quartz_block",
+          "weight": 4
+        },
+        {
+          "id": "ae2:damaged_budding_quartz",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "name": "crater_geode",
+      "label": {
+        "translate": "dungeon.ctcdungeons.zone.crater_geode"
+      },
+      "tunnel": "crater_geode",
+      "mobs_per_room": 10,
+      "mobs": [
+        {
+          "id": "ad_astra:star_crawler",
+          "weight": 3
+        },
+        {
+          "id": "ad_astra:corrupted_lunarian",
+          "weight": 2
+        },
+        {
+          "id": "minecraft:skeleton",
+          "weight": 2
+        }
+      ],
+      "ores": [
+        {
+          "id": "ae2:quartz_block",
+          "weight": 10
+        },
+        {
+          "id": "ae2:damaged_budding_quartz",
+          "weight": 4
+        },
+        {
+          "id": "ae2:chipped_budding_quartz",
+          "weight": 2
+        },
+        {
+          "id": "ae2:flawed_budding_quartz",
+          "weight": 1
+        },
+        {
+          "id": "ad_astra:moon_desh_ore",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "name": "crater_core",
+      "label": {
+        "translate": "dungeon.ctcdungeons.zone.crater_core"
+      },
+      "tunnel": "crater_core",
+      "mobs_per_room": 12,
+      "mobs": [
+        {
+          "id": "ad_astra:corrupted_lunarian",
+          "weight": 3
+        },
+        {
+          "id": "ad_astra:star_crawler",
+          "weight": 3
+        },
+        {
+          "id": "minecraft:skeleton",
+          "weight": 2
+        }
+      ],
+      "ores": [
+        {
+          "id": "ae2:sky_stone_block",
+          "weight": 10
+        },
+        {
+          "id": "ae2:quartz_block",
+          "weight": 4
+        },
+        {
+          "id": "ae2:fluix_block",
+          "weight": 2
+        },
+        {
+          "id": "ae2:chipped_budding_quartz",
+          "weight": 2
+        },
+        {
+          "id": "ae2:flawed_budding_quartz",
+          "weight": 1
+        },
+        {
+          "id": "ad_astra:moon_desh_ore",
+          "weight": 3
+        }
+      ]
+    }
+  ],
+  "mobs": [
+    {
+      "id": "ad_astra:corrupted_lunarian",
+      "weight": 1
+    }
+  ],
+  "bosses": [
+    {
+      "entity": "ctcdungeons:certus_colossus",
+      "health": 480,
+      "damage_multiplier": 1.0,
+      "weight": 1,
+      "minions": 4,
+      "name": {
+        "translate": "entity.ctcdungeons.certus_colossus"
+      }
+    }
+  ],
+  "ores": [
+    {
+      "id": "ae2:quartz_block",
+      "weight": 1
+    }
+  ],
+  "common_loot": "ctcdungeons:chests/meteor_crater",
+  "treasure_loot": "ctcdungeons:chests/meteor_crater_treasure",
+  "boss_loot": "ctcdungeons:boss/meteor_crater",
+  "combat_weight": 6,
+  "ore_weight": 2,
+  "treasure_weight": 2,
+  "advancement": "ctcdungeons:dungeons/meteor_crater",
+  "briefing": {
+    "description": {
+      "translate": "dungeon.ctcdungeons.meteor_crater.description"
+    },
+    "objectives": [
+      {
+        "translate": "screen.ctcdungeons.objective.loot"
+      },
+      {
+        "translate": "screen.ctcdungeons.objective.suit"
+      },
+      {
+        "translate": "screen.ctcdungeons.objective.lockdown"
+      },
+      {
+        "translate": "screen.ctcdungeons.objective.crater_pylons"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "ae2:calculation_processor_press",
+        "count": 1
+      },
+      {
+        "id": "ae2:engineering_processor_press",
+        "count": 1
+      },
+      {
+        "id": "ae2:logic_processor_press",
+        "count": 1
+      },
+      {
+        "id": "ae2:silicon_press",
+        "count": 1
+      }
+    ]
+  }
+}

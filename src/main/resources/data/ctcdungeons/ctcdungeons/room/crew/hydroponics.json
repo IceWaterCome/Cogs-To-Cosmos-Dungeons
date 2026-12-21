@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/crew/hydroponics",
+  "weight": 10,
+  "zones": [
+    "crew"
+  ]
+}

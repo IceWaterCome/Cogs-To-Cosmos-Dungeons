@@ -1,0 +1,8 @@
+{
+  "type": "ore",
+  "template": "ctcdungeons:room/reactor/core_seep",
+  "weight": 10,
+  "zones": [
+    "reactor"
+  ]
+}

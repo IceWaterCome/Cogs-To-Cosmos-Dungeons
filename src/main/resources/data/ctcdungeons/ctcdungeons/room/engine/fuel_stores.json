@@ -1,0 +1,8 @@
+{
+  "type": "ore",
+  "template": "ctcdungeons:room/engine/fuel_stores",
+  "weight": 10,
+  "zones": [
+    "engine"
+  ]
+}

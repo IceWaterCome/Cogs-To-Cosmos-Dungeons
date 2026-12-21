@@ -317,8 +317,10 @@ public final class PartyInvites {
         if (def != null) {
             objectives.addAll(def.objectives());
             for (BriefingDef.Reward reward : def.rewards()) {
-                BuiltInRegistries.ITEM.getOptional(reward.id())
-                        .ifPresent(item -> rewards.add(new ItemStack(item, reward.count())));
+                ItemStack stack = reward.stack();
+                if (!stack.isEmpty()) {
+                    rewards.add(stack);
+                }
             }
         }
         Component description = def != null && def.description().isPresent() ? def.description().get()

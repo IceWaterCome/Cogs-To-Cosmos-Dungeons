@@ -1,0 +1,8 @@
+{
+  "type": "treasure",
+  "template": "ctcdungeons:room/crater_geode/resonance_cache",
+  "weight": 10,
+  "zones": [
+    "crater_geode"
+  ]
+}

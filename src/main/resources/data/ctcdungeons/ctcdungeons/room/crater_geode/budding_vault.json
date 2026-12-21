@@ -1,0 +1,8 @@
+{
+  "type": "ore",
+  "template": "ctcdungeons:room/crater_geode/budding_vault",
+  "weight": 10,
+  "zones": [
+    "crater_geode"
+  ]
+}

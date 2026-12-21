@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/crater_core/molten_heart",
+  "weight": 10,
+  "zones": [
+    "crater_core"
+  ]
+}

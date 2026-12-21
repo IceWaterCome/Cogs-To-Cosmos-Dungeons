@@ -1,0 +1,19 @@
+{
+  "type": "ctcdungeons:site",
+  "biomes": "#ctcdungeons:has_structure/nuclear_plant",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "ctcdungeons:nuclear_plant/selene",
+  "ground": 4,
+  "max_spread": 12,
+  "cover": {
+    "Name": "ad_astra:moon_sand"
+  },
+  "fill": {
+    "Name": "ad_astra:moon_sand"
+  },
+  "deep": {
+    "Name": "ad_astra:moon_stone"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/fuel/centrifuge_line",
+  "weight": 10,
+  "zones": [
+    "fuel"
+  ]
+}

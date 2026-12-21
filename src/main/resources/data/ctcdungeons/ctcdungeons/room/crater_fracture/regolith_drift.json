@@ -1,0 +1,8 @@
+{
+  "type": "ore",
+  "template": "ctcdungeons:room/crater_fracture/regolith_drift",
+  "weight": 10,
+  "zones": [
+    "crater_fracture"
+  ]
+}

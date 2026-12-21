@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/crater_geode/prism_hall",
+  "weight": 10,
+  "zones": [
+    "crater_geode"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "treasure",
+  "template": "ctcdungeons:room/crater_fracture/wreck_cache",
+  "weight": 10,
+  "zones": [
+    "crater_fracture"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/fuel/cask_store",
+  "weight": 10,
+  "zones": [
+    "fuel"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ctcdungeons:nuclear_plant",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 730118452,
+    "spacing": 28,
+    "separation": 10
+  }
+}

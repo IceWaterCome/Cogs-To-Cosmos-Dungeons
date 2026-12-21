@@ -116,8 +116,12 @@ public final class CtcDungeons {
         com.cogstocosmos.dungeons.item.DungeonTeleporterItem.register(modBus);
         RustyBlocks.register(modBus);
         com.cogstocosmos.dungeons.entity.IgnitionBrute.register(modBus);
+        com.cogstocosmos.dungeons.entity.CertusColossus.register(modBus);
+        com.cogstocosmos.dungeons.entity.MeltdownCore.register(modBus);
+        com.cogstocosmos.dungeons.entity.WreckWarden.register(modBus);
         DungeonNetwork.register(modBus);
         com.cogstocosmos.dungeons.world.SiteStructure.register(modBus);
+        com.cogstocosmos.dungeons.world.CraterStructure.register(modBus);
         TABS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         CHUNK_GENERATORS.register(modBus);

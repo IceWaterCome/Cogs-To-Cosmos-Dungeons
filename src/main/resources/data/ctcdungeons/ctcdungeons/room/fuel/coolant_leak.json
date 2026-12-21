@@ -1,0 +1,8 @@
+{
+  "type": "ore",
+  "template": "ctcdungeons:room/fuel/coolant_leak",
+  "weight": 10,
+  "zones": [
+    "fuel"
+  ]
+}

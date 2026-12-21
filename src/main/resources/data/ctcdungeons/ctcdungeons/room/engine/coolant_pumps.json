@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/engine/coolant_pumps",
+  "weight": 10,
+  "zones": [
+    "engine"
+  ]
+}

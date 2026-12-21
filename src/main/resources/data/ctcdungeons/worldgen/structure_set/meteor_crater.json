@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ctcdungeons:meteor_crater",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 731904265,
+    "spacing": 28,
+    "separation": 10
+  }
+}

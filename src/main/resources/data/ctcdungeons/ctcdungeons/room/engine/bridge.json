@@ -1,0 +1,8 @@
+{
+  "type": "boss",
+  "template": "ctcdungeons:room/engine/bridge",
+  "weight": 10,
+  "zones": [
+    "engine"
+  ]
+}

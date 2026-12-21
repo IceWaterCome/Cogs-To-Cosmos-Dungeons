@@ -1,0 +1,8 @@
+{
+  "type": "combat",
+  "template": "ctcdungeons:room/fuel/spent_fuel_pool",
+  "weight": 10,
+  "zones": [
+    "fuel"
+  ]
+}
