@@ -12,8 +12,8 @@ from dungeon_room import AIR, Room, Style
 IRON = "createdeco:industrial_iron_sheet_metal"
 COPPER = "createdeco:copper_sheet_metal"
 GLASS = "createdeco:industrial_iron_window"
-WHITE = "minecraft:white_concrete"
-LIGHT = "minecraft:light_gray_concrete"
+WHITE = "minecraft:deepslate_tiles"
+LIGHT = "minecraft:polished_deepslate"
 GRAY = "minecraft:gray_concrete"
 YELLOW = "minecraft:yellow_concrete"
 BLACK = "minecraft:black_concrete"
@@ -36,49 +36,50 @@ DIRECTIONS = {"north": (0, 0, -1), "east": (1, 0, 0), "south": (0, 0, 1), "west"
 
 
 class Plant(Style):
-    """Poured concrete, hazard stripes at knee height, steel ribs; the reactor zone is blackened by fire."""
+    """Pressure hulls with illuminated service channels and zone-specific guidance strips."""
     solid = LIGHT
 
     def __init__(self, zone):
         self.zone = zone
         self.wallstone, self.band, self.light = {
-            "turbine": (WHITE, YELLOW, "minecraft:sea_lantern"),
-            "fuel": (LIGHT, "minecraft:lime_concrete", GREEN),
+            "turbine": (WHITE, "minecraft:cyan_concrete", "minecraft:sea_lantern"),
+            "fuel": (LIGHT, "minecraft:green_concrete", GREEN),
             "reactor": (BLACKSTONE, "minecraft:orange_concrete", ORANGE),
         }[zone]
         self.solid = self.wallstone
 
     def wall(self, room, x, y, z):
         k = x if z in (0, room.d-1) else z
-        if k % 8 == 3:
+        bay = k % 8
+        if bay == 0 or y in (1, 7, room.h-3):
             return IRON, None
-        if y == 1:
-            return (YELLOW if k % 2 else BLACK), None
-        if y == 6:
+        if y == 2 or y == room.h-4:
             return self.band, None
-        if 8 <= y <= 10 and k % 8 in (5, 6, 7):
-            return (self.light if k % 8 == 6 and y == 9 else GLASS), None
-        if self.zone == "reactor":
-            return room.pick({BLACKSTONE: 10, "minecraft:cracked_polished_blackstone_bricks": 3, BASALT: 1}), None
-        return room.pick({self.wallstone: 14, ("minecraft:calcite" if self.zone == "turbine"
-                                                else "minecraft:polished_andesite"): 2}), None
+        if 3 <= y <= 5 and 2 <= bay <= 6:
+            return (self.light if bay == 2 and y == 4 else GLASS if y == 4 else GRAY), None
+        if y > 7 and bay in (3,4,5):
+            return (self.light if bay == 4 and y%6 == 3 else MOON if bay == 4 else GRAY), None
+        return self.wallstone, None
 
     def floor(self, room, x, z):
-        u, v = abs(x-room.w/2+.5), abs(z-room.d/2+.5)
-        if min(u, v) < 2:
+        a, b = sorted((abs(x-room.w/2+.5), abs(z-room.d/2+.5)))
+        if a < 2:
             return IRON, None
-        if min(u, v) < 3:
-            return (YELLOW if (x+z) % 4 < 2 else BLACK), None
+        if a < 3:
+            return (self.light if int(b)%6 == 2 else self.band), None
+        if x%6 == 0 or z%6 == 0:
+            return GRAY, None
         if self.zone == "reactor":
             return room.pick({BASALT: 6, BLACKSTONE: 4, "minecraft:blackstone": 2, MAGMA: 1}), None
-        return room.pick({GRAY: 8, LIGHT: 3, "minecraft:polished_andesite": 2}), None
+        return (LIGHT if (x//6+z//6)%2 else "minecraft:deepslate_bricks"), None
 
     def ceiling(self, room, x, z):
-        if x % 8 == 3 or z % 8 == 3:
-            return IRON, None
-        if x % 8 == 7 and z % 8 == 7:
+        a = min(abs(x-room.w/2+.5), abs(z-room.d/2+.5))
+        if a < 1 and (x+z)%12 in (0,1,2):
             return self.light, None
-        return LIGHT, None
+        if a < 3 or x%8 == 0 or z%8 == 0:
+            return IRON, None
+        return self.wallstone, None
 
 
 def disc(x, z, radius):
@@ -91,19 +92,32 @@ def disc(x, z, radius):
 
 def hall(zone, name, kind, w, h, d):
     r = Room(name, Plant(zone), w, h, d, kind)
-    # Square piers at the corners and halfway along each wall, with a lamp at head height
-    for x in (1, w-2):
-        for z in (1, d-2):
-            r.fill(x, 1, z, x, h-2, z, IRON)
-    for x, z in ((1, 6), (w-2, 6), (1, d-7), (w-2, d-7), (6, 1), (w-7, 1), (6, d-2), (w-7, d-2)):
-        r.fill(x, 1, z, x, h-2, z, r.style.wallstone)
-        r.put(x, 4, z, LAMP)
-    # Ceiling beams across the room
-    for z in (5, d//2-6, d//2+5, d-6):
-        r.fill(1, h-2, z, w-2, h-2, z, IRON)
-    # Cable trays along the walls under the beams
-    for x in (2, w-3):
-        r.fill(x, h-3, 2, x, h-3, d-3, "minecraft:smooth_stone_slab", {"type": "top"})
+    # Chamfered overhead frames turn the rectangular shell into a pressure hull.
+    for along_x, span, depth in ((True,w,d),(False,d,w)):
+        for k in range(4,span-3,8):
+            for offset in range(1,7):
+                for side in (offset,depth-1-offset):
+                    x,z = (k,side) if along_x else (side,k)
+                    bottom = 1 if offset == 1 else h-9+offset
+                    r.fill(x,bottom,z,x,h-2,z,IRON)
+                    r.put(x,4 if offset == 1 else bottom,z,
+                          r.style.light if offset == 4 else r.style.band)
+            if along_x:
+                r.fill(k,h-2,6,k,h-2,d-7,IRON)
+            else:
+                r.fill(6,h-2,k,w-7,h-2,k,IRON)
+    # Broken conduit runs and exposed lunar rock behind torn armour.
+    for i in range(3):
+        center = 5+(sum(map(ord,name))+i*11)%(w-10)
+        z = (d-1 if i==1 else 0)
+        for x in range(center-4,center+5):
+            for y in range(h-10,h-2):
+                dist = math.hypot(x-center,y-h+6)
+                if dist + ((x*17+y*7)%5)*.35 < 4:
+                    r.set(x,y,z,MOON if dist<2 else "minecraft:cracked_deepslate_tiles")
+        for x in (center-2,center+1):
+            depth = 2+(x+i)%5
+            r.fill(x,h-depth-2,1 if z==0 else d-2,x,h-2,1 if z==0 else d-2,CHAIN)
     return r
 
 
@@ -203,6 +217,13 @@ def turbine():
         r.fill(11, 1, z, 24, 1, z, "minecraft:smooth_stone_slab", {"type": "bottom"})
     glow_pool(r, 18, 9, 3)
     hazard_sign(r, 18, 11, 1)
+    # Paired scanner arches over the arrival deck
+    for z in (20, 27):
+        for x in range(11,26):
+            a = abs(x-18)
+            y = 9-max(0,a-4)
+            r.fill(x,1 if a==7 else y,z,x,y+1,z,IRON)
+            r.put(x,y,z,r.style.light if a<5 else WHITE)
     r.spawn(18, 24)
     r.exit(14, 24)
     yield r
@@ -376,11 +397,25 @@ def core():
     # The breached pressure vessel hangs over a glowing pit; the arena is the ring around it
     for x, z, d in disc(23, 23, 6):
         r.set(x, 0, z, ORANGE if d <= 3 else MAGMA)
+    # Raised crucible with a solid floor and a continuous basalt lip.
+    for x,z,d in disc(23,23,4):
+        r.set(x,0,z,BASALT)
+        r.put(x,1,z,"minecraft:lava" if d<4 else BLACKSTONE)
     for y in range(14, 30):
         rad = 6 if y < 26 else 6 - (y-25)
         for x, z, d in disc(23, 23, rad):
             if d == rad and not (y < 19 and (x-23) > 2 and r.rng.random() < .7):
                 r.put(x, y, z, IRON if y % 4 == 0 else "minecraft:cut_copper" if y % 4 == 2 else LIGHT)
+    # The ruptured shell exposes incandescent fuel behind three containment rings.
+    for x,z,d in disc(23,23,13):
+        if d <= 3:
+            r.fill(x,14,z,x,25,z,ORANGE if d<3 else "minecraft:orange_stained_glass")
+        for y,radius in ((10,9),(17,11),(25,13)):
+            if radius-1 <= d <= radius:
+                r.put(x,y,z,IRON if d==radius else ORANGE)
+                r.put(x,y+1,z,GRAY if d==radius else "minecraft:orange_stained_glass")
+                if d==radius and (x==23 or z==23):
+                    r.fill(x,y+2,z,x,32,z,IRON)
     # Control rods dropping into the vessel, chains to the ceiling
     for x, z in ((21, 21), (25, 21), (21, 25), (25, 25), (23, 23)):
         r.fill(x, 30, z, x, 32, z, CHAIN)

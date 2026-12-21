@@ -82,14 +82,14 @@ public enum TunnelTheme {
                     yield block("createdeco:industrial_iron_sheet_metal");
                 }
                 if (height == 1) {
-                    // Hazard stripe at knee height
-                    yield block(Math.floorMod(along, 2) == 0 ? "minecraft:yellow_concrete" : "minecraft:black_concrete");
+                    yield block(this == TURBINE ? "minecraft:cyan_concrete"
+                            : this == FUEL ? "minecraft:green_concrete" : "minecraft:orange_concrete");
                 }
                 if (ceiling) {
-                    yield block("minecraft:light_gray_concrete");
+                    yield block("minecraft:polished_deepslate");
                 }
-                yield block(this == TURBINE ? "minecraft:white_concrete"
-                        : this == FUEL ? "minecraft:light_gray_concrete" : "minecraft:polished_blackstone_bricks");
+                yield block(this == TURBINE ? "minecraft:deepslate_tiles"
+                        : this == FUEL ? "minecraft:polished_deepslate" : "minecraft:polished_blackstone_bricks");
             }
             case HOLD, CREW, ENGINE -> {
                 if (floor) {

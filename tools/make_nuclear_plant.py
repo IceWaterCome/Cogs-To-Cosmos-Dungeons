@@ -2,10 +2,7 @@
 
 Run from the mod root:  python tools/make_nuclear_plant.py
 
-Writes data/ctcdungeons/structure/nuclear_plant/selene.nbt. The site: a cracked containment dome in the middle, with
-the dungeon portal on its floor over a hidden gate; two cooling towers behind it, one of them collapsed; a turbine
-hall and an office block in front; a broken fence and a road to the dome door. Template y = 4 is the ground layer
-(SiteStructure "ground": 4). There are no spawners here: the blaze spawner is a dungeon reward only.
+The reactor vault, pressure modules and radiator banks share a ground datum of y=4.
 """
 import math
 import os
@@ -14,7 +11,9 @@ import random
 from make_placeholder_assets import DATA_VERSION, ROOT, write_nbt
 
 OUT = os.path.join(ROOT, "data", "ctcdungeons", "structure", "nuclear_plant", "selene.nbt")
-SX, SY, SZ = 72, 46, 66
+SX, SY, SZ = 92, 46, 86
+# Local plans keep the portal at (36,27); translate to positive NBT coordinates on export.
+PAD = 10
 G = 4  # ground layer
 GATE_NBT = {"id": "ctcdungeons:dungeon_gate", "dungeon": "ctcdungeons:nuclear_plant", "uses": "unlimited",
             "cooldown": 30}
@@ -25,8 +24,8 @@ SAND = "ad_astra:moon_sand"
 STONE = "ad_astra:moon_stone"
 COBBLE = "ad_astra:moon_cobblestone"
 BRICKS = "ad_astra:moon_stone_bricks"
-WHITE = "minecraft:white_concrete"
-LIGHT = "minecraft:light_gray_concrete"
+WHITE = "minecraft:deepslate_tiles"
+LIGHT = "minecraft:polished_deepslate"
 GRAY = "minecraft:gray_concrete"
 YELLOW = "minecraft:yellow_concrete"
 BLACK = "minecraft:black_concrete"
@@ -44,7 +43,7 @@ blocks = {}
 
 
 def put(x, y, z, name, props=None, nbt=None):
-    if 0 <= x < SX and 0 <= y < SY and 0 <= z < SZ:
+    if -PAD <= x < SX-PAD and 0 <= y < SY and -PAD <= z < SZ-PAD:
         blocks[(x, y, z)] = (name, {k: str(v).lower() for k, v in (props or {}).items()}, nbt)
 
 
@@ -77,10 +76,12 @@ def chest(x, y, z, facing):
 
 
 def ground():
-    for x in range(SX):
-        for z in range(SZ):
-            edge = min(x, SX - 1 - x, z, SZ - 1 - z)
-            corner = min(x, SX - 1 - x) + min(z, SZ - 1 - z)
+    for i in range(SX):
+        x = i-PAD
+        for j in range(SZ):
+            z = j-PAD
+            edge = min(i, SX - 1 - i, j, SZ - 1 - j)
+            corner = min(i, SX - 1 - i) + min(j, SZ - 1 - j)
             if corner < 10:
                 continue  # rounded corners: the terrain takes over
             fill(x, 0, z, x, G - 1, z, STONE)
@@ -89,111 +90,129 @@ def ground():
                 top = COBBLE
             put(x, G, z, top)
             fill(x, G + 1, z, x, G + 30, z, AIR)
-    # Concrete apron under the plant and a road to the dome door
-    for x in range(6, 66):
-        for z in range(8, 58):
-            if rng.random() < .88:
-                put(x, G, z, rng.choice((LIGHT, LIGHT, GRAY, "minecraft:light_gray_concrete_powder")))
-    for z in range(36, SZ):
-        for x in range(32, 41):
-            put(x, G, z, GRAY if x in (32, 40) else BLACK if x == 36 and z % 4 < 2 else LIGHT)
-    # Fence: posts and bars with gaps (meteorites, time)
-    for x in range(4, SX - 4):
-        for z in (4, SZ - 5):
-            fence(x, z, gap=32 <= x <= 40 and z == SZ - 5)
-    for z in range(4, SZ - 4):
-        for x in (4, SX - 5):
-            fence(x, z)
+
+    for z in range(27, 74):
+        for x in range(30, 43):
+            a = abs(x-36)
+            if a <= 4 or z < 51:
+                put(x, G, z, IRON if a == 4 else ICE if a == 3 and z%5 == 0 else
+                    ACCENT if a == 3 else LIGHT if a < 3 else GRAY)
+    for z in (53, 59):
+        for i in range(-2, 3):
+            put(36+i, G, z+abs(i), WHITE)
+    for x in (29, 43):
+        for z in (51, 58, 63):
+            fill(x, 5, z, x, 6, z, IRON)
+            put(x, 7, z, ICE)
 
 
-def fence(x, z, gap=False):
-    if gap or rng.random() < .18:
-        return
-    if (x + z) % 6 == 0:
-        fill(x, G + 1, z, x, G + 3, z, IRON)
-        if rng.random() < .3:
-            put(x, G + 4, z, LAMP)
-    else:
-        for y in range(G + 1, G + 1 + rng.choice((1, 2, 2, 3))):
-            put(x, y, z, BARS)
+DX, DZ, DR = 36, 27, 14
+ICE = "minecraft:ochre_froglight"
+ACCENT = "minecraft:red_terracotta"
+PANE = "minecraft:gray_stained_glass"
+FIN = "minecraft:deepslate_bricks"
+CRACK = "minecraft:cracked_deepslate_tiles"
+MAGMA = "minecraft:magma_block"
+LAVA = "minecraft:lava"
 
 
-# ------------------------------------------------------------------ cooling towers
-
-
-def tower(cx, cz, collapsed):
-    base, waist, top_r, height = 9, 6, 7, 38
-    for y in range(G + 1, G + height):
-        t = (y - G) / height
-        rad = waist + (base - waist) * (1 - t / .7) ** 2 if t < .7 else waist + (top_r - waist) * ((t - .7) / .3)
-        rad = round(rad)
-        for x, z, d in disc(cx, cz, rad):
-            if abs(d - rad) > .5:
-                continue
-            if collapsed and y > G + 16 + 10 * (1 + math.sin(math.atan2(z - cz, x - cx) * 2)) / 2 \
-                    and math.atan2(z - cz, x - cx) > -.6:
-                continue
-            if y <= G + 3 and (math.degrees(math.atan2(z - cz, x - cx)) % 30) < 10:
-                continue  # air inlets around the foot
-            put(x, y, z, GRAY if y % 7 == 0 else LIGHT if y % 7 == 1 else WHITE)
-    if collapsed:
-        for x, z, d in disc(cx + 4, cz + 7, 7):
-            h = max(0, round(4 - d * .6 + rng.random() * 2))
-            if h and get(x, G, z) is not None:
-                fill(x, G + 1, z, x, G + h, z, rng.choice((WHITE, LIGHT, GRAY, COBBLE)))
-    # Steam pipes from the tower foot towards the dome
-    return
-
-
-# ------------------------------------------------------------------ containment dome
-
-
-DX, DZ, DR = 36, 27, 11
-
-
-def dome():
-    for y in range(G + 1, G + 27):
-        h = y - G
-        rad = DR if h <= 13 else round(math.sqrt(max(0, DR * DR - (h - 13) ** 2 * .75)))
-        if rad <= 0:
-            continue
-        for x, z, d in disc(DX, DZ, rad):
-            shell = abs(d - rad) <= .5 or (h > 13 and d <= rad and (h == 26 or abs(d - rad) <= 1))
-            if not shell:
-                continue
-            # The breach: torn open towards the north-east, high up
-            if h > 12 and (x - DX) > 2 and (z - DZ) < -1 and math.hypot(x - DX - 6, z - DZ + 6) < 7 - (h - 13) * .1:
-                continue
-            put(x, y, z, YELLOW if h == 3 else WHITE if h % 6 else LIGHT)
-    # Floor, pressure vessel ring, lights
-    for x, z, d in disc(DX, DZ, DR - 1):
-        put(x, G, z, BLACKSTONE if d > 4 else "minecraft:polished_blackstone")
-        if abs(d - (DR - 3)) < .5 and (x + z) % 5 == 0:
-            put(x, G, z, LAMP)
-    for x, z, d in disc(DX, DZ, 4):
-        if abs(d - 4) <= .5 and rng.random() < .75 and not (abs(x - DX) <= 1 and z > DZ):
-            fill(x, G + 1, z, x, G + rng.choice((1, 2, 3)), z, IRON)
-    # Inner crane ring and support columns
-    for x, z, d in disc(DX, DZ, DR - 1):
-        if abs(d - (DR - 1)) <= .5:
-            put(x, G + 12, z, IRON)
-    for ang in range(0, 360, 45):
-        x = DX + round(math.cos(math.radians(ang)) * (DR - 1))
-        z = DZ + round(math.sin(math.radians(ang)) * (DR - 1))
-        fill(x, G + 1, z, x, G + 11, z, GRAY)
-    # Fallen debris from the breach
-    for x, z, d in disc(DX + 5, DZ - 5, 3):
-        if d <= 3 and rng.random() < .6:
-            fill(x, G + 1, z, x, G + rng.choice((1, 1, 2)), z, rng.choice((WHITE, LIGHT, COBBLE)))
-    # Door on the south side
-    fill(DX - 2, G + 1, DZ + DR - 1, DX + 2, G + 5, DZ + DR + 1, AIR)
-    fill(DX - 3, G + 6, DZ + DR, DX + 3, G + 6, DZ + DR + 1, IRON)
-    for x in (DX - 3, DX + 3):
-        fill(x, G + 1, DZ + DR + 1, x, G + 5, DZ + DR + 1, IRON)
-        put(x, G + 3, DZ + DR + 2, LAMP)
-    for x in range(DX - 2, DX + 3):
-        put(x, G + 7, DZ + DR + 1, YELLOW if x % 2 else BLACK)
+def vault():
+    # Eight faceted armour plates step back to a raised, glazed service crown.
+    for x, z, d in disc(DX, DZ, 17):
+        a, b = sorted((abs(x-DX), abs(z-DZ)))
+        r = max(b, math.ceil((a+b)*.7))
+        if r <= 15:
+            put(x, G, z, ICE if r == 5 and a <= 1 else ACCENT if r == 5 else
+                IRON if r in (4, 10, 14, 15) else LIGHT)
+        for h, radius in enumerate([15,15,14,14,14,14,14,14,14,14,13,12,11,10,9,8,7,7,7,7,7], 1):
+            rib = a in (3, 4) or a == b
+            if r == radius or (rib and r == radius+1):
+                material = IRON if rib or h in (1, 6, 17, 21) else (
+                    ACCENT if h in (3, 16) else ICE if h in (7, 19) and a == 2 else
+                    PANE if h in (7, 8, 18, 19) else LIGHT if h <= 5 else WHITE)
+                put(x, G+h, z, material)
+        if r < 7:
+            put(x, 25, z, ICE if r == 5 else PANE if r < 5 else IRON)
+        if r == 5:
+            put(x, 16, z, ICE if a < 2 else IRON)
+            if a == b:
+                fill(x, 17, z, x, 24, z, IRON)
+        if r <= 2:
+            put(x, 16, z, GREEN if r < 2 else IRON)
+        if r in (3, 4) and a == 0:
+            put(x, 16, z, IRON)
+    # Recessed airlock, repeated compression frames and a backlit trefoil.
+    for z in range(40, 51):
+        for u in range(-5, 6):
+            for h in range(1, 9):
+                edge = max(abs(u), h-3, abs(u)+h-6)
+                frame = z in (42, 46, 50)
+                put(36+u, G+h, z, AIR if edge < 4 else ICE if edge == 4 and frame else
+                    IRON if frame else WHITE if edge <= 5 else AIR)
+    for j, row in enumerate(("##...##","###.###",".##.##.","...#...","..#.#..","..###..",".#####.")):
+        for i, c in enumerate(row):
+            put(33+i, 18-j, 43, YELLOW if c == "#" else BLACK)
+    fill(33, 12, 42, 39, 18, 42, IRON)
+    fill(33, 12, 40, 39, 13, 41, IRON)
     portal()
+
+
+def module(cx, side):
+    # Barrel hulls connect to the vault through transparent transfer tubes.
+    for z in range(20, 48):
+        for u in range(-6, 7):
+            for h in range(10):
+                v = abs(h-4)
+                edge = max(abs(u)-1, v, abs(u)+v-3)
+                rib = z in (20, 26, 33, 40, 47)
+                if edge <= 4 or rib and edge == 5:
+                    solid = edge >= 4 or z in (20, 47)
+                    mat = IRON if rib else WHITE
+                    if h in (3, 4) and not rib:
+                        mat = PANE
+                    if h == 2:
+                        mat = ACCENT
+                    if z == 47 and abs(u) <= 2 and h in (3, 4):
+                        mat = PANE
+                    put(cx+u, G+h, z, GRAY if not h else mat if solid else AIR)
+        if z%5 == 1:
+            fill(cx-1, 11, z, cx+1, 11, z, ICE)
+    for x in range(min(cx,36+side*11), max(cx,36+side*11)+1):
+        for z in range(24,31):
+            for h in range(6):
+                shell = h in (0,5) or abs(z-27)==3
+                put(x, G+h, z, IRON if not h else (WHITE if x%4==0 else PANE) if shell else AIR)
+    for z in range(34,46,3):
+        x = cx+side*3
+        fill(x,5,z,x,8,z+1,IRON)
+        fill(x,7,z,x,7,z+1,ICE if side<0 else LAMP)
+    chest(cx,5,44,"north")
+    if side < 0:
+        chest(cx,5,22,"south")
+    # Heat exchanger fins, with exposed headers leading into the rock.
+    for x in range(cx-6,cx+7,3):
+        fill(x,5,5,x,7,20,IRON)
+        for z in range(5,20):
+            top = 18 - abs(cx-x)//3 - max(0, 8-z, z-16)
+            for y in range(8,top+1):
+                put(x,y,z, WHITE if y==top else IRON if z in (5,12,19) else
+                    ACCENT if y==8 else FIN if y%2 else BLACK)
+            if z in (5,19):
+                put(x,top+1,z,LAMP)
+    fill(cx-6,6,10,cx+6,6,11,IRON)
+
+
+def antenna():
+    fill(61,13,35,61,30,35,IRON)
+    for y in (16,22,28):
+        fill(59,y,35,63,y,35,WHITE)
+        put(61,y,35,ACCENT)
+    put(61,31,35,LAMP)
+    for x,y,d in disc(11,20,5):
+        put(x,y,37+round(d*d/10), WHITE if d<4.5 else IRON)
+    fill(11,13,37,11,20,37,IRON)
+    fill(11,20,38,11,20,41,IRON)
+    put(11,20,42,ICE)
 
 
 def portal():
@@ -207,91 +226,88 @@ def portal():
         put(x, G + 1, z, GREEN)
 
 
-# ------------------------------------------------------------------ buildings
+def containment():
+    # Outer blast shield, open at the airlock and at both transfer tubes.
+    for x,z,d in disc(DX,DZ,21):
+        u,v = abs(x-DX), z-DZ
+        if d < 16 or (v > 0 and u < 8) or abs(v) < 4:
+            continue
+        buttress = u in (10,11) or abs(v) in (9,10)
+        if d > (21 if buttress else 19):
+            continue
+        top = 18 if buttress else 14
+        if x > DX and v > 0:
+            top -= rng.randrange(3,9)
+        for y in range(5,top+1):
+            put(x,y,z,IRON if buttress or y==top else ACCENT if y==10 else WHITE)
+    # Rear heat exchangers with a sheared service stack.
+    for cx, height in ((25,37),(47,26)):
+        for x,z,d in disc(cx,2,7):
+            top = height if cx==25 else height+(x-cx)//2-rng.randrange(4)
+            for y in range(5,top+1):
+                radius = 7 if y<10 or y in (17,18,top) else 6
+                if radius-1.6 < d <= radius+.5:
+                    put(x,y,z,IRON if y%7==3 or abs(x-cx)<2 else
+                        ACCENT if y in (14,15,30,31) else WHITE)
+            if d<5:
+                put(x,5,z,MAGMA)
+        fill(cx-2,8,8,cx+2,11,14,IRON)
+    # Ruined service yard framing the approach.
+    for side in (-1,1):
+        for i in range(5):
+            x = 36+side*(15+i*4)
+            fill(x,4,54,x+2,4,65,FIN)
+            h = rng.randint(6,14)
+            fill(x,5,55,x,h,55,IRON)
+            fill(x,5,64,x,6,64,CRACK)
+            if i<2:
+                fill(x,7,55,x+4*side,7,55,IRON)
+            for z in range(57,63):
+                if rng.random()<.65:
+                    fill(x,5,z,x+1,rng.randint(5,7),z,rng.choice((CRACK,IRON,FIN)))
+        for z in range(9,52,7):
+            x = 36+side*38
+            fill(x,5,z,x+1,rng.randint(6,11),z+1,CRACK)
+            fill(x,5,z,x,5,z+6,IRON)
 
 
-def turbine_hall():
-    x0, x1, z0, z1, h = 6, 27, 42, 57, 11
-    for x in range(x0, x1 + 1):
-        for z in range(z0, z1 + 1):
-            wall = x in (x0, x1) or z in (z0, z1)
-            for y in range(G + 1, G + h + 1):
-                if wall:
-                    put(x, y, z, WINDOW if y in (G + 6, G + 7) and (x + z) % 4 else
-                        YELLOW if y == G + 1 else GRAY)
-            put(x, G, z, LIGHT)
-            # Roof, partly fallen in
-            if not (x > 18 and z < 50 and rng.random() < .8):
-                put(x, G + h + 1, z, LIGHT if (x + z) % 2 else GRAY)
-    fill(x0 + 7, G + 1, z1, x0 + 10, G + 4, z1, AIR)  # big door
-    fill(x1, G + 1, z0 + 6, x1, G + 3, z0 + 7, AIR)  # side door to the road
-    # The turbine and its generator
-    for x in range(x0 + 3, x1 - 3):
-        for u in range(-2, 3):
-            for v in range(-2, 3):
-                if abs(math.hypot(u, v) - 2) < .6:
-                    put(x, G + 4 + v, 49 + u, WHITE if x % 4 else IRON)
-    fill(x0 + 1, G + 1, 47, x0 + 3, G + 5, 51, "createdeco:copper_sheet_metal")
-    for x in range(x0 + 3, x1 - 3, 4):
-        fill(x, G + 1, 47, x, G + 1, 51, IRON)
-    chest(x0 + 2, G + 1, z0 + 2, "south")
-    chest(x1 - 2, G + 1, z1 - 2, "north")
-    put(x0 + 4, G + 1, z0 + 1, TANK)
-
-
-def offices():
-    x0, x1, z0, z1, h = 46, 63, 44, 57, 7
-    for x in range(x0, x1 + 1):
-        for z in range(z0, z1 + 1):
-            wall = x in (x0, x1) or z in (z0, z1)
-            for y in range(G + 1, G + h + 1):
-                if wall:
-                    put(x, y, z, WINDOW if y in (G + 3, G + 4) and x % 3 and z % 3 else WHITE)
-                elif y == G + h:
-                    put(x, y, z, LIGHT)
-            put(x, G, z, "minecraft:polished_andesite")
-    fill(x0, G + 1, 50, x0, G + 3, 51, AIR)
-    for x in (x0 + 3, x0 + 8):
-        fill(x, G + 1, z0 + 2, x + 3, G + 1, z0 + 2, IRON)
-        put(x + 1, G + 2, z0 + 2, "minecraft:lever", {"face": "floor", "facing": "south"})
-        put(x + 2, G + 2, z0 + 2, "minecraft:redstone_lamp")
-    chest(x1 - 2, G + 1, z1 - 2, "north")
-    # Antenna mast on the roof
-    fill(x1 - 3, G + h + 1, z0 + 3, x1 - 3, G + h + 12, z0 + 3, "minecraft:lightning_rod")
-    put(x1 - 3, G + h + 13, z0 + 3, "minecraft:end_rod", {"facing": "up"})
-
-
-def pipes():
-    # Steam lines from the dome to the turbine hall, on trestles
-    y = G + 7
-    for x in range(27, DX - DR + 1):
-        for z in (46, 48):
-            put(x, y, z, PIPE, {"east": True, "west": True})
-        if x % 4 == 0:
-            fill(x, G + 1, 47, x, y - 1, 47, IRON)
-    # Coolant lines to the towers
-    for z in (14, 16):
-        for x in list(range(20, DX - DR + 2)) + list(range(DX + DR - 1, 53)):
-            put(x, G + 2, z, PIPE, {"east": True, "west": True})
-    tanks = [(56, 30), (60, 30), (56, 34)]
-    for x, z in tanks:
-        fill(x, G + 1, z, x + 2, G + 5, z + 2, TANK)
-        fill(x, G + 6, z, x + 2, G + 6, z + 2, YELLOW)
-
-
-def scatter():
-    for _ in range(40):
-        x, z = rng.randrange(6, SX - 6), rng.randrange(6, SZ - 6)
-        if get(x, G + 1, z) in (None, AIR) and get(x, G, z) not in (None, "ctcdungeons:dungeon_portal"):
-            name = rng.choice((COBBLE, "ad_astra:moon_cobblestone_slab", GRAY, "minecraft:iron_trapdoor"))
-            put(x, G + 1, z, name, {"type": "bottom"} if name.endswith("slab") else None)
-    # Small craters in the apron
-    for cx, cz in ((50, 20), (20, 33), (60, 60)):
-        for x, z, d in disc(cx, cz, 2):
-            put(x, G, z, SAND)
-            if d < 1.5:
-                put(x, G, z, AIR)
-                put(x, G - 1, z, SAND)
+def meltdown():
+    # A blast tore through the east hull, radiator headers and vault crown.
+    for cx,cy,cz,radius in ((64,11,40,7),(59,17,15,7),(43,21,33,7)):
+        for x,z,d in disc(cx,cz,radius+2):
+            for y in range(max(5,cy-radius-1),cy+radius+2):
+                if get(x,y,z) in (AIR,None,"minecraft:chest"):
+                    continue
+                delta = math.hypot(d,y-cy)-radius+rng.uniform(-.8,.8)
+                if delta < 0:
+                    put(x,y,z,AIR)
+                elif delta < 1.5:
+                    put(x,y,z,rng.choice((CRACK,BLACKSTONE,MAGMA,FIN)))
+    fill(61,5,35,61,14,35,IRON)
+    for pos,(name,_,_) in list(blocks.items()):
+        if name in (WHITE,LIGHT,FIN) and rng.random()<.23:
+            put(*pos,rng.choice((CRACK,BLACKSTONE,FIN)))
+    # Recessed source blocks with a full stone bed and a solid rim.
+    pools = set()
+    for x,z,length,dx in ((62,39,31,-.48),(1,31,32,.32),(72,1,27,-.17),(26,40,14,-.3)):
+        for i in range(length):
+            cx = round(x+dx*i+2*math.sin(i*.5))
+            for a,b,d in disc(cx,z+i,rng.choice((1,1,2))):
+                if b<=48 and 5<=a<=17:
+                    continue
+                if abs(a-36)>8 and math.hypot(a-61,b-44)>4 and get(a,5,b)==AIR and get(a,4,b) is not None:
+                    pools.add((a,b))
+    for x,z in sorted(pools):
+        for a,b,d in disc(x,z,2):
+            if (a,b) not in pools and get(a,5,b)==AIR:
+                put(a,4,b,rng.choice((MAGMA,BLACKSTONE,CRACK,FIN)))
+                if rng.random()<.12:
+                    put(a,5,b,CRACK)
+        put(x,4,z,AIR)
+        put(x,3,z,LAVA,{"level":0})
+    for x,z in pools:
+        assert get(x,2,z)==STONE
+        assert all(get(x+i,3,z+j) in (STONE,LAVA) for i,j in ((1,0),(-1,0),(0,1),(0,-1)))
 
 
 def check():
@@ -301,6 +317,21 @@ def check():
         for z in range(DZ - 1, DZ + 2):
             assert get(x, G, z) == "ctcdungeons:dungeon_portal"
             assert get(x, G + 1, z) in (None, AIR)
+    # Require a level, two-block-high route without stepping on magma.
+    seen, queue = set(), [(DX, 60)]
+    steps = ((1,0),(-1,0),(0,1),(0,-1))
+    while queue:
+        x,z = queue.pop()
+        if (x,z) in seen or get(x,G,z) in (None,AIR,MAGMA):
+            continue
+        if any(get(x,y,z)!=AIR for y in (G+1,G+2)):
+            continue
+        seen.add((x,z))
+        queue.extend((x+i,z+j) for i,j in steps)
+    assert (DX,DZ) in seen
+    for (x,y,z),(name,_,_) in blocks.items():
+        if name == "minecraft:chest":
+            assert get(x,y+1,z)==AIR and any((x+i,z+j) in seen for i,j in steps)
     # The way from the door to the portal is open
     for z in range(DZ + 2, DZ + DR + 2):
         assert get(DX, G + 1, z) in (None, AIR), z
@@ -316,7 +347,7 @@ def save():
             if props:
                 entry["Properties"] = dict(props)
             palette.append(entry)
-        entry = {"pos": [x, y, z], "state": index[key]}
+        entry = {"pos": [x+PAD, y, z+PAD], "state": index[key]}
         if nbt:
             entry["nbt"] = nbt
         out.append(entry)
@@ -328,13 +359,14 @@ def save():
 
 def generate():
     ground()
-    tower(15, 13, False)
-    tower(57, 12, True)
-    turbine_hall()
-    offices()
-    pipes()
-    dome()
-    scatter()
+    vault()
+    module(11, -1)
+    module(61, 1)
+    antenna()
+    containment()
+    meltdown()
+    assert sum(name == "minecraft:chest" for name, _, _ in blocks.values()) == 3
+    assert all(get(x, y, z) == AIR for x in range(34,39) for y in range(5,8) for z in range(30,74))
     check()
 
 
