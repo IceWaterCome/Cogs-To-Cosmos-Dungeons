@@ -134,8 +134,7 @@ do not generate in the pack, so its boss is where the four inscriber presses com
   middle, flanked by tilted slabs of crust. A lit path cut through the rim leads to an airlock and a tunnel into a
   chamber inside the meteorite, where a 3 x 3 portal over a hidden gate opens the dungeon (free, unlimited, 30 seconds
   between two starts). It spawns in `ad_astra:lunar_wastelands`
-  (`#ctcdungeons:has_structure/meteor_crater`), one per 56 x 56 chunk cell at most (`separation` 20), not within 8
-  chunks of a nuclear plant cell, where the ground is level enough. `/locate structure ctcdungeons:meteor_crater` finds one.
+  (`#ctcdungeons:has_structure/meteor_crater`), one of the three Moon surface sites in the shared `moon_sites` structure set: one site per 36 x 36 chunk cell at most, picked evenly among the three, so they never spawn on top of each other and lie at least 16 chunks apart, where the ground is level enough. `/locate structure ctcdungeons:meteor_crater` finds one.
 - **Dungeon.** 14 rooms, 25 minutes, up to 3 players, mobs at x1.5 health and x1.25 damage. It runs in the
   `ctcdungeons:moon` dimension it shares with the other Moon dungeons: low gravity, no air, so players need space suits.
   Three zones: Impact Fracture (moon rock, a wrecked survey camp), Certus Geodes (basalt and calcite around certus
@@ -165,8 +164,7 @@ has no Nether, so its reward is the only blaze source: a blaze spawner for blaze
   `python tools/make_nuclear_plant.py`): a cracked containment dome between two cooling towers (one collapsed), a
   turbine hall, an office block, a broken fence and a road to the dome door. A 3 x 3 portal on the dome floor, over a
   hidden gate, opens the dungeon (free, unlimited, 30 seconds between two starts). It spawns in
-  `ad_astra:lunar_wastelands` (`#ctcdungeons:has_structure/nuclear_plant`), one per 64 x 64 chunk cell at most
-  (`separation` 24). It is blended into the terrain (`blend` 9), with moon cobblestone, stone and basalt scattered
+  `ad_astra:lunar_wastelands` (`#ctcdungeons:has_structure/nuclear_plant`), one of the three Moon surface sites in the shared `moon_sites` structure set: one site per 36 x 36 chunk cell at most, picked evenly among the three, so they never spawn on top of each other and lie at least 16 chunks apart. It is blended into the terrain (`blend` 9), with moon cobblestone, stone and basalt scattered
   around it.
   `/locate structure ctcdungeons:nuclear_plant` finds one. The site holds no spawners.
 - **Dungeon.** 14 rooms, 25 minutes, up to 4 players, mobs at x1.5 health and x1.25 damage, in the shared
@@ -196,8 +194,7 @@ the ship: its reward is the ship blueprint that the ctcships shipyard needs (and
   broke in two against a crater rim, engines at the west end, nose buried at the east. A 3 x 3 portal on the ground in
   the break between the two halves, over a hidden gate, opens the dungeon (free, unlimited, 30 seconds between two
   starts). Salvage barrels lie in the open hull ends and among spilled containers. It spawns in
-  `ad_astra:lunar_wastelands` (`#ctcdungeons:has_structure/moon_crash_site`), one per 56 x 56 chunk cell at most
-  (`separation` 20), not within 8 chunks of a nuclear plant cell. It is blended into the terrain (`blend` 9): the
+  `ad_astra:lunar_wastelands` (`#ctcdungeons:has_structure/moon_crash_site`), one of the three Moon surface sites in the shared `moon_sites` structure set: one site per 36 x 36 chunk cell at most, picked evenly among the three, so they never spawn on top of each other and lie at least 16 chunks apart. It is blended into the terrain (`blend` 9): the
   hull sits on its own ground while the skid trench, berms and ejecta follow the terrain. `/locate structure ctcdungeons:moon_crash_site`
   finds one.
 - **Dungeon.** 14 rooms, 25 minutes, up to 4 players, mobs at x1.5 health and x1.5 damage, in the shared

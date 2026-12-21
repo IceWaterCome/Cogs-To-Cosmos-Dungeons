@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "ctcdungeons:nuclear_plant",
+      "weight": 1
+    },
+    {
+      "structure": "ctcdungeons:meteor_crater",
+      "weight": 1
+    },
+    {
+      "structure": "ctcdungeons:moon_crash_site",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 731045287,
+    "spacing": 36,
+    "separation": 16
+  }
+}
