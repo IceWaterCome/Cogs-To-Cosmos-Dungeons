@@ -150,7 +150,7 @@ def roll(x):
 
 
 def hull_section(x, taper):
-    """One ring of the hull at x: an ellipse, shell one block thick, a deck inside at a third of its height."""
+    """Chamfered pressure hull with external dark compression collars."""
     base = keel(x)
     half = max(2, round(HALF * taper))
     tall = max(4, round(TALL * taper))
@@ -159,28 +159,25 @@ def hull_section(x, taper):
         for y in range(base, base + tall + 1):
             u = (z - CZ - roll(x) * (y - base) / tall * 2) / (half + .5)
             v = (y - base - tall / 2) / (tall / 2 + .5)
-            r = u * u + v * v
-            if r > 1:
+            r = max(abs(u), abs(v), (abs(u) + abs(v)) / 1.54)
+            collar = (x - TAIL) % 11 in (3, 4)
+            if r > (1.12 if collar else 1):
                 continue
-            if r > .72:
-                if torn and rng.random() < .3 + .15 * abs(x - (BREAK0 + BREAK1) / 2) / 6:
+            if r > .84:
+                if torn and rng.random() < .42:
                     continue
-                band = y - base
-                streak = math.sin(x * .37 + z * .11) + math.sin(z * .83 - x * .05)
-                if x > NOSE - 10 and rng.random() < (x - NOSE + 10) / 10:
-                    mat = SCORCH if rng.random() < .7 else SOOT
-                elif band > tall * .78 and streak > .9:
-                    mat = SCORCH
-                elif torn and rng.random() < .5:
-                    mat = GRAY if rng.random() < .6 else SCORCH
-                elif band == tall // 2 or band == tall // 2 + 1:
-                    mat = ORANGE
-                elif band == tall // 2 + 3 and x % 4 == 0 and TAIL + 4 < x < NOSE - 12:
-                    mat = WINDOW
-                elif x % 8 == 0 or band == tall // 2 - 3:
-                    mat = LIGHT
+                if torn or x > NOSE - 5:
+                    mat = pick({GRAY: 4, SOOT: 3, SHEET: 2})
+                elif collar:
+                    mat = ORANGE if .38 < v < .64 else SHEET if r > 1 else GRAY
+                elif abs(v) < .24:
+                    mat = WINDOW if x % 5 and x > BREAK1 else SCORCH
+                elif -.44 < v < -.24:
+                    mat = ORANGE if x % 11 < 8 else LIGHT
+                elif v < -.44 or (v > .72 and abs(u) < .24):
+                    mat = GRAY if x % 4 else SHEET
                 else:
-                    mat = WHITE
+                    mat = LIGHT if x % 11 == 5 else WHITE
                 put(x, y, z, mat)
             else:
                 put(x, y, z, AIR)
@@ -232,27 +229,53 @@ def engines():
 
 
 def wings():
-    """The north wing stands up, bent; the south wing lies broken in the trench."""
-    base = keel(TAIL + 20) + TALL // 2
-    for i in range(14):
-        for x in range(TAIL + 14 + i // 3, TAIL + 30 - i // 2):
-            z = CZ - HALF - 1 - i
-            y = base + i // 2
-            put(x, y, z, SHEET if (x + i) % 5 else ORANGE)
-    for i in range(12):
-        for x in range(6 + i // 2, 24 - i // 3):
-            z = CZ + 10 + i
-            y = GROUND + (1 if i < 4 else 0)
-            if rng.random() < .9:
-                put(x, y, z, SHEET if (x + i) % 4 else WHITE)
-    # Its stump on the hull
-    fill(TAIL + 16, base, CZ + HALF + 1, TAIL + 24, base, CZ + HALF + 3, SHEET)
+    """A folded photovoltaic grid, its matching panel sheared off in the skid."""
+    for broken in (False, True):
+        for i in range(21):
+            z = CZ + 8 + i if broken else CZ - 8 - i
+            y = GROUND + max(0, 3 - i // 2) if broken else 14 + i * 2 // 3
+            for j in range(19):
+                x = (6 if broken else 41) + j
+                if broken and i + j > 28 + (j % 3):
+                    continue
+                frame = i % 5 == 0 or j % 6 == 0
+                mat = ZINC if frame else "minecraft:blue_terracotta"
+                if i % 5 == 1 and not frame:
+                    mat = "minecraft:blue_concrete"
+                put(x, y, z, mat)
+                if j in (0, 9, 18):
+                    put(x, y - 1, z, SHEET)
+    fill(44, 13, CZ + 8, 56, 14, CZ + 13, SHEET)
+    # Off-centre communications mast and staggered receivers.
+    for x, height in ((87, 12), (91, 7)):
+        y = keel(x) + TALL - 1
+        fill(x - 1, y, CZ, x + 1, y + 2, CZ + 2, SHEET)
+        fill(x, y + 3, CZ + 1, x, y + height, CZ + 1, BARS)
+        for h in (4, 7):
+            fill(x, y + h, CZ - 1, x, y + h, CZ + 3, LIGHT)
+        put(x, y + height, CZ + 1, SHEET)
+        put(x, y + height + 1, CZ + 1, "minecraft:redstone_torch")
+
+
+def ejecta():
+    """Lobes of displaced regolith banked against the low side of each hull."""
+    for cx, side, length, width, height in ((39, 1, 13, 7, 5), (57, -1, 9, 5, 4),
+                                            (93, 1, 14, 9, 6), (103, -1, 12, 7, 5)):
+        for x in range(cx - length, cx + length + 1):
+            for i in range(2, 9 + width):
+                z = CZ + side * i
+                dist = math.hypot((x - cx) / length, (i - 8) / width)
+                depth = round(height * (1 - dist) + .45 * math.sin(x + i * 2))
+                for dy in range(depth):
+                    y = GROUND + dy
+                    if get(x, y, z) is None:
+                        put(x, y, z, SAND if dy == depth - 1 else COBBLE)
 
 
 def debris():
     """Containers spilled on the south side, hull plates and machine parts strewn along the skid."""
-    for x0, z0, color, along_x in ((84, 48, "orange", True), (95, 53, "blue", False), (78, 55, "red", True),
-                                   (44, 50, "cyan", True)):
+    for x0, z0, color, along_x in ((84, 48, "orange", True), (95, 53, "gray", False), (78, 55, "light_gray", True),
+                                   (44, 50, "white", True)):
         for t in range(6):
             for s in range(3):
                 for y in range(GROUND, GROUND + 3):
@@ -290,16 +313,34 @@ def portal():
         for k in range(3):
             put(PORTAL_X - 1 + i, GROUND - 1, PORTAL_Z - 1 + k, "ctcdungeons:dungeon_portal", {"tile": 5 + k * 3 + i})
     put(PORTAL_X, GROUND - 2, PORTAL_Z, "ctcdungeons:dungeon_gate", None, GATE_NBT)
-    # Rubble from the break lies around the portal, not on it
-    for _ in range(40):
-        x, z = rng.randrange(BREAK0 + 1, BREAK1), rng.randrange(CZ - HALF, CZ + HALF + 1)
-        if abs(x - PORTAL_X) > 2 or abs(z - PORTAL_Z) > 2:
-            put(x, GROUND, z, pick({SHEET: 3, WHITE: 2, SAND: 2, "ctcdungeons:rusty_pipe": 1}))
-    for x, z in ((PORTAL_X - 3, PORTAL_Z - 3), (PORTAL_X + 3, PORTAL_Z + 3)):
-        put(x, GROUND, z, "minecraft:lantern")
+    # Recessed access pad and two rows of approach beacons.
+    for dz in range(-19, 20):
+        for dx in range(-3, 4):
+            x, z = PORTAL_X + dx, PORTAL_Z + dz
+            if max(abs(dx), abs(dz)) <= 1:
+                continue
+            fill(x, GROUND, z, x, GROUND + 4, z, AIR)
+            if abs(dz) <= 3:
+                put(x, GROUND - 1, z, ORANGE if abs(dx) + abs(dz) == 4 else SHEET)
+            elif abs(dx) == 2 and dz % 3:
+                put(x, GROUND - 1, z, LIGHT)
+            if abs(dx) == 3 and abs(dz) in (3, 10, 17):
+                height = 4 if abs(dz) == 3 else 1
+                fill(x, GROUND, z, x, GROUND + height - 1, z, SHEET)
+                put(x, GROUND + height, z, ORANGE)
+                put(x, GROUND + height + 1, z, "ad_astra:orange_industrial_lamp",
+                    {"face": "floor", "facing": "north"})
+    # Walkable stair-stepped deck fragments on either side of the breach.
+    for end, direction in ((BREAK0, -1), (BREAK1, 1)):
+        for step in range(8):
+            x = end + direction * step
+            y = min(GROUND + step, keel(x) + TALL // 3)
+            fill(x, GROUND - 1, CZ - 1, x, y, CZ + 1, SHEET)
+            fill(x, y + 1, CZ - 1, x, y + 4, CZ + 1, AIR)
 
 
 def check():
+    assert sum(name == "minecraft:barrel" for name, _, _ in blocks.values()) == 7
     assert sum(1 for name, _, _ in blocks.values() if name == "ctcdungeons:dungeon_gate") == 1
     for i in range(-1, 2):
         for k in range(-1, 2):
@@ -335,6 +376,7 @@ def generate():
     hull()
     engines()
     wings()
+    ejecta()
     debris()
     interior()
     portal()

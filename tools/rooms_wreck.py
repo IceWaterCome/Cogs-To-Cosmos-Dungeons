@@ -65,7 +65,7 @@ class Hull(Style):
     def __init__(self, zone):
         self.zone = zone
         self.panel, self.band, self.lamp_color, self.floor_main = {
-            "hold": (PLATING, YELLOW, "orange", PLATE),
+            "hold": (PLATING, "minecraft:orange_concrete", "orange", PLATE),
             "crew": (LIGHT, "minecraft:light_blue_concrete", "white", PLATING),
             "engine": (STEEL, "minecraft:red_concrete", "red", STEEL),
         }[zone]
@@ -74,36 +74,67 @@ class Hull(Style):
 
     def wall(self, room, x, y, z):
         k = x if z in (0, room.d - 1) else z
-        if k % 6 == 1:
-            return PILLAR, {"axis": "y"}
-        if y == 1:
-            # Hazard stripe in the hold, a plain kick plate elsewhere
-            if self.zone == "hold":
-                return (YELLOW if k % 2 else BLACK), None
-            return SHEET, None
-        if y == 4:
+        phase = k % 8
+        if phase in (0, 1):
+            return (MARKED if y == 4 else PILLAR), {"axis": "y"}
+        if y <= 2 or y >= room.h - 4:
+            return (SHEET if y == 2 else GRAY), None
+        if y == 3 or (phase == 2 and y in (4, 5)):
             return self.band, None
-        if y in (8, 9) and k % 6 == 4:
-            return WINDOW, None
-        if self.zone == "engine" and y > 9 and room.rng.random() < .25:
-            return SOOT, None
-        return room.pick({self.panel: 12, PANEL: 3, HULL: 2, VENT: 1}), None
+        if 6 <= y <= 8 and 3 <= phase <= 6:
+            return (BLACK if y == 6 else WINDOW), None
+        return (self.panel if phase != 7 else PANEL), None
 
     def floor(self, room, x, z):
-        if x % 6 == 1 or z % 6 == 1:
-            return SHEET, None
-        return room.pick({self.floor_main: 10, PANEL: 2, VENT: 1}), None
+        dx, dz = abs(x - room.w // 2 + .5), abs(z - room.d // 2 + .5)
+        radius = max(dx, dz, (dx + dz) / 1.45)
+        if 5 <= radius < 6:
+            return (self.band if min(dx, dz) > 1 else WHITE), None
+        if min(dx, dz) == 2.5:
+            return (WHITE if int(max(dx, dz)) % 5 == 0 else SHEET), None
+        if min(dx, dz) < 2:
+            return PLATING, None
+        return (PANEL if x % 8 == 0 or z % 8 == 0 else self.floor_main), None
 
     def ceiling(self, room, x, z):
         if x % 6 == 1:
             return MARKED, {"axis": "z"}
-        return room.pick({PLATE: 6, DUCT: 1, PANEL: 2}), None
+        return (GRAY if z % 6 in (3, 4) else PLATE), None
+
+
+def pressure_frames(r):
+    """Faceted vaults and illuminated airlock surrounds above the door clearance."""
+    for side in range(4):
+        span = r.w if side < 2 else r.d
+
+        def place(k, y, inset, block):
+            depth = inset if side % 2 == 0 else (r.d if side < 2 else r.w) - 1 - inset
+            x, z = (k, depth) if side < 2 else (depth, k)
+            r.put(x, y, z, block)
+
+        for k in range(1, span - 1):
+            rib = k % 8 in (0, 1)
+            for inset in range(1, 6):
+                bottom = r.h - 7 + inset
+                for y in range(bottom, r.h - 1):
+                    place(k, y, inset, SHEET if rib else LIGHT if inset < 4 else GRAY)
+                if rib:
+                    place(k, bottom - 1, inset, r.style.band if inset == 3 else STEEL)
+            offset = abs(k - span // 2 + .5)
+            if offset < 5:
+                top = 7 - max(0, int(offset) - 2)
+                for y in range(top, 9):
+                    place(k, y, 1, r.style.band if y == top else SHEET)
+                if offset == 4.5:
+                    for y in range(1, top):
+                        place(k, y, 1, WHITE if y == 3 else STEEL)
 
 
 def ship_room(zone, name, kind, w, h, d, breach=None):
     """The shell, ceiling lamps, a breach and some wreckage. breach: corner index 0-3, or None for a random one."""
     r = Room(name, Hull(zone), w, h, d, kind)
     st = r.style
+    pressure_frames(r)
     # Ceiling lamps on the ribs, hanging a little
     for x in range(1, w - 1):
         if x % 6 != 1:
@@ -507,11 +538,27 @@ def bridge():
     the middle and cover pillars for the Warden's cannon."""
     r = ship_room("engine", "bridge", "boss", 46, 22, 46, breach=3)
     w, d = r.w, r.d
-    # Forward windows along the north wall
+    # Panoramic star field with a blue Earth rising above the lunar horizon.
     for x in range(3, w - 3):
-        for y in range(6, 15):
-            if not r.door_zone(x, y, 1) and r.rng.random() < .9:
-                r.set(x, y, 0, "minecraft:tinted_glass" if (x + y) % 7 else "minecraft:gray_stained_glass")
+        for y in range(6, 19):
+            u, v = x - 15, y - 13
+            radius = u * u + v * v
+            mat = WHITE if (x * 31 + y * 17) % 47 == 0 else BLACK
+            if radius <= 30:
+                mat = "minecraft:light_blue_concrete" if radius >= 21 else "minecraft:blue_concrete"
+                if (u + 3 * v) % 11 < 2:
+                    mat = WHITE
+                if u - v > 3:
+                    mat = GRAY
+            if y <= 7 + (x // 4) % 3:
+                mat = MOONSTONE
+            if x in (3, 22, 23, 34, 42) or y in (6, 18):
+                mat = STEEL
+            r.set(x, y, 0, mat)
+            if y >= 9:
+                r.set(x, y, 1, "minecraft:glass")
+                for z in range(2, 6):
+                    r.set(x, y, z, AIR)
     # Two tiers of consoles in front of them, gaps for the north door
     for x in range(4, w - 4):
         if abs(x - w // 2) > 4:
